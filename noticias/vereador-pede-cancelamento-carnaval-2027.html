@@ -308,6 +308,18 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
   .materia .texto{padding:20px 18px}
   .materia h1{font-size:1.55rem;line-height:1.22}
 }
+
+/* ===== Menu hambúrguer (somente mobile, 14/12/2026) ===== */
+.menu-toggle{display:none}
+@media(max-width:760px){
+  nav.menu .menu-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;background:var(--navy);color:#fff;border:none;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;text-align:left}
+  nav.menu .menu-toggle svg{width:26px;height:26px;flex:none}
+  nav.menu .menu-toggle:active{background:var(--navy2)}
+  nav.menu .wrap{display:none;flex-direction:column;gap:0;overflow:visible;padding:0}
+  nav.menu.aberto .wrap{display:flex}
+  nav.menu .wrap a{padding:15px 16px;border-bottom:none;border-top:1px solid rgba(255,255,255,.12);white-space:normal}
+  nav.menu .wrap a:active{background:rgba(255,255,255,.1)}
+}
 </style>
 </head>
 <body>
@@ -333,7 +345,8 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 </header>
 
 <nav class="menu">
-  <div class="wrap">
+  <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-editorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+  <div class="wrap" id="menu-editorias">
     <a href="../index.html">Início</a>
     <a href="../index.html#ultimas">Cidade</a>
     <a href="../index.html#ultimas">Polícia</a>
@@ -421,6 +434,24 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
       navigator.clipboard.writeText(url).then(ok, function(){ window.prompt('Copie o link da matéria:', url); });
     } else { window.prompt('Copie o link da matéria:', url); }
   });
+})();
+</script>
+
+<script>
+/* Menu hambúrguer mobile */
+(function(){
+  var nav=document.querySelector('nav.menu'), btn=nav&&nav.querySelector('.menu-toggle');
+  if(!nav||!btn) return;
+  function fechar(){nav.classList.remove('aberto');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Abrir menu');}
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var aberto=nav.classList.toggle('aberto');
+    btn.setAttribute('aria-expanded',aberto?'true':'false');
+    btn.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu');
+  });
+  nav.querySelectorAll('.wrap a').forEach(function(a){a.addEventListener('click',fechar);});
+  document.addEventListener('click',function(e){if(nav.classList.contains('aberto')&&!nav.contains(e.target))fechar();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});
 })();
 </script>
 </body>
