@@ -273,6 +273,41 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 .compartilhar a:hover,.compartilhar button:hover{filter:brightness(1.1)}
 .voltar{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:800;color:var(--navy)}
 .voltar:hover{color:var(--red)}
+
+/* ===== Cards no celular (14/12/2026, relato do Wanderson) =====
+   Problema: nas Últimas Notícias a foto virava faixa vertical estreita
+   (118px) com a arte cortada e o texto espremido ao lado. No celular o
+   card empilha: foto em largura total, texto abaixo, toque confortável. */
+@media(max-width:640px){
+  html,body{overflow-x:hidden}
+  .wrap{padding:0 14px}
+  .hero{padding:12px 0 2px}
+  .hero-grid,.destaques{gap:14px}
+  .manchete{min-height:300px}
+  .manchete .texto{padding:18px 16px 16px}
+  .manchete h1{font-size:1.42rem;line-height:1.22}
+  .manchete p{font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card .foto-box{aspect-ratio:16/10}
+  .card .corpo{padding:14px 16px 16px}
+  .card h3{font-size:1.16rem;line-height:1.25}
+  .card p{font-size:.95rem}
+  .lista-noticias{gap:14px}
+  .item-noticia{grid-template-columns:1fr}
+  .item-noticia .foto-box{min-height:0;aspect-ratio:16/10}
+  .item-noticia .corpo{padding:14px 16px 16px}
+  .item-noticia h3{font-size:1.14rem;line-height:1.25;margin:6px 0 7px}
+  .item-noticia p{font-size:.95rem}
+  .item-noticia .etiqueta{font-size:.68rem;padding:4px 9px}
+  .meta{font-size:.85rem;gap:10px}
+  .card .meta,.item-noticia .meta{justify-content:space-between}
+  .leia-mais{display:inline-flex;align-items:center;min-height:40px;padding:4px 2px;font-size:.95rem}
+  .credito{display:block;margin-top:2px}
+  .secao-titulo h2{font-size:1.18rem}
+  .mais-lidas li{padding:12px 0}
+  .mais-lidas a{font-size:1rem;line-height:1.35}
+  .materia .texto{padding:20px 18px}
+  .materia h1{font-size:1.55rem;line-height:1.22}
+}
 </style>
 </head>
 <body>
