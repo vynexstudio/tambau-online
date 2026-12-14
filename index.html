@@ -309,10 +309,79 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 
 <main class="wrap" id="inicio">
 
+  <!-- =====================================================================
+     DESTAQUES DA HOME: COMO TROCAR A NOTÍCIA PRINCIPAL (leia antes de editar)
+
+     Modelo editorial (combinado com o Wanderson):
+     - 1 notícia PRINCIPAL grande + 2 SECUNDÁRIAS ao lado, como está hoje.
+     - A principal é escolha editorial, definida com ele nas varreduras.
+       NÃO é automaticamente a notícia mais recente.
+     - Notícia nova normalmente entra no topo de "Últimas notícias"
+       (ordem cronológica), salvo se for escolhida principal/secundária.
+     - Quando uma nova principal entra, a anterior desce: vira secundária
+       (se ainda for relevante, empurrando a última secundária para as
+       Últimas) ou vai direto para "Últimas notícias", na posição da sua
+       data. Nenhuma notícia some e nenhuma muda de endereço: cada matéria
+       mantém para sempre sua página em noticias/<slug>.html.
+     - "Mais lidas da semana" é ranking independente: não muda na troca
+       de destaque (só na atualização semanal do ranking).
+
+     Fonte da verdade = marcações data-* em cada <article> de notícia:
+       data-materia  slug da matéria (= nome da página em noticias/)
+       data-posicao  principal | secundaria | ultimas
+       data-data     data de publicação, AAAA-MM-DD (ordena as Últimas)
+       data-fixado   sim | nao  (ver "fixar destaque" abaixo)
+     Estado em 14/12/2026: principal = operacao-carreta-do-milhao-santa-casa-casa-branca;
+     secundárias = rotary-club-premia-alunos-bolsas-integrais e
+     presepio-mecanico-rocco-abertura; nada fixado. (Se este retrato
+     divergir dos data-*, valem os data-*.)
+
+     PASSO A PASSO PARA TROCAR A PRINCIPAL:
+     1. Confirme a escolha com o Wanderson. Se a principal atual estiver
+        data-fixado="sim", ela só sai quando ele liberar ou o assunto
+        perder a validade (ex.: alerta que expirou).
+     2. A página da nova principal já deve existir em noticias/. Se for
+        notícia nova, crie a página primeiro; nunca altere slug/link de
+        matéria existente.
+     3. Mova o bloco <article> da nova principal para o slot principal
+        (logo abaixo, article.manchete) e ajuste data-posicao="principal".
+        Cada slot tem molde próprio, então adapte o bloco ao molde do
+        destino reaproveitando título, resumo, foto, alt, crédito, data
+        e link que já estão no bloco:
+          principal   article.manchete: img.foto + .veu + .texto, h1,
+                      etiqueta, meta com data e crédito, "Leia a matéria
+                      completa"
+          secundaria  article.card: foto-box com etiqueta sobre a foto,
+                      h3, meta, span.credito
+          ultimas     article.item-noticia: foto-box, etiqueta no corpo,
+                      h3, meta com crédito dentro
+     4. Desça a principal anterior (secundária ou Últimas, conforme o
+        modelo acima), adaptando o molde e o data-posicao. Nas Últimas,
+        ordem cronológica decrescente por data-data; mesmo dia, vale a
+        ordem editorial combinada.
+     5. Confira: exatamente 1 principal, 2 secundárias, nenhuma matéria
+        repetida entre destaque e Últimas, nenhuma faltando (total de
+        <article> de notícia = total de páginas em noticias/).
+     6. Replique a MESMA edição nas duas cópias (site-github/ e
+        site-github-publicacao/; a única diferença entre elas é a
+        extensão dos assets, .jpg/.png x .svg) e só então republique
+        na branch gh-pages, conferindo a home no ar.
+
+     FIXAR / DESAFIXAR UM DESTAQUE:
+     - Para assuntos que ficam no topo enquanto valerem (ex.: alerta de
+       temporal/INMET), ponha data-fixado="sim" no <article> do destaque
+       (principal ou secundária) e um comentário curto ao lado do bloco
+       dizendo o motivo e até quando vale, ex.:
+       fixado: alerta INMET, vale até 15/12/2026.
+     - Enquanto estiver fixado, notícias novas entram nas Últimas (ou na
+       outra secundária) sem deslocar o fixado.
+     - Desafixar: volte data-fixado="nao", apague o comentário do motivo
+       e siga o passo a passo normal de troca/descida.
+     ===================================================================== -->
   <!-- Manchete + destaques -->
   <section class="hero">
     <div class="hero-grid">
-      <article class="manchete">
+      <article class="manchete" data-materia="operacao-carreta-do-milhao-santa-casa-casa-branca" data-posicao="principal" data-data="2026-12-14" data-fixado="nao">
         <img class="foto" src="assets/carreta-do-milhao.svg" alt="Viatura da Polícia Militar durante a Operação Carreta do Milhão">
         <div class="veu"></div>
         <div class="texto">
@@ -328,7 +397,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
       </article>
 
       <div class="destaques">
-        <article class="card">
+        <article class="card" data-materia="rotary-club-premia-alunos-bolsas-integrais" data-posicao="secundaria" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/rotary-club-premia-alunos-bolsas-integrais.html">
             <img src="assets/rotary.svg" alt="Premiação de alunos pelo Rotary Club de Tambaú" style="object-position:center 18%">
             <span class="etiqueta azul">Educação</span>
@@ -341,7 +410,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-materia="presepio-mecanico-rocco-abertura" data-posicao="secundaria" data-data="2026-12-13" data-fixado="nao">
           <a class="foto-box" href="noticias/presepio-mecanico-rocco-abertura.html">
             <img src="assets/presepio.svg" alt="Presépio Mecânico Rocco, em Tambaú">
             <span class="etiqueta">Cultura</span>
@@ -376,7 +445,17 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
     <section id="ultimas">
       <div class="secao-titulo"><h2>Últimas notícias</h2></div>
       <div class="lista-noticias">
-        <article class="item-noticia">
+        <article class="item-noticia" data-materia="almoco-solidario-casa-da-crianca-domingo-20" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+          <a class="foto-box" href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html"><img src="assets/almoco-solidario.svg" alt="Arte de divulgação do Almoço Solidário em Tambaú"></a>
+          <div class="corpo">
+            <span class="etiqueta azul">Agenda</span>
+            <h3><a href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html">Almoço Solidário reúne famílias na Casa da Criança neste domingo (20)</a></h3>
+            <p>Infláveis, cascata de chocolate, Papai Noel e presentes para as crianças, sem voucher e com transporte de São Pedro dos Morrinhos. Veja quem pode participar.</p>
+            <div class="meta"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 14 de dezembro de 2026</span><a class="leia-mais" href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html">Leia mais <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><span class="credito">Arte de divulgação — Tambaú Online</span></div>
+          </div>
+        </article>
+
+        <article class="item-noticia" data-materia="covid-alta-pais-moradores-cobram-boletim-tambau" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/covid-alta-pais-moradores-cobram-boletim-tambau.html"><img src="assets/covid-vacina.svg" alt="Frasco de vacina contra a Covid-19 e seringa"></a>
           <div class="corpo">
             <span class="etiqueta">Saúde</span>
@@ -386,7 +465,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia">
+        <article class="item-noticia" data-materia="camara-titulo-cidadao-tambauense" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/camara-titulo-cidadao-tambauense.html"><img src="assets/camara-cidadao.svg" alt="Arte oficial da Câmara com os homenageados do Título de Cidadão Tambauense" style="object-position:center 12%"></a>
           <div class="corpo">
             <span class="etiqueta azul">Câmara</span>
@@ -396,7 +475,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia">
+        <article class="item-noticia" data-materia="acet-encontro-produtores-rurais" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/acet-encontro-produtores-rurais.html"><img src="assets/acet-produtores.svg" alt="Participantes do 2º Encontro de Produtores Rurais de Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Agro</span>
@@ -406,7 +485,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia">
+        <article class="item-noticia" data-materia="semana-chuva-forte-terca-mais-critica" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/semana-chuva-forte-terca-mais-critica.html"><img src="assets/alerta-chuva.svg" alt="Nuvens de tempestade sobre a cidade"></a>
           <div class="corpo">
             <span class="etiqueta">Alerta</span>
@@ -417,7 +496,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
 
-        <article class="item-noticia">
+        <article class="item-noticia" data-materia="ajuda-familias-atingidas-temporal" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
           <a class="foto-box" href="noticias/ajuda-familias-atingidas-temporal.html"><img src="assets/ajuda-familias.svg" alt="Ajuda humanitária enviada às famílias atingidas pelas chuvas"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
@@ -427,7 +506,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia">
+        <article class="item-noticia" data-materia="clamor-pela-nacao-praca-da-biblia" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
           <a class="foto-box" href="noticias/clamor-pela-nacao-praca-da-biblia.html" style="background:#fff;display:flex;align-items:center;justify-content:center"><img src="assets/logo.svg" alt="Tambaú Online" style="object-fit:contain;padding:18px"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
@@ -437,7 +516,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia">
+        <article class="item-noticia" data-materia="inmet-aviso-amarelo-temporal-sabado-12" data-posicao="ultimas" data-data="2026-12-12" data-fixado="nao">
           <a class="foto-box" href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html"><img src="assets/alerta-temporal.svg" alt="Arte do alerta de temporal publicado pelo Tambaú Online" style="object-position:center 15%"></a>
           <div class="corpo">
             <span class="etiqueta">Alerta</span>
@@ -447,7 +526,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia">
+        <article class="item-noticia" data-materia="empresarios-parados-12-dias-temporal" data-posicao="ultimas" data-data="2026-12-11" data-fixado="nao">
           <a class="foto-box" href="noticias/empresarios-parados-12-dias-temporal.html"><img src="assets/empresarios.svg" alt="Morador em meio à lama e móveis destruídos após o temporal em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
@@ -457,7 +536,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia">
+        <article class="item-noticia" data-materia="vereador-pede-cancelamento-carnaval-2027" data-posicao="ultimas" data-data="2026-12-10" data-fixado="nao">
           <a class="foto-box" href="noticias/vereador-pede-cancelamento-carnaval-2027.html"><img src="assets/carnaval.svg" alt="Tambaú Folia 2026, desfile de Carnaval em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Política</span>
