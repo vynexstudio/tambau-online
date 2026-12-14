@@ -72,7 +72,20 @@ nav.menu a.destaque{color:#ffb3b6}
 .credito{font-size:.72rem;color:#8fa1b5}
 
 /* ===== Corpo / lateral ===== */
-.corpo-grid{display:grid;grid-template-columns:1fr;gap:26px;padding:26px 0 10px}
+/* LAYOUT TEMPORÁRIO (14/12/2026, pedido do Wanderson): sem anunciante ainda,
+   "Mais lidas" saiu da coluna da direita e foi para baixo das Últimas notícias
+   (área "extras") para tapar o buraco cinza. Para voltar ao layout anterior
+   quando houver notícias suficientes e anunciantes: mover a seção "Mais lidas"
+   de volta para dentro do <aside>, apagar o bloco .extras e as grid-areas
+   abaixo, e usar a coluna da direita (abaixo dos widgets) como espaço do
+   anunciante. No celular a ordem continua: notícias, tempo/alertas/câmbio,
+   mais lidas. */
+.corpo-grid{display:grid;grid-template-columns:1fr;gap:26px;padding:26px 0 10px;grid-template-areas:"noticias" "lateral" "extras"}
+#ultimas{grid-area:noticias}
+.corpo-grid>aside{grid-area:lateral}
+.extras{grid-area:extras}
+.extras .mais-lidas{display:grid;grid-template-columns:1fr;column-gap:32px}
+@media(min-width:760px){.extras .mais-lidas{grid-template-columns:1fr 1fr}}
 .secao-titulo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .secao-titulo h2{font-size:1.35rem;font-weight:900;color:var(--navy);text-transform:uppercase;letter-spacing:.02em}
 .secao-titulo::after{content:"";flex:1;height:3px;background:linear-gradient(to right,var(--red),transparent);border-radius:2px}
@@ -201,7 +214,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
 @media(min-width:960px){
   .hero-grid{grid-template-columns:1.9fr 1fr}
   .destaques{grid-template-columns:1fr}
-  .corpo-grid{grid-template-columns:1.9fr 1fr}
+  .corpo-grid{grid-template-columns:1.9fr 1fr;grid-template-areas:"noticias lateral" "extras lateral"}
   .precos{grid-template-columns:repeat(3,1fr)}
   .item-noticia{grid-template-columns:230px 1fr}
 }
@@ -402,23 +415,11 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </div>
       </section>
 
+
       <section class="widget">
         <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>Câmbio</span><span class="ponto" title="Ao vivo"></span></div>
         <div class="conteudo" id="cambio-conteudo">
           <p style="color:var(--muted)">Carregando cotações…</p>
-        </div>
-      </section>
-
-      <section class="widget">
-        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a2 2 0 0 0 4 0c0-1-.5-1.8-.5-1.8S17 10 17 14a5 5 0 0 1-10 0c0-4 4-6 5-11z"/></svg>Mais lidas da semana</span></div>
-        <div class="conteudo">
-          <ol class="mais-lidas">
-            <li><span class="num">1</span><div><a href="https://www.instagram.com/p/Dg2rgVXj2DT/" target="_blank" rel="noopener">Alerta de temporal em Tambaú</a><small>12 de dezembro de 2026</small></div></li>
-            <li><span class="num">2</span><div><a href="https://www.instagram.com/p/DgydQOHDo60/" target="_blank" rel="noopener">Vereador pede cancelamento do Carnaval 2027</a><small>10 de dezembro de 2026</small></div></li>
-            <li><span class="num">3</span><div><a href="https://www.instagram.com/p/DgzfCLqDloU/" target="_blank" rel="noopener">Empresários ainda parados após o temporal</a><small>11 de dezembro de 2026</small></div></li>
-            <li><span class="num">4</span><div><a href="https://www.instagram.com/p/Dg7vGWLjBRh/" target="_blank" rel="noopener">Rotary premia alunos e entrega duas bolsas integrais</a><small>14 de dezembro de 2026</small></div></li>
-            <li><span class="num">5</span><div><a href="https://www.instagram.com/p/Dg5xuVFDkHk/" target="_blank" rel="noopener">Presépio Mecânico Rocco abre nesta segunda</a><small>13 de dezembro de 2026</small></div></li>
-          </ol>
         </div>
       </section>
 
@@ -433,6 +434,24 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </div>
       </section>
     </aside>
+
+    <!-- Espaço temporário anti-buraco (ver comentário no CSS): quando houver
+         anunciante, "Mais lidas" volta para a coluna da direita e este espaço
+         vira área de anúncio / mais notícias. -->
+    <div class="extras">
+      <section class="widget">
+        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a2 2 0 0 0 4 0c0-1-.5-1.8-.5-1.8S17 10 17 14a5 5 0 0 1-10 0c0-4 4-6 5-11z"/></svg>Mais lidas da semana</span></div>
+        <div class="conteudo">
+          <ol class="mais-lidas">
+            <li><span class="num">1</span><div><a href="https://www.instagram.com/p/Dg2rgVXj2DT/" target="_blank" rel="noopener">Alerta de temporal em Tambaú</a><small>12 de dezembro de 2026</small></div></li>
+            <li><span class="num">2</span><div><a href="https://www.instagram.com/p/DgydQOHDo60/" target="_blank" rel="noopener">Vereador pede cancelamento do Carnaval 2027</a><small>10 de dezembro de 2026</small></div></li>
+            <li><span class="num">3</span><div><a href="https://www.instagram.com/p/DgzfCLqDloU/" target="_blank" rel="noopener">Empresários ainda parados após o temporal</a><small>11 de dezembro de 2026</small></div></li>
+            <li><span class="num">4</span><div><a href="https://www.instagram.com/p/Dg7vGWLjBRh/" target="_blank" rel="noopener">Rotary premia alunos e entrega duas bolsas integrais</a><small>14 de dezembro de 2026</small></div></li>
+            <li><span class="num">5</span><div><a href="https://www.instagram.com/p/Dg5xuVFDkHk/" target="_blank" rel="noopener">Presépio Mecânico Rocco abre nesta segunda</a><small>13 de dezembro de 2026</small></div></li>
+          </ol>
+        </div>
+      </section>
+    </div>
   </div>
 </main>
 
