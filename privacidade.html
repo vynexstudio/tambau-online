@@ -351,14 +351,14 @@ form.contato-form button{justify-self:start;background:var(--red);color:#fff;bor
 form.contato-form button:hover{background:var(--red-dark)}
 </style>
 
-<!-- ============================================================
-     MEDIÇÃO DE AUDIÊNCIA (Google Analytics 4) — PONTO ÚNICO DE INSERÇÃO
-     Quando o ID de medição (G-XXXXXXXXXX) estiver disponível, colar
-     aqui, logo antes do fechamento do head, o código gtag.js do GA4.
-     O mesmo bloco deve ser inserido em TODAS as páginas do site
-     (home, matérias e páginas institucionais), sempre neste ponto.
-     Nenhum código de medição está ativo até essa inserção.
-     ============================================================ -->
+<!-- Google Analytics 4 (medição de audiência) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YK47E4R1WC');
+</script>
 </head>
 <body>
 
@@ -409,7 +409,7 @@ form.contato-form button:hover{background:var(--red-dark)}
 <h2>2. Dados de navegação e cookies</h2>
 <p>Ao visitar o site, informações técnicas de navegação podem ser registradas automaticamente, como endereço IP, tipo de navegador e de aparelho, páginas acessadas e tempo de visita. Cookies são pequenos arquivos gravados no seu navegador que ajudam o site a funcionar e a entender como ele é usado. Você pode bloquear ou apagar cookies nas configurações do seu navegador; algumas funções podem deixar de funcionar corretamente.</p>
 <h2>3. Medição de audiência</h2>
-<p>Podemos utilizar ferramentas de medição de audiência, como o <strong>Google Analytics</strong>, para entender quantas pessoas visitam o portal, quais matérias são mais lidas e de onde vêm os acessos, sempre de forma agregada e estatística. Essas ferramentas podem usar cookies próprios e tratar dados conforme as políticas do Google. Você pode optar por não ser medido instalando o complemento de desativação do Google Analytics no seu navegador.</p>
+<p>Utilizamos o <strong>Google Analytics</strong> para medir a audiência do portal e entender quantas pessoas visitam o portal, quais matérias são mais lidas e de onde vêm os acessos, sempre de forma agregada e estatística. Essas ferramentas podem usar cookies próprios e tratar dados conforme as políticas do Google. Você pode optar por não ser medido instalando o complemento de desativação do Google Analytics no seu navegador.</p>
 <h2>4. Publicidade</h2>
 <p>Podemos exibir publicidade de anunciantes locais e, futuramente, utilizar redes de anúncios como o <strong>Google AdSense</strong>. Nesse caso, o Google e seus parceiros podem usar cookies para exibir anúncios com base em visitas anteriores a este e a outros sites. Você pode desativar a publicidade personalizada nas configurações de anúncios da sua conta Google. Conteúdo patrocinado publicado pelo portal será identificado como publicidade.</p>
 <h2>5. Serviços de terceiros incorporados</h2>

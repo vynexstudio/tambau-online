@@ -351,14 +351,14 @@ form.contato-form button{justify-self:start;background:var(--red);color:#fff;bor
 form.contato-form button:hover{background:var(--red-dark)}
 </style>
 
-<!-- ============================================================
-     MEDIÇÃO DE AUDIÊNCIA (Google Analytics 4) — PONTO ÚNICO DE INSERÇÃO
-     Quando o ID de medição (G-XXXXXXXXXX) estiver disponível, colar
-     aqui, logo antes do fechamento do head, o código gtag.js do GA4.
-     O mesmo bloco deve ser inserido em TODAS as páginas do site
-     (home, matérias e páginas institucionais), sempre neste ponto.
-     Nenhum código de medição está ativo até essa inserção.
-     ============================================================ -->
+<!-- Google Analytics 4 (medição de audiência) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YK47E4R1WC');
+</script>
 </head>
 <body>
 
