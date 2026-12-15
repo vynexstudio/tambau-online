@@ -472,6 +472,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
     <div class="secao-titulo"><h2>Editoria</h2></div>
     <p class="editoria-contagem"></p>
     <div class="grade-editoria"></div>
+    <aside id="luto-apoio" hidden style="background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-top:16px;color:var(--muted)"><strong style="color:var(--navy)">Apoio</strong><p style="margin-top:6px">Notas de falecimento e informações de velório: Funerária Tambaú e Organização Caliman.</p></aside>
   </section>
 
   <!-- Manchete + destaques -->
@@ -1072,6 +1073,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
     if(!arts.length){var v=document.createElement('div'); v.className='editoria-vazia';
       v.textContent='Nenhuma matéria nesta editoria ainda.'; grade.appendChild(v);}
     arts.forEach(function(art){var c=cardDe(art); if(c) grade.appendChild(c);});
+    var ap=document.getElementById('luto-apoio'); if(ap) ap.hidden=(hash!=='luto');
     document.body.classList.add('filtrando');
     window.scrollTo(0,0);
   }
