@@ -629,7 +629,7 @@ var VAGAS=[
   document.getElementById('data-hoje').textContent = 'Tambaú/SP • ' + txt.charAt(0).toUpperCase() + txt.slice(1);
   document.getElementById('ano').textContent = agora.getFullYear();
   var btn = document.getElementById('copiar-link');
-  btn.addEventListener('click', function(){
+  if (btn) btn.addEventListener('click', function(){
     var url = window.location.href;
     function ok(){ btn.textContent = 'Link copiado!'; setTimeout(function(){ btn.textContent = 'Copiar link'; }, 2500); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
