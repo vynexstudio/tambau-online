@@ -320,6 +320,17 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
   nav.menu .wrap a{padding:15px 16px;border-bottom:none;border-top:1px solid rgba(255,255,255,.12);white-space:normal}
   nav.menu .wrap a:active{background:rgba(255,255,255,.1)}
 }
+
+/* ===== Enquadramento das imagens (15/12/2026, relato do Wanderson) =====
+   Artes com texto (classe .arte) aparecem inteiras, com faixinha navy
+   sobrando em vez de cortar o texto. Fotos preenchem o card com ponto
+   focal ajustado para não cortar rostos. */
+.card .foto-box{aspect-ratio:16/10}
+.card .foto-box img.arte,.item-noticia .foto-box img.arte{object-fit:contain;background:var(--navy)}
+.card .foto-box img,.item-noticia .foto-box img{object-position:center 40%}
+.chamada img{object-fit:contain;background:var(--navy)}
+@media(max-width:759px){.chamada img{max-height:none;height:auto}}
+.materia figure img{max-height:80vh;object-fit:contain;background:var(--navy)}
 </style>
 </head>
 <body>
@@ -370,7 +381,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         <a href="https://www.instagram.com/p/Dg2rgVXj2DT/" target="_blank" rel="noopener">Ver no Instagram <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
     <figure>
-      <img src="../assets/alerta-temporal.svg" alt="Arte do alerta de temporal publicado pelo Tambaú Online">
+      <img class="arte" src="../assets/alerta-temporal.svg" alt="Arte do alerta de temporal publicado pelo Tambaú Online">
       <figcaption>Imagem ilustrativa</figcaption>
     </figure>
     <div class="texto">

@@ -323,6 +323,17 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
   nav.menu .wrap a{padding:15px 16px;border-bottom:none;border-top:1px solid rgba(255,255,255,.12);white-space:normal}
   nav.menu .wrap a:active{background:rgba(255,255,255,.1)}
 }
+
+/* ===== Enquadramento das imagens (15/12/2026, relato do Wanderson) =====
+   Artes com texto (classe .arte) aparecem inteiras, com faixinha navy
+   sobrando em vez de cortar o texto. Fotos preenchem o card com ponto
+   focal ajustado para não cortar rostos. */
+.card .foto-box{aspect-ratio:16/10}
+.card .foto-box img.arte,.item-noticia .foto-box img.arte{object-fit:contain;background:var(--navy)}
+.card .foto-box img,.item-noticia .foto-box img{object-position:center 40%}
+.chamada img{object-fit:contain;background:var(--navy)}
+@media(max-width:759px){.chamada img{max-height:none;height:auto}}
+.materia figure img{max-height:80vh;object-fit:contain;background:var(--navy)}
 </style>
 </head>
 <body>
@@ -372,7 +383,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
       <span>Tambaú Online</span>
     </div>
     <figure>
-      <img src="../assets/ferias-escolares-criancas.svg" alt="Duas crianças pequenas brincando com blocos de madeira no chão de casa, vistas de cima">
+      <img style="object-position:center 45%" src="../assets/ferias-escolares-criancas.svg" alt="Duas crianças pequenas brincando com blocos de madeira no chão de casa, vistas de cima">
       <figcaption>Crianças brincando em casa durante as férias escolares. Foto: cottonbro studio/Pexels.</figcaption>
     </figure>
     <div class="texto">

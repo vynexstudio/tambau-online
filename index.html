@@ -315,6 +315,17 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
   nav.menu .wrap a{padding:15px 16px;border-bottom:none;border-top:1px solid rgba(255,255,255,.12);white-space:normal}
   nav.menu .wrap a:active{background:rgba(255,255,255,.1)}
 }
+
+/* ===== Enquadramento das imagens (15/12/2026, relato do Wanderson) =====
+   Artes com texto (classe .arte) aparecem inteiras, com faixinha navy
+   sobrando em vez de cortar o texto. Fotos preenchem o card com ponto
+   focal ajustado para não cortar rostos. */
+.card .foto-box{aspect-ratio:16/10}
+.card .foto-box img.arte,.item-noticia .foto-box img.arte{object-fit:contain;background:var(--navy)}
+.card .foto-box img,.item-noticia .foto-box img{object-position:center 40%}
+.chamada img{object-fit:contain;background:var(--navy)}
+@media(max-width:759px){.chamada img{max-height:none;height:auto}}
+.materia figure img{max-height:80vh;object-fit:contain;background:var(--navy)}
 </style>
 </head>
 <body>
@@ -448,7 +459,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
       <div class="destaques">
         <article class="card" data-materia="sindicato-cobra-transparencia-fundeb-tambau" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/sindicato-cobra-transparencia-fundeb-tambau.html">
-            <img src="assets/fundeb-sindicato.svg" alt="Arte do Sindicato dos Servidores Municipais de Tambaú com o presidente Cidinho Boava cobrando transparência sobre o FUNDEB">
+            <img class="arte" src="assets/fundeb-sindicato.svg" alt="Arte do Sindicato dos Servidores Municipais de Tambaú com o presidente Cidinho Boava cobrando transparência sobre o FUNDEB">
             <span class="etiqueta azul">Educação</span>
           </a>
           <div class="corpo">
@@ -461,7 +472,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 
         <article class="card" data-materia="encontro-regional-igualdade-racial-tambau" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/encontro-regional-igualdade-racial-tambau.html">
-            <img src="assets/encontro-igualdade-racial.svg" alt="Arte oficial da Prefeitura de Tambaú do 1º Encontro Regional dos Conselhos e Coletivos de Promoção da Igualdade Racial">
+            <img class="arte" src="assets/encontro-igualdade-racial.svg" alt="Arte oficial da Prefeitura de Tambaú do 1º Encontro Regional dos Conselhos e Coletivos de Promoção da Igualdade Racial">
             <span class="etiqueta azul">Cidade</span>
           </a>
           <div class="corpo">
@@ -495,7 +506,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
       <div class="secao-titulo"><h2>Últimas notícias</h2></div>
       <div class="lista-noticias">
         <article class="item-noticia" data-materia="tambau-se-despede-ex-policial-militar-sasaki" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
-          <a class="foto-box" href="noticias/tambau-se-despede-ex-policial-militar-sasaki.html"><img src="assets/sasaki-familia.svg" alt="Sasaki, de cabelos brancos e blusa verde-água, ao lado de familiares"></a>
+          <a class="foto-box" href="noticias/tambau-se-despede-ex-policial-militar-sasaki.html"><img style="object-position:center 28%" src="assets/sasaki-familia.svg" alt="Sasaki, de cabelos brancos e blusa verde-água, ao lado de familiares"></a>
           <div class="corpo">
             <span class="etiqueta">Luto</span>
             <h3><a href="noticias/tambau-se-despede-ex-policial-militar-sasaki.html">Tambaú se despede do ex-policial militar Sasaki</a></h3>
@@ -505,7 +516,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="procon-tambau-suspende-atendimento-presencial" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
-          <a class="foto-box" href="noticias/procon-tambau-suspende-atendimento-presencial.html"><img src="assets/procon-tambau.svg" alt="Arte oficial da Prefeitura de Tambaú com o comunicado de férias do PROCON Tambaú"></a>
+          <a class="foto-box" href="noticias/procon-tambau-suspende-atendimento-presencial.html"><img class="arte" src="assets/procon-tambau.svg" alt="Arte oficial da Prefeitura de Tambaú com o comunicado de férias do PROCON Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Serviço</span>
             <h3><a href="noticias/procon-tambau-suspende-atendimento-presencial.html">PROCON Tambaú suspende atendimento presencial até 12 de janeiro</a></h3>
@@ -515,7 +526,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="operacao-carreta-do-milhao-santa-casa-casa-branca" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/operacao-carreta-do-milhao-santa-casa-casa-branca.html"><img src="assets/carreta-do-milhao.svg" alt="Viatura da Polícia Militar durante a Operação Carreta do Milhão"></a>
+          <a class="foto-box" href="noticias/operacao-carreta-do-milhao-santa-casa-casa-branca.html"><img style="object-position:center 45%" src="assets/carreta-do-milhao.svg" alt="Viatura da Polícia Militar durante a Operação Carreta do Milhão"></a>
           <div class="corpo">
             <span class="etiqueta ">Polícia • Região</span>
             <h3><a href="noticias/operacao-carreta-do-milhao-santa-casa-casa-branca.html">Operação Carreta do Milhão: GAECO faz buscas na Santa Casa de Casa Branca</a></h3>
@@ -525,7 +536,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="rotary-club-premia-alunos-bolsas-integrais" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/rotary-club-premia-alunos-bolsas-integrais.html"><img src="assets/rotary.svg" alt="Premiação de alunos pelo Rotary Club de Tambaú"></a>
+          <a class="foto-box" href="noticias/rotary-club-premia-alunos-bolsas-integrais.html"><img class="arte" src="assets/rotary.svg" alt="Premiação de alunos pelo Rotary Club de Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Educação</span>
             <h3><a href="noticias/rotary-club-premia-alunos-bolsas-integrais.html">Rotary Club premia alunos de Tambaú e entrega duas bolsas integrais</a></h3>
@@ -535,7 +546,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="presepio-mecanico-rocco-abertura" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
-          <a class="foto-box" href="noticias/presepio-mecanico-rocco-abertura.html"><img src="assets/presepio.svg" alt="Presépio Mecânico Rocco, em Tambaú"></a>
+          <a class="foto-box" href="noticias/presepio-mecanico-rocco-abertura.html"><img style="object-position:center 35%" src="assets/presepio.svg" alt="Presépio Mecânico Rocco, em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta ">Cultura</span>
             <h3><a href="noticias/presepio-mecanico-rocco-abertura.html">Presépio Mecânico Rocco abre nesta segunda em Tambaú</a></h3>
@@ -545,7 +556,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="ferias-escolares-acidentes-criancas" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/ferias-escolares-acidentes-criancas.html"><img src="assets/ferias-escolares-criancas.svg" alt="Duas crianças pequenas brincando com blocos de madeira no chão de casa, vistas de cima"></a>
+          <a class="foto-box" href="noticias/ferias-escolares-acidentes-criancas.html"><img style="object-position:center 45%" src="assets/ferias-escolares-criancas.svg" alt="Duas crianças pequenas brincando com blocos de madeira no chão de casa, vistas de cima"></a>
           <div class="corpo">
             <span class="etiqueta">Saúde</span>
             <h3><a href="noticias/ferias-escolares-acidentes-criancas.html">Férias escolares: acidentes com crianças aumentam e pediatras alertam para riscos dentro de casa</a></h3>
@@ -555,7 +566,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="almoco-solidario-casa-da-crianca-domingo-20" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html"><img src="assets/almoco-solidario-prefeitura.svg" alt="Arte oficial da Prefeitura de Tambaú do Almoço Solidário, domingo 20 de dezembro, na Casa da Criança"></a>
+          <a class="foto-box" href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html"><img class="arte" src="assets/almoco-solidario-prefeitura.svg" alt="Arte oficial da Prefeitura de Tambaú do Almoço Solidário, domingo 20 de dezembro, na Casa da Criança"></a>
           <div class="corpo">
             <span class="etiqueta azul">Agenda</span>
             <h3><a href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html">Almoço Solidário reúne famílias na Casa da Criança neste domingo (20)</a></h3>
@@ -565,7 +576,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="covid-alta-pais-moradores-cobram-boletim-tambau" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/covid-alta-pais-moradores-cobram-boletim-tambau.html"><img src="assets/covid-vacina.svg" alt="Frasco de vacina contra a Covid-19 e seringa"></a>
+          <a class="foto-box" href="noticias/covid-alta-pais-moradores-cobram-boletim-tambau.html"><img class="arte" src="assets/covid-vacina.svg" alt="Frasco de vacina contra a Covid-19 e seringa"></a>
           <div class="corpo">
             <span class="etiqueta">Saúde</span>
             <h3><a href="noticias/covid-alta-pais-moradores-cobram-boletim-tambau.html">Covid em alta no país: moradores cobram boletim atualizado de Tambaú</a></h3>
@@ -575,7 +586,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="camara-titulo-cidadao-tambauense" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/camara-titulo-cidadao-tambauense.html"><img src="assets/camara-cidadao.svg" alt="Arte oficial da Câmara com os homenageados do Título de Cidadão Tambauense" style="object-position:center 12%"></a>
+          <a class="foto-box" href="noticias/camara-titulo-cidadao-tambauense.html"><img class="arte" src="assets/camara-cidadao.svg" alt="Arte oficial da Câmara com os homenageados do Título de Cidadão Tambauense" style="object-position:center 12%"></a>
           <div class="corpo">
             <span class="etiqueta azul">Câmara</span>
             <h3><a href="noticias/camara-titulo-cidadao-tambauense.html">Câmara entrega Título de Cidadão Tambauense nesta segunda (14)</a></h3>
@@ -585,7 +596,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="acet-encontro-produtores-rurais" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/acet-encontro-produtores-rurais.html"><img src="assets/acet-produtores.svg" alt="Participantes do 2º Encontro de Produtores Rurais de Tambaú"></a>
+          <a class="foto-box" href="noticias/acet-encontro-produtores-rurais.html"><img style="object-position:center 38%" src="assets/acet-produtores.svg" alt="Participantes do 2º Encontro de Produtores Rurais de Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Agro</span>
             <h3><a href="noticias/acet-encontro-produtores-rurais.html">ACET participa do 2º Encontro de Produtores Rurais de Tambaú</a></h3>
@@ -597,7 +608,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 
 
         <article class="item-noticia" data-materia="ajuda-familias-atingidas-temporal" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
-          <a class="foto-box" href="noticias/ajuda-familias-atingidas-temporal.html"><img src="assets/ajuda-familias.svg" alt="Ajuda humanitária enviada às famílias atingidas pelas chuvas"></a>
+          <a class="foto-box" href="noticias/ajuda-familias-atingidas-temporal.html"><img style="object-position:center 40%" src="assets/ajuda-familias.svg" alt="Ajuda humanitária enviada às famílias atingidas pelas chuvas"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
             <h3><a href="noticias/ajuda-familias-atingidas-temporal.html">Ajuda chegou para as famílias atingidas pelo temporal</a></h3>
@@ -617,7 +628,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="inmet-aviso-amarelo-temporal-sabado-12" data-posicao="ultimas" data-data="2026-12-12" data-fixado="nao">
-          <a class="foto-box" href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html"><img src="assets/alerta-temporal.svg" alt="Arte do alerta de temporal publicado pelo Tambaú Online" style="object-position:center 15%"></a>
+          <a class="foto-box" href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html"><img class="arte" src="assets/alerta-temporal.svg" alt="Arte do alerta de temporal publicado pelo Tambaú Online" style="object-position:center 15%"></a>
           <div class="corpo">
             <span class="etiqueta">Alerta</span>
             <h3><a href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html">INMET manteve aviso amarelo de temporal para Tambaú no sábado (12)</a></h3>
@@ -627,7 +638,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="empresarios-parados-12-dias-temporal" data-posicao="ultimas" data-data="2026-12-11" data-fixado="nao">
-          <a class="foto-box" href="noticias/empresarios-parados-12-dias-temporal.html"><img src="assets/empresarios.svg" alt="Morador em meio à lama e móveis destruídos após o temporal em Tambaú"></a>
+          <a class="foto-box" href="noticias/empresarios-parados-12-dias-temporal.html"><img style="object-position:center 40%" src="assets/empresarios.svg" alt="Morador em meio à lama e móveis destruídos após o temporal em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
             <h3><a href="noticias/empresarios-parados-12-dias-temporal.html">12 dias depois do temporal, empresários de Tambaú ainda estão parados</a></h3>
@@ -637,7 +648,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
         </article>
 
         <article class="item-noticia" data-materia="vereador-pede-cancelamento-carnaval-2027" data-posicao="ultimas" data-data="2026-12-10" data-fixado="nao">
-          <a class="foto-box" href="noticias/vereador-pede-cancelamento-carnaval-2027.html"><img src="assets/carnaval.svg" alt="Tambaú Folia 2026, desfile de Carnaval em Tambaú"></a>
+          <a class="foto-box" href="noticias/vereador-pede-cancelamento-carnaval-2027.html"><img style="object-position:center 42%" src="assets/carnaval.svg" alt="Tambaú Folia 2026, desfile de Carnaval em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Política</span>
             <h3><a href="noticias/vereador-pede-cancelamento-carnaval-2027.html">Vereador pede cancelamento do Carnaval 2027 e redirecionamento de recursos</a></h3>
