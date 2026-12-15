@@ -379,21 +379,25 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
     <a href="#policia" data-filtro="policia">Polícia</a>
     <a href="#saude" data-filtro="saude">Saúde</a>
     <a href="#educacao" data-filtro="educacao">Educação</a>
-    <a href="#camara" data-filtro="camara">Câmara</a>
-    <a href="#politica" data-filtro="politica">Política</a>
     <a href="#cultura" data-filtro="cultura">Cultura</a>
     <a href="#agro" data-filtro="agro">Agro</a>
-    <a href="#agenda" data-filtro="agenda">Agenda</a>
-    <a href="#alerta" data-filtro="alerta">Alerta</a>
-    <a href="#luto" data-filtro="luto">Luto</a>
+    <a href="#esporte" data-filtro="esporte">Esporte</a>
     <a href="#servico" data-filtro="servico">Serviço</a>
-    <a href="#tempo">Tempo</a>
-    <a href="#oficial">Oficiais</a>
+    <a href="#luto" data-filtro="luto">Luto</a>
+    <a href="empregos.html">Empregos</a>
     <a href="#anuncie" class="destaque">Anuncie</a>
   </div>
 </nav>
 
 <main class="wrap" id="inicio">
+  <!-- MENU BÁSICO DE EDITORIAS (15/12/2026, pedido do Wanderson):
+       Início · Cidade · Polícia · Saúde · Educação · Cultura · Agro ·
+       Esporte · Serviço · Luto · Empregos (+ Anuncie discreto).
+       Matéria nova entra sempre numa editoria básica destas; seção nova
+       no menu só com aprovação do Wanderson. Câmara/Política/Alerta/
+       Oficiais -> Cidade; Agenda/Tempo -> Serviço (selo do card mantém
+       o nome específico). Empregos é página própria: empregos.html -->
+
 
   <!-- =====================================================================
      DESTAQUES DA HOME: COMO TROCAR A NOTÍCIA PRINCIPAL (leia antes de editar)
@@ -474,7 +478,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
   <section class="hero">
     <div class="hero-grid">
       <!-- fixado: alerta de chuva de terça 15/12/2026, vale até o fim do dia -->
-      <article class="manchete" data-materia="semana-chuva-forte-terca-mais-critica" data-editoria="alerta" data-posicao="principal" data-data="2026-12-15" data-fixado="sim">
+      <article class="manchete" data-materia="semana-chuva-forte-terca-mais-critica" data-editoria="cidade" data-posicao="principal" data-data="2026-12-15" data-fixado="sim">
         <img class="foto" src="assets/alerta-chuva.svg" alt="Nuvens de tempestade sobre a cidade">
         <div class="veu"></div>
         <div class="texto">
@@ -598,7 +602,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="almoco-solidario-casa-da-crianca-domingo-20" data-editoria="agenda" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+        <article class="item-noticia" data-materia="almoco-solidario-casa-da-crianca-domingo-20" data-editoria="servico" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html"><img class="arte" src="assets/almoco-solidario-prefeitura.svg" alt="Arte oficial da Prefeitura de Tambaú do Almoço Solidário, domingo 20 de dezembro, na Casa da Criança"></a>
           <div class="corpo">
             <span class="etiqueta azul">Agenda</span>
@@ -618,7 +622,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="camara-titulo-cidadao-tambauense" data-editoria="camara" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+        <article class="item-noticia" data-materia="camara-titulo-cidadao-tambauense" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/camara-titulo-cidadao-tambauense.html"><img class="arte" src="assets/camara-cidadao.svg" alt="Arte oficial da Câmara com os homenageados do Título de Cidadão Tambauense" style="object-position:center 12%"></a>
           <div class="corpo">
             <span class="etiqueta azul">Câmara</span>
@@ -660,7 +664,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="inmet-aviso-amarelo-temporal-sabado-12" data-editoria="alerta" data-posicao="ultimas" data-data="2026-12-12" data-fixado="nao">
+        <article class="item-noticia" data-materia="inmet-aviso-amarelo-temporal-sabado-12" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-12" data-fixado="nao">
           <a class="foto-box" href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html"><img class="arte" src="assets/alerta-temporal.svg" alt="Arte do alerta de temporal publicado pelo Tambaú Online" style="object-position:center 15%"></a>
           <div class="corpo">
             <span class="etiqueta">Alerta</span>
@@ -680,7 +684,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="vereador-pede-cancelamento-carnaval-2027" data-editoria="politica" data-posicao="ultimas" data-data="2026-12-10" data-fixado="nao">
+        <article class="item-noticia" data-materia="vereador-pede-cancelamento-carnaval-2027" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-10" data-fixado="nao">
           <a class="foto-box" href="noticias/vereador-pede-cancelamento-carnaval-2027.html"><img style="object-position:center 42%" src="assets/carnaval.svg" alt="Tambaú Folia 2026, desfile de Carnaval em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Política</span>
@@ -1024,7 +1028,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 <script>
 /* Filtro por editoria: menu mostra só matérias da editoria (hash compartilhável) */
 (function(){
-  var ED={cidade:'Cidade',policia:'Polícia',saude:'Saúde',educacao:'Educação',camara:'Câmara',politica:'Política',cultura:'Cultura',agro:'Agro',agenda:'Agenda',alerta:'Alerta',luto:'Luto',servico:'Serviço'};
+  var ED={cidade:'Cidade',policia:'Polícia',saude:'Saúde',educacao:'Educação',cultura:'Cultura',agro:'Agro',esporte:'Esporte',servico:'Serviço',luto:'Luto'};
   var view=document.getElementById('editoria-view'); if(!view) return;
   var titulo=view.querySelector('h2'), cont=view.querySelector('.editoria-contagem'), grade=view.querySelector('.grade-editoria');
   function cardDe(art){
