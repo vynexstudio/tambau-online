@@ -334,6 +334,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 .chamada img{object-fit:contain;background:var(--navy)}
 @media(max-width:759px){.chamada img{max-height:none;height:auto}}
 .materia figure img{max-height:80vh;object-fit:contain;background:var(--navy)}
+nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)}
 </style>
 <!-- Google Analytics 4 (medição de audiência) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
@@ -369,13 +370,20 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 <nav class="menu">
   <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-editorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
   <div class="wrap" id="menu-editorias">
-    <a href="../index.html">Início</a>
-    <a href="../index.html#ultimas">Cidade</a>
-    <a href="../index.html#ultimas">Polícia</a>
-    <a href="../index.html#ultimas">Cultura</a>
-    <a href="../index.html#ultimas">Educação</a>
+    <a href="../index.html#inicio" data-filtro="inicio">Início</a>
+    <a href="../index.html#cidade" data-filtro="cidade">Cidade</a>
+    <a href="../index.html#policia" data-filtro="policia">Polícia</a>
+    <a href="../index.html#saude" data-filtro="saude">Saúde</a>
+    <a href="../index.html#educacao" data-filtro="educacao">Educação</a>
+    <a href="../index.html#camara" data-filtro="camara">Câmara</a>
+    <a href="../index.html#politica" data-filtro="politica">Política</a>
+    <a href="../index.html#cultura" data-filtro="cultura">Cultura</a>
+    <a href="../index.html#agro" data-filtro="agro">Agro</a>
+    <a href="../index.html#agenda" data-filtro="agenda">Agenda</a>
+    <a href="../index.html#alerta" data-filtro="alerta">Alerta</a>
+    <a href="../index.html#luto" data-filtro="luto">Luto</a>
+    <a href="../index.html#servico" data-filtro="servico">Serviço</a>
     <a href="../index.html#tempo">Tempo</a>
-    <a href="../index.html#alertas">Alertas</a>
     <a href="../index.html#oficial">Publicações oficiais</a>
     <a href="../index.html#anuncie" class="destaque">Anuncie</a>
   </div>

@@ -326,6 +326,18 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 .chamada img{object-fit:contain;background:var(--navy)}
 @media(max-width:759px){.chamada img{max-height:none;height:auto}}
 .materia figure img{max-height:80vh;object-fit:contain;background:var(--navy)}
+
+/* ===== Filtro por editoria (15/12/2026, pedido do Wanderson) ===== */
+nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:760px){nav.menu .wrap a.ativo{border-left:4px solid var(--red)}}
+#editoria-view{display:none;padding:26px 0 10px}
+body.filtrando #editoria-view{display:block}
+body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:none}
+.grade-editoria{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.grade-editoria{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.grade-editoria{grid-template-columns:1fr 1fr 1fr}}
+.editoria-vazia{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 22px;color:var(--muted);font-size:1rem}
+.editoria-contagem{color:var(--muted);font-size:.9rem;margin:-6px 0 16px}
 </style>
 <!-- Google Analytics 4 (medição de audiência) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
@@ -362,13 +374,20 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 <nav class="menu">
   <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-editorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
   <div class="wrap" id="menu-editorias">
-    <a href="#inicio">Início</a>
-    <a href="#ultimas">Cidade</a>
-    <a href="#ultimas">Polícia</a>
-    <a href="#ultimas">Cultura</a>
-    <a href="#ultimas">Educação</a>
+    <a href="#inicio" data-filtro="inicio">Início</a>
+    <a href="#cidade" data-filtro="cidade">Cidade</a>
+    <a href="#policia" data-filtro="policia">Polícia</a>
+    <a href="#saude" data-filtro="saude">Saúde</a>
+    <a href="#educacao" data-filtro="educacao">Educação</a>
+    <a href="#camara" data-filtro="camara">Câmara</a>
+    <a href="#politica" data-filtro="politica">Política</a>
+    <a href="#cultura" data-filtro="cultura">Cultura</a>
+    <a href="#agro" data-filtro="agro">Agro</a>
+    <a href="#agenda" data-filtro="agenda">Agenda</a>
+    <a href="#alerta" data-filtro="alerta">Alerta</a>
+    <a href="#luto" data-filtro="luto">Luto</a>
+    <a href="#servico" data-filtro="servico">Serviço</a>
     <a href="#tempo">Tempo</a>
-    <a href="#alertas">Alertas</a>
     <a href="#oficial">Publicações oficiais</a>
     <a href="#anuncie" class="destaque">Anuncie</a>
   </div>
@@ -445,11 +464,17 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
      - Desafixar: volte data-fixado="nao", apague o comentário do motivo
        e siga o passo a passo normal de troca/descida.
      ===================================================================== -->
+    <section id="editoria-view" aria-live="polite">
+    <div class="secao-titulo"><h2>Editoria</h2></div>
+    <p class="editoria-contagem"></p>
+    <div class="grade-editoria"></div>
+  </section>
+
   <!-- Manchete + destaques -->
   <section class="hero">
     <div class="hero-grid">
       <!-- fixado: alerta de chuva de terça 15/12/2026, vale até o fim do dia -->
-      <article class="manchete" data-materia="semana-chuva-forte-terca-mais-critica" data-posicao="principal" data-data="2026-12-15" data-fixado="sim">
+      <article class="manchete" data-materia="semana-chuva-forte-terca-mais-critica" data-editoria="alerta" data-posicao="principal" data-data="2026-12-15" data-fixado="sim">
         <img class="foto" src="assets/alerta-chuva.svg" alt="Nuvens de tempestade sobre a cidade">
         <div class="veu"></div>
         <div class="texto">
@@ -465,7 +490,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
       </article>
 
       <div class="destaques">
-        <article class="card" data-materia="sindicato-cobra-transparencia-fundeb-tambau" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
+        <article class="card" data-materia="sindicato-cobra-transparencia-fundeb-tambau" data-editoria="educacao" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/sindicato-cobra-transparencia-fundeb-tambau.html">
             <img class="arte" src="assets/fundeb-sindicato.svg" alt="Arte do Sindicato dos Servidores Municipais de Tambaú com o presidente Cidinho Boava cobrando transparência sobre o FUNDEB">
             <span class="etiqueta azul">Educação</span>
@@ -478,7 +503,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="card" data-materia="encontro-regional-igualdade-racial-tambau" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
+        <article class="card" data-materia="encontro-regional-igualdade-racial-tambau" data-editoria="cidade" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/encontro-regional-igualdade-racial-tambau.html">
             <img class="arte" src="assets/encontro-igualdade-racial.svg" alt="Arte oficial da Prefeitura de Tambaú do 1º Encontro Regional dos Conselhos e Coletivos de Promoção da Igualdade Racial">
             <span class="etiqueta azul">Cidade</span>
@@ -513,7 +538,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
     <section id="ultimas">
       <div class="secao-titulo"><h2>Últimas notícias</h2></div>
       <div class="lista-noticias">
-        <article class="item-noticia" data-materia="tambau-se-despede-ex-policial-militar-sasaki" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
+        <article class="item-noticia" data-materia="tambau-se-despede-ex-policial-militar-sasaki" data-editoria="luto" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/tambau-se-despede-ex-policial-militar-sasaki.html"><img style="object-position:center 28%" src="assets/sasaki-familia.svg" alt="Sasaki, de cabelos brancos e blusa verde-água, ao lado de familiares"></a>
           <div class="corpo">
             <span class="etiqueta">Luto</span>
@@ -523,7 +548,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="procon-tambau-suspende-atendimento-presencial" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
+        <article class="item-noticia" data-materia="procon-tambau-suspende-atendimento-presencial" data-editoria="servico" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/procon-tambau-suspende-atendimento-presencial.html"><img class="arte" src="assets/procon-tambau.svg" alt="Arte oficial da Prefeitura de Tambaú com o comunicado de férias do PROCON Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Serviço</span>
@@ -533,7 +558,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="operacao-carreta-do-milhao-santa-casa-casa-branca" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+        <article class="item-noticia" data-materia="operacao-carreta-do-milhao-santa-casa-casa-branca" data-editoria="policia" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/operacao-carreta-do-milhao-santa-casa-casa-branca.html"><img style="object-position:center 45%" src="assets/carreta-do-milhao.svg" alt="Viatura da Polícia Militar durante a Operação Carreta do Milhão"></a>
           <div class="corpo">
             <span class="etiqueta ">Polícia • Região</span>
@@ -543,7 +568,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="rotary-club-premia-alunos-bolsas-integrais" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+        <article class="item-noticia" data-materia="rotary-club-premia-alunos-bolsas-integrais" data-editoria="educacao" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/rotary-club-premia-alunos-bolsas-integrais.html"><img class="arte" src="assets/rotary.svg" alt="Premiação de alunos pelo Rotary Club de Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Educação</span>
@@ -553,7 +578,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="presepio-mecanico-rocco-abertura" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
+        <article class="item-noticia" data-materia="presepio-mecanico-rocco-abertura" data-editoria="cultura" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
           <a class="foto-box" href="noticias/presepio-mecanico-rocco-abertura.html"><img style="object-position:center 35%" src="assets/presepio.svg" alt="Presépio Mecânico Rocco, em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta ">Cultura</span>
@@ -563,7 +588,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="ferias-escolares-acidentes-criancas" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+        <article class="item-noticia" data-materia="ferias-escolares-acidentes-criancas" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/ferias-escolares-acidentes-criancas.html"><img style="object-position:center 45%" src="assets/ferias-escolares-criancas.svg" alt="Duas crianças pequenas brincando com blocos de madeira no chão de casa, vistas de cima"></a>
           <div class="corpo">
             <span class="etiqueta">Saúde</span>
@@ -573,7 +598,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="almoco-solidario-casa-da-crianca-domingo-20" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+        <article class="item-noticia" data-materia="almoco-solidario-casa-da-crianca-domingo-20" data-editoria="agenda" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html"><img class="arte" src="assets/almoco-solidario-prefeitura.svg" alt="Arte oficial da Prefeitura de Tambaú do Almoço Solidário, domingo 20 de dezembro, na Casa da Criança"></a>
           <div class="corpo">
             <span class="etiqueta azul">Agenda</span>
@@ -583,7 +608,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="covid-alta-pais-moradores-cobram-boletim-tambau" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+        <article class="item-noticia" data-materia="covid-alta-pais-moradores-cobram-boletim-tambau" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/covid-alta-pais-moradores-cobram-boletim-tambau.html"><img class="arte" src="assets/covid-vacina.svg" alt="Frasco de vacina contra a Covid-19 e seringa"></a>
           <div class="corpo">
             <span class="etiqueta">Saúde</span>
@@ -593,7 +618,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="camara-titulo-cidadao-tambauense" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+        <article class="item-noticia" data-materia="camara-titulo-cidadao-tambauense" data-editoria="camara" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/camara-titulo-cidadao-tambauense.html"><img class="arte" src="assets/camara-cidadao.svg" alt="Arte oficial da Câmara com os homenageados do Título de Cidadão Tambauense" style="object-position:center 12%"></a>
           <div class="corpo">
             <span class="etiqueta azul">Câmara</span>
@@ -603,7 +628,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="acet-encontro-produtores-rurais" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
+        <article class="item-noticia" data-materia="acet-encontro-produtores-rurais" data-editoria="agro" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
           <a class="foto-box" href="noticias/acet-encontro-produtores-rurais.html"><img style="object-position:center 38%" src="assets/acet-produtores.svg" alt="Participantes do 2º Encontro de Produtores Rurais de Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Agro</span>
@@ -615,7 +640,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 
 
 
-        <article class="item-noticia" data-materia="ajuda-familias-atingidas-temporal" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
+        <article class="item-noticia" data-materia="ajuda-familias-atingidas-temporal" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
           <a class="foto-box" href="noticias/ajuda-familias-atingidas-temporal.html"><img style="object-position:center 40%" src="assets/ajuda-familias.svg" alt="Ajuda humanitária enviada às famílias atingidas pelas chuvas"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
@@ -625,7 +650,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="clamor-pela-nacao-praca-da-biblia" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
+        <article class="item-noticia" data-materia="clamor-pela-nacao-praca-da-biblia" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
           <a class="foto-box" href="noticias/clamor-pela-nacao-praca-da-biblia.html" style="background:#fff;display:flex;align-items:center;justify-content:center"><img src="assets/logo.svg" alt="Tambaú Online" style="object-fit:contain;padding:18px"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
@@ -635,7 +660,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="inmet-aviso-amarelo-temporal-sabado-12" data-posicao="ultimas" data-data="2026-12-12" data-fixado="nao">
+        <article class="item-noticia" data-materia="inmet-aviso-amarelo-temporal-sabado-12" data-editoria="alerta" data-posicao="ultimas" data-data="2026-12-12" data-fixado="nao">
           <a class="foto-box" href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html"><img class="arte" src="assets/alerta-temporal.svg" alt="Arte do alerta de temporal publicado pelo Tambaú Online" style="object-position:center 15%"></a>
           <div class="corpo">
             <span class="etiqueta">Alerta</span>
@@ -645,7 +670,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="empresarios-parados-12-dias-temporal" data-posicao="ultimas" data-data="2026-12-11" data-fixado="nao">
+        <article class="item-noticia" data-materia="empresarios-parados-12-dias-temporal" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-11" data-fixado="nao">
           <a class="foto-box" href="noticias/empresarios-parados-12-dias-temporal.html"><img style="object-position:center 40%" src="assets/empresarios.svg" alt="Morador em meio à lama e móveis destruídos após o temporal em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
@@ -655,7 +680,7 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
           </div>
         </article>
 
-        <article class="item-noticia" data-materia="vereador-pede-cancelamento-carnaval-2027" data-posicao="ultimas" data-data="2026-12-10" data-fixado="nao">
+        <article class="item-noticia" data-materia="vereador-pede-cancelamento-carnaval-2027" data-editoria="politica" data-posicao="ultimas" data-data="2026-12-10" data-fixado="nao">
           <a class="foto-box" href="noticias/vereador-pede-cancelamento-carnaval-2027.html"><img style="object-position:center 42%" src="assets/carnaval.svg" alt="Tambaú Folia 2026, desfile de Carnaval em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Política</span>
@@ -993,6 +1018,61 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
   nav.querySelectorAll('.wrap a').forEach(function(a){a.addEventListener('click',fechar);});
   document.addEventListener('click',function(e){if(nav.classList.contains('aberto')&&!nav.contains(e.target))fechar();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});
+})();
+</script>
+
+<script>
+/* Filtro por editoria: menu mostra só matérias da editoria (hash compartilhável) */
+(function(){
+  var ED={cidade:'Cidade',policia:'Polícia',saude:'Saúde',educacao:'Educação',camara:'Câmara',politica:'Política',cultura:'Cultura',agro:'Agro',agenda:'Agenda',alerta:'Alerta',luto:'Luto',servico:'Serviço'};
+  var view=document.getElementById('editoria-view'); if(!view) return;
+  var titulo=view.querySelector('h2'), cont=view.querySelector('.editoria-contagem'), grade=view.querySelector('.grade-editoria');
+  function cardDe(art){
+    var link=art.querySelector('a[href^="noticias/"]'); if(!link) return null;
+    var href=link.getAttribute('href');
+    var img=art.querySelector('img'), et=art.querySelector('.etiqueta');
+    var tit=art.querySelector('h1,h3'), res=art.querySelector('p');
+    var meta=art.querySelector('.meta'), cred=art.querySelector('.credito');
+    var dataTxt='';
+    if(meta){var m=meta.textContent.match(/\d{1,2} de [a-zç]+ de \d{4}/); if(m) dataTxt=m[0];}
+    var c=document.createElement('article'); c.className='card';
+    var fb=document.createElement('a'); fb.className='foto-box'; fb.href=href;
+    if(img){var i=document.createElement('img'); i.src=img.getAttribute('src'); i.alt=img.alt||'';
+      if(img.className) i.className=img.className;
+      if(img.getAttribute('style')) i.setAttribute('style',img.getAttribute('style'));
+      fb.appendChild(i);}
+    if(et){var e=document.createElement('span'); e.className=et.className; e.textContent=et.textContent; fb.appendChild(e);}
+    c.appendChild(fb);
+    var corpo=document.createElement('div'); corpo.className='corpo';
+    var h=document.createElement('h3'); var a=document.createElement('a'); a.href=href; a.textContent=tit?tit.textContent.trim():'';
+    h.appendChild(a); corpo.appendChild(h);
+    if(res){var p=document.createElement('p'); p.textContent=res.textContent.trim(); corpo.appendChild(p);}
+    var mt=document.createElement('div'); mt.className='meta';
+    if(dataTxt){var s=document.createElement('span'); s.textContent=dataTxt; mt.appendChild(s);}
+    var lm=document.createElement('a'); lm.className='leia-mais'; lm.href=href; lm.textContent='Leia mais'; mt.appendChild(lm);
+    corpo.appendChild(mt);
+    if(cred){var cr=document.createElement('span'); cr.className='credito'; cr.textContent=cred.textContent.trim(); corpo.appendChild(cr);}
+    c.appendChild(corpo); return c;
+  }
+  function aplicar(){
+    var hash=(location.hash||'').replace('#','').toLowerCase();
+    document.querySelectorAll('nav.menu a[data-filtro]').forEach(function(a){
+      a.classList.toggle('ativo', a.getAttribute('data-filtro')===(ED[hash]?hash:'inicio'));
+    });
+    if(!ED[hash]){document.body.classList.remove('filtrando'); return;}
+    var arts=Array.prototype.slice.call(document.querySelectorAll('article[data-editoria="'+hash+'"]'));
+    arts.sort(function(x,y){return (y.getAttribute('data-data')||'').localeCompare(x.getAttribute('data-data')||'');});
+    titulo.textContent=ED[hash];
+    cont.textContent=arts.length===1?'1 matéria nesta editoria':arts.length+' matérias nesta editoria';
+    grade.innerHTML='';
+    if(!arts.length){var v=document.createElement('div'); v.className='editoria-vazia';
+      v.textContent='Nenhuma matéria nesta editoria ainda.'; grade.appendChild(v);}
+    arts.forEach(function(art){var c=cardDe(art); if(c) grade.appendChild(c);});
+    document.body.classList.add('filtrando');
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',aplicar);
+  aplicar();
 })();
 </script>
 </body>
