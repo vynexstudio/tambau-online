@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/jornada-42-horas-duas-folgas-tambau.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
+      <news:title>Jornada de 42 horas e duas folgas por semana começam nesta quarta; veja o que muda em Tambaú</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/concurso-camara-tambau-retificacao-inscricoes-prova-janeiro.html</loc>
     <news:news>
       <news:publication>
@@ -43,6 +54,17 @@
       </news:publication>
       <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
       <news:title>Presépio Rocco: mais de 80 anos de tradição do Natal em Tambaú</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/mpox-primeira-morte-sao-paulo-2026.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
+      <news:title>Mpox: São Paulo confirma primeira morte de 2026; estado soma 897 casos</news:title>
     </news:news>
   </url>
   <url>
