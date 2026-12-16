@@ -13,6 +13,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/dengue-tambau-boletim-seis-positivos.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
+      <news:title>Dengue em Tambaú: boletim aponta 6 casos positivos</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/jornada-42-horas-duas-folgas-tambau.html</loc>
     <news:news>
       <news:publication>
@@ -65,6 +76,17 @@
       </news:publication>
       <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
       <news:title>Alerta laranja: tempestade forte hoje em Tambaú, diz INMET</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/sindicato-pede-vacinacao-covid-servidores-tambau.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
+      <news:title>Covid em Tambaú: boletim oficial aponta 65 casos positivos</news:title>
     </news:news>
   </url>
   <url>
@@ -156,17 +178,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://tambauonline.com.br/noticias/sindicato-pede-vacinacao-covid-servidores-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Sindicato pede vacinação e proteção contra a Covid para servidores de Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://tambauonline.com.br/noticias/tambau-se-despede-ex-policial-militar-sasaki.html</loc>
     <news:news>
       <news:publication>
@@ -175,83 +186,6 @@
       </news:publication>
       <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
       <news:title>Tambaú se despede do ex-policial militar Sasaki</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/acet-encontro-produtores-rurais.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T12:00:00-03:00</news:publication_date>
-      <news:title>ACET participa do 2º Encontro de Produtores Rurais de Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/almoco-solidario-casa-da-crianca-domingo-20.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T12:00:00-03:00</news:publication_date>
-      <news:title>Almoço Solidário reúne famílias na Casa da Criança neste domingo (20)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/camara-titulo-cidadao-tambauense.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T12:00:00-03:00</news:publication_date>
-      <news:title>Câmara entrega Título de Cidadão Tambauense nesta segunda (14)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/covid-alta-pais-moradores-cobram-boletim-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T12:00:00-03:00</news:publication_date>
-      <news:title>Covid em alta no país: moradores cobram boletim atualizado de Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/ferias-escolares-acidentes-criancas.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T12:00:00-03:00</news:publication_date>
-      <news:title>Férias escolares: acidentes com crianças aumentam e pediatras alertam para riscos dentro de casa</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/operacao-carreta-do-milhao-santa-casa-casa-branca.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T12:00:00-03:00</news:publication_date>
-      <news:title>Operação Carreta do Milhão: GAECO faz buscas na Santa Casa de Casa Branca</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/rotary-club-premia-alunos-bolsas-integrais.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T12:00:00-03:00</news:publication_date>
-      <news:title>Rotary Club premia alunos de Tambaú e entrega duas bolsas integrais</news:title>
     </news:news>
   </url>
 </urlset>
