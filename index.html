@@ -84,20 +84,20 @@ nav.menu a.destaque{color:#ffb3b6}
 .credito{font-size:.72rem;color:#8fa1b5}
 
 /* ===== Corpo / lateral ===== */
-/* LAYOUT TEMPORÁRIO (14/12/2026, pedido do Wanderson): sem anunciante ainda,
-   "Mais lidas" saiu da coluna da direita e foi para baixo das Últimas notícias
-   (área "extras") para tapar o buraco cinza. Para voltar ao layout anterior
-   quando houver notícias suficientes e anunciantes: mover a seção "Mais lidas"
-   de volta para dentro do <aside>, apagar o bloco .extras e as grid-areas
-   abaixo, e usar a coluna da direita (abaixo dos widgets) como espaço do
-   anunciante. No celular a ordem continua: notícias, tempo/alertas/câmbio,
-   mais lidas. */
-.corpo-grid{display:grid;grid-template-columns:1fr;gap:26px;padding:26px 0 10px;grid-template-areas:"noticias" "lateral" "extras"}
+/* 16/12/2026 (pedido do Wanderson): Últimas notícias mostra as 10 mais
+   recentes e o botão "Mais notícias >" revela a lista completa;
+   "Mais lidas da semana" fica na lateral direita, abaixo dos Alertas
+   do INMET e acima do Câmbio. No celular: notícias, depois a lateral
+   na mesma ordem (tempo, alertas, mais lidas, câmbio, oficiais). */
+.corpo-grid{display:grid;grid-template-columns:1fr;gap:26px;padding:26px 0 10px;grid-template-areas:"noticias" "lateral"}
 #ultimas{grid-area:noticias}
 .corpo-grid>aside{grid-area:lateral}
-.extras{grid-area:extras}
-.extras .mais-lidas{display:grid;grid-template-columns:1fr;column-gap:32px}
-@media(min-width:760px){.extras .mais-lidas{grid-template-columns:1fr 1fr}}
+.lista-noticias .item-noticia.oculta-mais{display:none}
+body.buscando #ultimas .item-noticia.oculta-mais{display:grid}
+body.buscando .btn-mais-noticias{display:none}
+.btn-mais-noticias{display:block;width:100%;margin-top:18px;padding:15px 20px;border:none;border-radius:var(--radius);background:var(--navy);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:var(--shadow)}
+.btn-mais-noticias:hover{background:var(--red)}
+.btn-mais-noticias[hidden]{display:none}
 .secao-titulo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .secao-titulo h2{font-size:1.35rem;font-weight:900;color:var(--navy);text-transform:uppercase;letter-spacing:.02em}
 .secao-titulo::after{content:"";flex:1;height:3px;background:linear-gradient(to right,var(--red),transparent);border-radius:2px}
@@ -226,7 +226,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
 @media(min-width:960px){
   .hero-grid{grid-template-columns:1.55fr 1fr}
   .destaques{grid-template-columns:1fr}
-  .corpo-grid{grid-template-columns:1.9fr 1fr;grid-template-areas:"noticias lateral" "extras lateral"}
+  .corpo-grid{grid-template-columns:1.9fr 1fr;grid-template-areas:"noticias lateral"}
   .precos{grid-template-columns:repeat(3,1fr)}
   .item-noticia{grid-template-columns:230px 1fr}
 }
@@ -649,7 +649,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
   <div class="corpo-grid">
     <section id="ultimas">
       <div class="secao-titulo"><h2>Últimas notícias</h2></div>
-      <div class="lista-noticias">
+      <div class="lista-noticias" id="lista-ultimas">
         <article class="item-noticia" data-materia="caminhao-tomba-vicinal-mococa-tambau" data-editoria="policia" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
           <a class="foto-box" href="noticias/caminhao-tomba-vicinal-mococa-tambau.html"><img class="arte" src="assets/caminhao-vicinal-foto-v2.svg" alt="Arte do Tambaú Online sobre caminhão tombado na vicinal Mococa–Tambaú"></a>
           <div class="corpo"><span class="etiqueta azul">Polícia</span>
@@ -889,6 +889,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
       </div>
+      <button type="button" class="btn-mais-noticias" id="btn-mais-noticias" aria-expanded="false" aria-controls="lista-ultimas" hidden>Mais notícias &gt;</button>
     </section>
 
     <aside>
@@ -912,6 +913,19 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
       </section>
 
 
+      <section class="widget" id="mais-lidas">
+        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a2 2 0 0 0 4 0c0-1-.5-1.8-.5-1.8S17 10 17 14a5 5 0 0 1-10 0c0-4 4-6 5-11z"/></svg>Mais lidas da semana</span></div>
+        <div class="conteudo">
+          <ol class="mais-lidas">
+            <li><span class="num">1</span><div><a href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html">Alerta de temporal em Tambaú</a><small>12 de dezembro de 2026</small></div></li>
+            <li><span class="num">2</span><div><a href="noticias/vereador-pede-cancelamento-carnaval-2027.html">Vereador pede cancelamento do Carnaval 2027</a><small>10 de dezembro de 2026</small></div></li>
+            <li><span class="num">3</span><div><a href="noticias/empresarios-parados-12-dias-temporal.html">Empresários ainda parados após o temporal</a><small>11 de dezembro de 2026</small></div></li>
+            <li><span class="num">4</span><div><a href="noticias/rotary-club-premia-alunos-bolsas-integrais.html">Rotary premia alunos e entrega duas bolsas integrais</a><small>14 de dezembro de 2026</small></div></li>
+            <li><span class="num">5</span><div><a href="noticias/presepio-mecanico-rocco-abertura.html">Presépio Mecânico Rocco abre nesta segunda</a><small>13 de dezembro de 2026</small></div></li>
+          </ol>
+        </div>
+      </section>
+
       <section class="widget">
         <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>Câmbio</span><span class="ponto" title="Ao vivo"></span></div>
         <div class="conteudo" id="cambio-conteudo">
@@ -931,23 +945,6 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
       </section>
     </aside>
 
-    <!-- Espaço temporário anti-buraco (ver comentário no CSS): quando houver
-         anunciante, "Mais lidas" volta para a coluna da direita e este espaço
-         vira área de anúncio / mais notícias. -->
-    <div class="extras">
-      <section class="widget">
-        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a2 2 0 0 0 4 0c0-1-.5-1.8-.5-1.8S17 10 17 14a5 5 0 0 1-10 0c0-4 4-6 5-11z"/></svg>Mais lidas da semana</span></div>
-        <div class="conteudo">
-          <ol class="mais-lidas">
-            <li><span class="num">1</span><div><a href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html">Alerta de temporal em Tambaú</a><small>12 de dezembro de 2026</small></div></li>
-            <li><span class="num">2</span><div><a href="noticias/vereador-pede-cancelamento-carnaval-2027.html">Vereador pede cancelamento do Carnaval 2027</a><small>10 de dezembro de 2026</small></div></li>
-            <li><span class="num">3</span><div><a href="noticias/empresarios-parados-12-dias-temporal.html">Empresários ainda parados após o temporal</a><small>11 de dezembro de 2026</small></div></li>
-            <li><span class="num">4</span><div><a href="noticias/rotary-club-premia-alunos-bolsas-integrais.html">Rotary premia alunos e entrega duas bolsas integrais</a><small>14 de dezembro de 2026</small></div></li>
-            <li><span class="num">5</span><div><a href="noticias/presepio-mecanico-rocco-abertura.html">Presépio Mecânico Rocco abre nesta segunda</a><small>13 de dezembro de 2026</small></div></li>
-          </ol>
-        </div>
-      </section>
-    </div>
   </div>
 </main>
 
@@ -1281,13 +1278,33 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 </script>
 
 <script>
+/* Últimas notícias: 10 mais recentes + botão "Mais notícias >" (16/12/2026) */
+(function(){
+  var lista=document.getElementById('lista-ultimas'), btn=document.getElementById('btn-mais-noticias');
+  if(!lista||!btn) return;
+  var itens=lista.querySelectorAll('.item-noticia'), LIMITE=10, expandido=false;
+  if(itens.length<=LIMITE) return;
+  function aplicar(){
+    itens.forEach(function(a,i){a.classList.toggle('oculta-mais',!expandido&&i>=LIMITE);});
+    btn.setAttribute('aria-expanded',expandido?'true':'false');
+    btn.innerHTML=expandido?'Menos notícias &lt;':'Mais notícias &gt;';
+  }
+  btn.hidden=false; aplicar();
+  btn.addEventListener('click',function(){
+    expandido=!expandido; aplicar();
+    if(!expandido) document.getElementById('ultimas').scrollIntoView({behavior:'smooth'});
+  });
+})();
+</script>
+
+<script>
 (function(){var f=document.getElementById('busca-form'),i=document.getElementById('busca-input'),s=document.getElementById('busca-status');if(!f)return;
 function norm(x){return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-f.addEventListener('submit',function(e){e.preventDefault();var q=norm(i.value.trim());var arts=document.querySelectorAll('article[data-materia]');var n=0,first=null;
+f.addEventListener('submit',function(e){e.preventDefault();var q=norm(i.value.trim());document.body.classList.toggle('buscando',!!q);var arts=document.querySelectorAll('article[data-materia]');var n=0,first=null;
 arts.forEach(function(a){var hit=!q||norm(a.textContent).indexOf(q)>-1;a.style.display=hit?'':'none';if(hit){n++;if(!first)first=a;}});
 s.textContent=q?(n?n+' notícia(s) encontrada(s) para “'+i.value.trim()+'”.':'Nenhuma notícia encontrada para “'+i.value.trim()+'”.'):'';
 if(first&&q)first.scrollIntoView({behavior:'smooth',block:'center'});});
-i.addEventListener('input',function(){if(!i.value.trim()){document.querySelectorAll('article[data-materia]').forEach(function(a){a.style.display='';});s.textContent='';}});
+i.addEventListener('input',function(){if(!i.value.trim()){document.querySelectorAll('article[data-materia]').forEach(function(a){a.style.display='';});s.textContent='';document.body.classList.remove('buscando');}});
 })();
 </script>
 </body>
