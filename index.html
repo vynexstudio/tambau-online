@@ -8,16 +8,17 @@
 <meta property="og:title" content="Tambaú Online — O Portal da Cidade">
 <meta property="og:description" content="Notícias, serviços e agenda de Tambaú/SP, atualizados todos os dias.">
 <meta property="og:url" content="https://tambauonline.com.br/">
-<meta property="og:image" content="https://tambauonline.com.br/assets/social/home.jpg">
+<meta property="og:image" content="https://tambauonline.com.br/assets/social/home.svg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://tambauonline.com.br/assets/social/home.jpg">
+<meta name="twitter:image" content="https://tambauonline.com.br/assets/social/home.svg">
 
 <meta name="description" content="Portal de notícias de Tambaú/SP e região: cidade, polícia, cultura, educação, tempo e serviços. A notícia da nossa cidade, perto de você.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon-v2.svg">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon-v2.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-v2.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-v2.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -349,6 +350,88 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 @media(min-width:1024px){.grade-editoria{grid-template-columns:1fr 1fr 1fr}}
 .editoria-vazia{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 22px;color:var(--muted);font-size:1rem}
 .editoria-contagem{color:var(--muted);font-size:.9rem;margin:-6px 0 16px}
+
+/* PREVIA 1+3: cards laterais horizontais, foto em retrato (proporcao das artes)
+   -> some a faixa azul lateral; foto real preenche com cover proporcional */
+.hero-grid{align-items:stretch}
+.destaques{gap:12px}
+.destaques .card{flex-direction:row;min-height:0}
+.destaques .card .foto-box{flex:0 0 128px;aspect-ratio:auto;align-self:stretch}
+.destaques .card .foto-box img{position:absolute;inset:0}
+.destaques .card .foto-box .etiqueta{top:8px;left:8px;font-size:.62rem;padding:3px 7px}
+.destaques .card .corpo{padding:12px 14px;gap:5px;justify-content:center}
+.destaques .card h3{font-size:1rem;line-height:1.28}
+.destaques .card p{font-size:.88rem;-webkit-line-clamp:2;flex:none}
+.destaques .card .credito{display:none}
+@media(min-width:960px){
+ .hero-grid{grid-template-columns:1.5fr 1fr}
+ .manchete{min-height:0}
+ .destaques{grid-template-rows:repeat(3,1fr)}
+ .destaques .card .foto-box{flex-basis:136px}
+}
+@media(max-width:640px){
+ .manchete{min-height:340px}
+ .manchete .veu{background:linear-gradient(to top,rgba(3,27,60,.97) 0%,rgba(3,27,60,.82) 55%,rgba(3,27,60,.35) 100%)}
+ .destaques .card .foto-box{flex-basis:112px}
+ .destaques .card h3{font-size:.98rem}
+ .destaques .card p{display:none}
+}
+
+/* CORRECAO 16/12: NENHUM texto sobre imagem. Manchete: foto limpa no topo,
+   titulo/resumo/meta ABAIXO, fundo branco. Etiquetas dos laterais no corpo.
+   Mantem 1+3 horizontal com azul reduzido. */
+.manchete{display:flex;flex-direction:column;align-items:stretch;background:#fff;min-height:0}
+.manchete img.foto{position:static;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.manchete .veu{display:none}
+.manchete .texto{position:static;background:#fff;color:var(--navy);padding:18px 22px 20px;width:100%}
+.manchete h1{color:var(--navy)}
+.manchete h1 a:hover{color:var(--red)}
+.manchete p{color:var(--muted)}
+.manchete .meta{color:var(--muted)}
+.manchete .meta a{color:var(--red)}
+.destaques .card .foto-box{background:#fff}
+.destaques .card .foto-box img.arte{background:#fff}
+.destaques .card .corpo .etiqueta{position:static;align-self:flex-start;margin:0;font-size:.62rem;padding:3px 8px}
+@media(max-width:640px){
+ .manchete{min-height:0}
+ .manchete img.foto{aspect-ratio:16/10}
+ .manchete .texto{padding:16px}
+}
+
+/* PREVIA FINAL 16/12: 3 destaques menores em lista horizontal.
+   Foto retangular a esquerda; a direita editoria em caixa alta colorida,
+   titulo grande em negrito e resumo cinza curto. NENHUM texto sobre foto. */
+.destaques{gap:14px}
+.destaques .card{flex-direction:row;align-items:stretch;background:#fff;overflow:hidden}
+.destaques .card .foto-box{flex:0 0 152px;align-self:stretch;background:#fff}
+.destaques .card .foto-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.destaques .card .foto-box img.arte{object-fit:contain;background:#fff}
+.destaques .card .corpo{padding:16px 18px;gap:7px;justify-content:center}
+.destaques .card .corpo .etiqueta{background:transparent;padding:0;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
+.destaques .card[data-editoria="educacao"] .etiqueta{color:#1565c0}
+.destaques .card[data-editoria="cidade"] .etiqueta{color:#00897b}
+.destaques .card[data-editoria="cultura"] .etiqueta{color:#7b1fa2}
+.destaques .card h3{font-size:1.24rem;line-height:1.25;font-weight:800;color:var(--navy);margin:0}
+.destaques .card p{display:-webkit-box;font-size:.95rem;line-height:1.45;color:#667085;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.destaques .card .meta,.destaques .card .credito{display:none}
+@media(max-width:640px){
+ .destaques .card .foto-box{flex-basis:118px}
+ .destaques .card .corpo{padding:13px 14px;gap:5px}
+ .destaques .card .corpo .etiqueta{font-size:.72rem}
+ .destaques .card h3{font-size:1.06rem;line-height:1.28}
+ .destaques .card p{font-size:.88rem;-webkit-line-clamp:2}
+}
+
+/* TOPO + BUSCA 16/12 aprovado */
+.topbar .wrap{flex-wrap:wrap;gap:6px 14px}
+.topbar .institucional{display:inline-flex;gap:12px;flex-wrap:wrap}
+.topbar .institucional a{color:#fff;font-weight:700}
+.busca-topo{background:#fff;border-bottom:1px solid #e5e9f0;padding:10px 0}
+.busca-topo form{display:flex;gap:8px;max-width:720px;margin:0 auto}
+.busca-topo input{flex:1;min-width:0;padding:11px 14px;border:1.5px solid #cfd8e3;border-radius:10px;font-size:1rem}
+.busca-topo button{padding:11px 18px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:800;cursor:pointer}
+.busca-status{text-align:center;color:var(--muted);font-size:.9rem;margin-top:6px}
+@media(max-width:640px){.topbar .wrap{justify-content:center;text-align:center}.busca-topo form{padding:0 4px}}
 </style>
 <!-- Google Analytics 4 (medição de audiência) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
@@ -365,6 +448,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
   <div class="wrap">
     <span id="data-hoje">Tambaú/SP</span>
     <span class="tempo-topo" id="tempo-topo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg> Carregando o tempo…</span>
+    <span class="institucional"><a href="sobre.html">Quem somos</a><a href="contato.html">Contato</a><a href="empresas.html">Anuncie conosco</a></span>
     <span class="redes">
       <a href="https://www.instagram.com/tambauonline" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/profile.php?id=61555901923718" target="_blank" rel="noopener">Facebook</a>
@@ -382,6 +466,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
   </div>
 </header>
 
+<div class="busca-topo"><div class="wrap"><form id="busca-form" role="search"><input id="busca-input" type="search" placeholder="Buscar notícia no Tambaú Online…" aria-label="Buscar notícia"><button type="submit">Buscar</button></form><p class="busca-status" id="busca-status" aria-live="polite"></p></div></div>
 <nav class="menu">
   <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-editorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
   <div class="wrap" id="menu-editorias">
@@ -492,7 +577,6 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
       <!-- destaque principal de 16/12/2026: jornada de 42 horas (pedido do Wanderson) -->
       <article class="manchete" data-materia="jornada-42-horas-duas-folgas-tambau" data-editoria="servico" data-posicao="principal" data-data="2026-12-16" data-fixado="sim">
         <img class="foto" src="assets/jornada-42-horas-v2.svg" alt="Operadora de caixa atende clientes em supermercado" style="object-position:62% 32%">
-        <div class="veu"></div>
         <div class="texto">
           <span class="etiqueta">Serviço</span>
           <h1><a href="noticias/jornada-42-horas-duas-folgas-tambau.html">Jornada de 42 horas e duas folgas por semana começam nesta quarta; veja o que muda em Tambaú</a></h1>
@@ -509,11 +593,11 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         <article class="card" data-materia="sindicato-cobra-transparencia-fundeb-tambau" data-editoria="educacao" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/sindicato-cobra-transparencia-fundeb-tambau.html">
             <img class="arte" src="assets/fundeb-sindicato.svg" alt="Arte do Sindicato dos Servidores Municipais de Tambaú com o presidente Cidinho Boava cobrando transparência sobre o FUNDEB">
-            <span class="etiqueta azul">Educação</span>
           </a>
           <div class="corpo">
+            <span class="etiqueta azul">Educação</span>
             <h3><a href="noticias/sindicato-cobra-transparencia-fundeb-tambau.html">Sindicato cobra transparência da Prefeitura sobre recursos do FUNDEB em Tambaú</a></h3>
-            <p>Sindicato dos Servidores protocolou ofício pedindo dados atualizados do fundo da educação: segundo a entidade, o Portal da Transparência só tem dados até junho, quando o saldo era de R$ 1.657.740,15.</p>
+            <p>Ofício pede dados atualizados do fundo da educação.</p>
             <div class="meta"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 15 de dezembro de 2026</span><a class="leia-mais" href="noticias/sindicato-cobra-transparencia-fundeb-tambau.html">Leia mais <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
             <span class="credito">Arte: Divulgação/Sindicato dos Servidores Municipais de Tambaú</span>
           </div>
@@ -522,13 +606,25 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         <article class="card" data-materia="encontro-regional-igualdade-racial-tambau" data-editoria="cidade" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/encontro-regional-igualdade-racial-tambau.html">
             <img class="arte" src="assets/encontro-igualdade-racial.svg" alt="Arte oficial da Prefeitura de Tambaú do 1º Encontro Regional dos Conselhos e Coletivos de Promoção da Igualdade Racial">
-            <span class="etiqueta azul">Cidade</span>
           </a>
           <div class="corpo">
+            <span class="etiqueta azul">Cidade</span>
             <h3><a href="noticias/encontro-regional-igualdade-racial-tambau.html">Tambaú recebe hoje o 1º Encontro Regional dos Conselhos e Coletivos de Promoção da Igualdade Racial</a></h3>
-            <p>Evento acontece nesta terça (15), às 19h30, no Centro de Convenções Zélia Maria de Carvalho Biela, com palestra sobre racismo estrutural e assinatura da Carta de Adesão ao programa Cidade Antirracista, do MPSP.</p>
+            <p>Evento regional com palestra e assinatura da Carta Cidade Antirracista.</p>
             <div class="meta"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 15 de dezembro de 2026</span><a class="leia-mais" href="noticias/encontro-regional-igualdade-racial-tambau.html">Leia mais <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
             <span class="credito">Arte: Divulgação/Prefeitura de Tambaú</span>
+          </div>
+        </article>
+        <article class="card" data-materia="parque-do-noel-celtra-iluminado-tambau" data-editoria="cultura" data-posicao="secundaria" data-data="2026-12-16" data-fixado="nao">
+          <a class="foto-box" href="noticias/parque-do-noel-celtra-iluminado-tambau.html">
+            <img src="assets/parque-noel-celtra-tunel-v3.svg" alt="Túnel de luzes do Parque do Noel no CELTRA, em Tambaú">
+          </a>
+          <div class="corpo">
+            <span class="etiqueta azul">Cultura</span>
+            <h3><a href="noticias/parque-do-noel-celtra-iluminado-tambau.html">Parque do Noel já está iluminado no CELTRA e abre o clima do Natal Iluminado em Tambaú</a></h3>
+            <p>Túnel de luzes, árvore e presépios já podem ser visitados.</p>
+            <div class="meta"><span>16 de dezembro de 2026</span><a class="leia-mais" href="noticias/parque-do-noel-celtra-iluminado-tambau.html">Leia mais</a></div>
+            <span class="credito">Foto: Tambaú Online</span>
           </div>
         </article>
       </div>
@@ -561,12 +657,6 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
             <div class="meta"><span>16 de dezembro de 2026</span><a class="leia-mais" href="noticias/caminhao-tomba-vicinal-mococa-tambau.html">Leia mais</a><span class="credito">Arte: Tambaú Online</span></div>
           </div></article>
 
-        <article class="item-noticia" data-materia="parque-do-noel-celtra-iluminado-tambau" data-editoria="cultura" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
-          <a class="foto-box" href="noticias/parque-do-noel-celtra-iluminado-tambau.html"><img src="assets/parque-noel-celtra-tunel-v3.svg" alt="Túnel de luzes do Parque do Noel no CELTRA, em Tambaú"></a>
-          <div class="corpo"><span class="etiqueta azul">Cultura</span>
-            <h3><a href="noticias/parque-do-noel-celtra-iluminado-tambau.html">Parque do Noel já está iluminado no CELTRA e abre o clima do Natal Iluminado em Tambaú</a></h3><p>Prefeitura mostrou em vídeo, na noite de terça (15), a iluminação do Parque do Noel – Edição 2026, com túnel de luzes, árvore e presépios.</p>
-            <div class="meta"><span>16 de dezembro de 2026</span><a class="leia-mais" href="noticias/parque-do-noel-celtra-iluminado-tambau.html">Leia mais</a><span class="credito">Foto: Tambaú Online</span></div>
-          </div></article>
 
         <article class="item-noticia" data-materia="prefeitura-licitacao-duas-ambulancias-tambau" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
           <a class="foto-box" href="noticias/prefeitura-licitacao-duas-ambulancias-tambau.html"><img class="arte" src="assets/ambulancias-foto-v2.svg" alt="Arte do Tambaú Online sobre licitação de duas ambulâncias em Tambaú"></a>
@@ -1187,6 +1277,17 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
   }
   window.addEventListener('hashchange',aplicar);
   aplicar();
+})();
+</script>
+
+<script>
+(function(){var f=document.getElementById('busca-form'),i=document.getElementById('busca-input'),s=document.getElementById('busca-status');if(!f)return;
+function norm(x){return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+f.addEventListener('submit',function(e){e.preventDefault();var q=norm(i.value.trim());var arts=document.querySelectorAll('article[data-materia]');var n=0,first=null;
+arts.forEach(function(a){var hit=!q||norm(a.textContent).indexOf(q)>-1;a.style.display=hit?'':'none';if(hit){n++;if(!first)first=a;}});
+s.textContent=q?(n?n+' notícia(s) encontrada(s) para “'+i.value.trim()+'”.':'Nenhuma notícia encontrada para “'+i.value.trim()+'”.'):'';
+if(first&&q)first.scrollIntoView({behavior:'smooth',block:'center'});});
+i.addEventListener('input',function(){if(!i.value.trim()){document.querySelectorAll('article[data-materia]').forEach(function(a){a.style.display='';});s.textContent='';}});
 })();
 </script>
 </body>
