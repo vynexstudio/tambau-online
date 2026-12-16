@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tambauonline.com.br/sitemap.xml
+Sitemap: https://tambauonline.com.br/sitemap-noticias.xml
