@@ -7,6 +7,10 @@
 - Regenerates sitemap-noticias.xml with only articles from the last 48 hours
   (by the visible publication date) and sitemap.xml with all public pages.
 Run from the site root. Safe to run repeatedly (idempotent).
+IMPORTANT: run in BOTH copies (site-github with .jpg/.png assets and
+site-github-publicacao with .svg assets) and publish ONLY the
+site-github-publicacao copy to gh-pages; publishing site-github HTML
+breaks every image (assets there are .svg only).
 """
 import glob
 import html
@@ -41,6 +45,41 @@ def article_data(path):
     }
 
 
+def og_image_url(a):
+    """Absolute JPG 1200x630 for social previews (WhatsApp/Facebook do not
+    render .svg og:image). Assets on gh-pages are .svg (UTF-8 snapshot), so
+    own-domain JPG at assets/social/<slug>.jpg (binary upload to gh-pages;
+    weserv third-party URL was rejected by WhatsApp preview, 16/12/2026).
+    New article: generate assets/social/<slug>.jpg 1200x630 and upload it."""
+    slug = os.path.splitext(os.path.basename(a["path"]))[0]
+    return f"{BASE}/assets/social/{slug}.jpg"
+
+
+def inject_og(a):
+    if 'images.weserv.nl' in a["html"]:  # migrate old third-party og:image
+        new = re.sub(r"https://images\.weserv\.nl/\?url=[^\"']+", og_image_url(a), a["html"])
+        open(a["path"], "w", encoding="utf-8").write(new)
+        a["html"] = new
+        return True
+    if 'property="og:image"' in a["html"]:
+        return False
+    og = og_image_url(a)
+    if not og:
+        return False
+    meta = (f'<meta property="og:image" content="{og}">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:type" content="image/jpeg">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta name="twitter:image" content="{og}">\n')
+    new = a["html"].replace('<link rel="canonical"', meta + '<link rel="canonical"', 1)
+    if new == a["html"]:
+        new = a["html"].replace("</head>", meta + "</head>", 1)
+    open(a["path"], "w", encoding="utf-8").write(new)
+    a["html"] = new
+    return True
+
+
 def inject_jsonld(a):
     if "application/ld+json" in a["html"]:
         return False
@@ -58,11 +97,11 @@ def inject_jsonld(a):
         "publisher": {"@type": "Organization", "name": "Tambaú Online",
                       "url": BASE + "/",
                       "logo": {"@type": "ImageObject",
-                               "url": BASE + "/assets/apple-touch-icon-v2.png"}},
+                               "url": BASE + "/assets/apple-touch-icon-v2." + ("svg" if os.path.exists("assets/apple-touch-icon-v2.svg") else "png")}},
         "inLanguage": "pt-BR",
     }
     if a["image"]:
-        data["image"] = [a["image"]]
+        data["image"] = [og_image_url(a) or a["image"]]
     block = ('<script type="application/ld+json">\n'
              + json.dumps(data, ensure_ascii=False, indent=1)
              + "\n</script>\n")
@@ -73,7 +112,8 @@ def inject_jsonld(a):
 
 def main():
     articles = [a for a in (article_data(p) for p in sorted(glob.glob("noticias/*.html"))) if a]
-    changed = sum(1 for a in articles if inject_jsonld(a))
+    changed = sum(1 for a in articles if inject_og(a))
+    changed += sum(1 for a in articles if inject_jsonld(a))
     # last 48 hours: publication moment = visible date at midday (page shows no time)
     now = datetime.now(timezone(timedelta(hours=-3)))
     recent = [a for a in articles
