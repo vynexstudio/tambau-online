@@ -13,6 +13,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/semana-chuva-forte-terca-mais-critica.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
+      <news:title>Alerta laranja: tempestade forte hoje em Tambaú, diz INMET</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/concurso-camara-tambau-retificacao-inscricoes-prova-janeiro.html</loc>
     <news:news>
       <news:publication>
@@ -87,17 +98,6 @@
       </news:publication>
       <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
       <news:title>Santa Casa de Tambaú receberá R$ 12,5 mil da Contribuição de Solidariedade</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/semana-chuva-forte-terca-mais-critica.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Semana de chuva forte: terça (15) deve ser o dia mais crítico em Tambaú</news:title>
     </news:news>
   </url>
   <url>
