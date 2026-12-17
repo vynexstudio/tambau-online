@@ -846,8 +846,8 @@ h1,h2,h3{text-wrap:balance}
 </main>
 <script>
 /* EVENTOS: agenda da cidade. Para acrescentar, copie um bloco e troque os dados
-   (inicio/fim em AAAA-MM-DD). Evento passado sai da lista sozinho pelo filtro
-   de data; mesmo assim, apague os antigos nas varreduras para manter limpo. */
+   (inicio/fim em AAAA-MM-DD). Atuais/futuros primeiro, por data; evento passado desce sozinho
+   para a seção 'Já aconteceu'. Apague os muito antigos nas varreduras. */
 var EVENTOS=[
  {
   "titulo":"1º Encontro Regional dos Conselhos e Coletivos de Promoção da Igualdade Racial",
@@ -900,11 +900,13 @@ var EVENTOS=[
 ];
 (function(){
   var hoje=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
-  var lista=EVENTOS.filter(function(e){return e.fim>=hoje;})
+  var atuais=EVENTOS.filter(function(e){return e.fim>=hoje;})
     .sort(function(a,b){return a.inicio.localeCompare(b.inicio);});
+  var passados=EVENTOS.filter(function(e){return e.fim<hoje;})
+    .sort(function(a,b){return b.fim.localeCompare(a.fim);});
   var grade=document.getElementById('grade-eventos');
-  document.getElementById('sem-eventos').hidden=lista.length>0;
-  lista.forEach(function(e){
+  document.getElementById('sem-eventos').hidden=atuais.length>0;
+  function render(e,passado){
     var c=document.createElement('article');c.className='pg-card';
     c.innerHTML=(e.foto?'<a class="foto-box"><img loading="lazy" alt=""></a>':'')+
       '<div class="corpo"><div class="quando"></div><h2></h2><div class="onde"></div><p></p><a class="btn"></a></div>';
@@ -916,8 +918,16 @@ var EVENTOS=[
     c.querySelector('.onde').textContent=e.onde;
     c.querySelector('p').textContent=e.resumo;
     var btn=c.querySelector('.btn');btn.href=e.link;btn.textContent=e.rotulo||'Saiba mais';
+    if(passado)c.style.opacity='.72';
     grade.appendChild(c);
-  });
+  }
+  atuais.forEach(function(e){render(e,false);});
+  if(passados.length){
+    var tit=document.createElement('h2');tit.textContent='Já aconteceu';
+    tit.style.cssText='grid-column:1/-1;margin:18px 0 2px;font-size:1.15rem;color:#5a6b80';
+    grade.appendChild(tit);
+    passados.forEach(function(e){render(e,true);});
+  }
 })();
 </script>
 <footer>
