@@ -14,6 +14,12 @@
   pages, using only real data from the arrays (job without a disclosed
   city and past/expired items are left out; no invented salary, date
   or time).
+- Normalizes every page to the web interface guidelines (16/12/2026):
+  theme-color, skip link, :focus-visible, prefers-reduced-motion,
+  touch-action, text-wrap:balance on titles, real width/height on every
+  <img> (no layout shift), loading="lazy" below the fold and
+  fetchpriority="high" only on the home main highlight / article hero,
+  and "…" instead of "..." in visible text.
 - Regenerates sitemap-noticias.xml with only articles from the last 48 hours
   (by the visible publication date) and sitemap.xml with all public pages,
   each with a real <lastmod>: articles use the later of the visible
@@ -353,9 +359,140 @@ def build_events(now):
     return out, skipped
 
 
+
+WEB_CSS = """
+/* web-guidelines 16/12/2026: foco visível, skip link, movimento reduzido */
+.skip-link{position:absolute;left:16px;top:-64px;z-index:1000;background:var(--red,#d81f26);color:#fff;padding:10px 16px;border-radius:0 0 8px 8px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--red,#d81f26);outline-offset:2px}
+a,button,input,select,textarea,label,[tabindex]{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+"""
+
+
+def image_size(path):
+    """Real (width, height) of a local image file, or None."""
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(65536)
+    except OSError:
+        return None
+    if head[:4] == b"\x89PNG":
+        return (int.from_bytes(head[16:20], "big"),
+                int.from_bytes(head[20:24], "big"))
+    if head[:6] in (b"GIF87a", b"GIF89a"):
+        return (int.from_bytes(head[6:8], "little"),
+                int.from_bytes(head[8:10], "little"))
+    if head[:2] == b"\xff\xd8":  # JPEG: scan for a start-of-frame marker
+        i = 2
+        while i + 9 < len(head):
+            if head[i] != 0xFF:
+                i += 1
+                continue
+            marker = head[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                return (int.from_bytes(head[i + 7:i + 9], "big"),
+                        int.from_bytes(head[i + 5:i + 7], "big"))
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD9:
+                i += 2
+                continue
+            i += 2 + int.from_bytes(head[i + 2:i + 4], "big")
+        return None
+    text = head.decode("utf-8", "ignore")  # SVG
+    m = re.search(r'<svg[^>]*\bwidth="(\d+(?:\.\d+)?)"[^>]*\bheight="(\d+(?:\.\d+)?)"', text)
+    if m:
+        return int(float(m.group(1))), int(float(m.group(2)))
+    m = re.search(r'viewBox="[\d.\- ]*?\s(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)"', text)
+    if m:
+        return int(float(m.group(1))), int(float(m.group(2)))
+    return None
+
+
+def normalize_web(path):
+    """Web interface guidelines, idempotent. Layout untouched."""
+    s = open(path, encoding="utf-8").read()
+    orig = s
+    # theme-color: navy of the topbar
+    if 'name="theme-color"' not in s:
+        s = re.sub(r'(<meta name="viewport"[^>]*>)',
+                   r'\1\n<meta name="theme-color" content="#031b3c">',
+                   s, count=1)
+    # shared CSS once, at the end of the first <style>
+    if "web-guidelines 16/12/2026" not in s and "</style>" in s:
+        s = s.replace("</style>", WEB_CSS + "</style>", 1)
+    # skip link to the main content (reuse the main id when there is one)
+    main = re.search(r"<main\b[^>]*>", s)
+    if main:
+        mid = re.search(r'\bid="([^"]+)"', main.group(0))
+        if not mid:
+            s = s.replace(main.group(0),
+                          main.group(0)[:-1] + ' id="conteudo" tabindex="-1">', 1)
+            target = "conteudo"
+        else:
+            target = mid.group(1)
+            if "tabindex" not in main.group(0):
+                s = s.replace(main.group(0),
+                              main.group(0)[:-1] + ' tabindex="-1">', 1)
+        if 'class="skip-link"' not in s:
+            s = re.sub(r"(<body[^>]*>)",
+                       r'\1\n<a class="skip-link" href="#' + target +
+                       '">Pular para o conteúdo</a>', s, count=1)
+    # images: real width/height, lazy below the fold, priority on the hero
+    is_article = path.startswith("noticias/")
+    state = {"hero_done": False}
+
+    def fix_img(m):
+        tag = m.group(0)
+        src = re.search(r'\bsrc="([^"]+)"', tag)
+        if not src:  # JS-filled template (eventos): aspect-ratio CSS covers it
+            if 'loading=' not in tag:
+                tag = tag.replace("<img", '<img loading="lazy"', 1)
+            return tag
+        url = src.group(1)
+        if not url.startswith(("http://", "https://", "data:")):
+            local = os.path.normpath(os.path.join(os.path.dirname(path), url))
+            size = image_size(local)
+            if not size:  # same asset under another extension in this copy
+                for alt in glob.glob(os.path.splitext(local)[0] + ".*"):
+                    size = image_size(alt)
+                    if size:
+                        break
+            if size and 'width=' not in tag:
+                tag = tag.replace("<img", f'<img width="{size[0]}" height="{size[1]}"', 1)
+        is_logo = "logo" in url
+        is_hero = (not is_logo and not state["hero_done"]
+                   and (path == "index.html" or is_article))
+        if is_hero:
+            state["hero_done"] = True
+            tag = re.sub(r'\sloading="lazy"', "", tag)
+            if "fetchpriority=" not in tag:
+                tag = tag.replace("<img", '<img fetchpriority="high"', 1)
+        elif not is_logo and "loading=" not in tag:
+            tag = tag.replace("<img", '<img loading="lazy"', 1)
+        return tag
+
+    s = re.sub(r"<img\b[^>]*>", fix_img, s)
+    # visible ellipsis (loading texts), never URLs or code
+    s = re.sub(r"(?<=[\wáéíóúâêôãõç])\.\.\.(?=<)", "…", s)
+    if s != orig:
+        open(path, "w", encoding="utf-8").write(s)
+        return True
+    return False
+
+
 def main():
     articles = [a for a in (article_data(p) for p in sorted(glob.glob("noticias/*.html"))) if a]
-    changed = sum(1 for a in articles if inject_og(a))
+    pages = (["index.html", "sobre.html", "contato.html", "privacidade.html",
+              "eventos.html", "empregos.html", "servicos.html", "empresas.html",
+              "tempo.html"] + sorted(glob.glob("noticias/*.html")))
+    changed = sum(1 for p in pages if os.path.exists(p) and normalize_web(p))
+    for a in articles:
+        a["html"] = open(a["path"], encoding="utf-8").read()
+    changed += sum(1 for a in articles if inject_og(a))
     changed += sum(1 for a in articles if inject_jsonld(a))
     changed += sum(1 for a in articles if normalize_article(a, articles))
     now_sp = datetime.now(timezone(timedelta(hours=-3)))

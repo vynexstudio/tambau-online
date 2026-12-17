@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#031b3c">
 <title>Mpox: São Paulo confirma segunda morte de 2026; vítima era de Mogi Guaçu — Tambaú Online</title>
 <meta name="description" content="Homem de 41 anos, morador de Mogi Guaçu, morreu em 12 de dezembro. Estado soma 932 casos em 2026. Não há caso em Tambaú informado.">
 <meta property="og:type" content="article">
@@ -338,6 +339,17 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 @media(max-width:759px){.chamada img{max-height:none;height:auto}}
 .materia figure img{max-height:80vh;object-fit:contain;background:var(--navy)}
 nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)}
+
+/* web-guidelines 16/12/2026: foco visível, skip link, movimento reduzido */
+.skip-link{position:absolute;left:16px;top:-64px;z-index:1000;background:var(--red,#d81f26);color:#fff;padding:10px 16px;border-radius:0 0 8px 8px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--red,#d81f26);outline-offset:2px}
+a,button,input,select,textarea,label,[tabindex]{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 <!-- Google Analytics 4 (medição de audiência) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
@@ -379,6 +391,7 @@ nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)
 </script>
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <div class="topbar">
   <div class="wrap">
@@ -393,7 +406,7 @@ nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)
 
 <header class="masthead">
   <div class="wrap">
-    <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="Tambaú Online"></a>
+    <a class="logo" href="../index.html"><img width="1080" height="572" src="../assets/logo.svg" alt="Tambaú Online"></a>
     <div class="slogan">A notícia da nossa cidade, perto de você
       <small>Notícias • Região • Serviços • Esportes — Tambaú/SP</small>
     </div>
@@ -418,13 +431,13 @@ nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="conteudo" tabindex="-1">
   <article class="materia">
     <span class="etiqueta azul">Saúde</span>
     <h1>Mpox: São Paulo confirma segunda morte de 2026; vítima era de Mogi Guaçu</h1>
     <p class="linha-fina">Homem de 41 anos, morador de Mogi Guaçu, morreu em 12 de dezembro. Estado soma 932 casos em 2026. Não há caso em Tambaú informado.</p>
     <div class="meta"><span>Publicado em 15 de dezembro de 2026</span><span>Atualizado em 16 de dezembro de 2026</span><span>Por Tambaú Online</span></div>
-    <figure><img class="arte" src="../assets/mpox-segunda-morte-lab-16-dez.svg" alt="Profissional de laboratório analisando amostras ao microscópio (foto ilustrativa)"><figcaption>Foto ilustrativa: Pexels.</figcaption></figure>
+    <figure><img fetchpriority="high" width="1200" height="800" class="arte" src="../assets/mpox-segunda-morte-lab-16-dez.svg" alt="Profissional de laboratório analisando amostras ao microscópio (foto ilustrativa)"><figcaption>Foto ilustrativa: Pexels.</figcaption></figure>
     <div class="texto"><p><strong>Atualização — 16/12/2026:</strong> A Secretaria de Estado da Saúde confirmou nesta quarta-feira (16) a segunda morte por mpox em São Paulo neste ano. A vítima era um homem de 41 anos, morador de Mogi Guaçu, no interior do estado, que tinha uma doença autoimune preexistente e não tinha histórico de viagem ao exterior. Ele foi internado em um hospital particular no dia 5 de dezembro e morreu no sábado (12).</p><p>Dois dias antes, na segunda-feira (14), a Secretaria já havia confirmado a primeira morte do ano: um homem de 30 anos, morador da capital, sem imunossupressão e com histórico de viagem ao exterior, que morreu em 11 de dezembro no Instituto de Infectologia Emílio Ribas.</p><p>Segundo a pasta, análises do Instituto Adolfo Lutz identificaram o subclado Ib do vírus da mpox nas amostras dos dois pacientes. São Paulo soma 932 casos confirmados em 2026 — cerca de 58,7% do subclado Ib —, mais que o dobro dos 423 registrados em 2025. No Brasil, o Ministério da Saúde contabiliza 2.932 casos confirmados neste ano, além de 97 prováveis.</p><p>Em Mogi Guaçu, a Prefeitura informou que o município registra outros dois casos da doença e dois suspeitos em investigação.</p><p>A coordenadora de Vigilância em Saúde da Secretaria, Regiane de Paula, afirmou em nota que a maioria das pessoas com mpox se recupera entre duas e quatro semanas e que é importante procurar atendimento ao identificar os primeiros sinais. A vacina contra a mpox está disponível nos Serviços de Atenção Especializada em HIV/Aids (SAEs) do estado, para os grupos prioritários definidos pelo Ministério da Saúde.</p><p>Não há caso de mpox em Tambaú informado até o momento.</p><p>A Secretaria de Estado da Saúde de São Paulo (SES-SP) confirmou na segunda-feira (14) a primeira morte por mpox registrada no estado em 2026. A vítima era um homem de 30 anos, morador da capital paulista, com histórico de viagem ao exterior.</p><p>O paciente foi internado em 24 de novembro no Instituto de Infectologia Emílio Ribas, referência no tratamento de doenças infecciosas, e morreu em 11 de dezembro após agravamento do quadro. A análise laboratorial do Instituto Adolfo Lutz identificou o subclado Ib do vírus da mpox.</p><p>Até o anúncio, São Paulo havia confirmado 897 casos da doença em 2026, dos quais 65,4% foram classificados como subclado Ib. A SES-SP informou que monitora as notificações em parceria com os municípios e orienta os serviços de saúde a identificar, notificar e investigar casos suspeitos, testar pacientes e acompanhar pessoas que tiveram contato próximo com infectados.</p><p>Segundo orientações do Ministério da Saúde, os sinais mais comuns incluem lesões na pele, febre, dor de cabeça, dores no corpo, cansaço e ínguas. A transmissão ocorre principalmente pelo contato direto com lesões, fluidos corporais ou materiais contaminados de uma pessoa infectada. Quem apresentar sintomas deve procurar um serviço de saúde, evitar contato próximo com outras pessoas e não compartilhar objetos pessoais até receber avaliação médica.</p><p>O Tambaú Online ressalta que o caso confirmado é da capital paulista e que não há, nas informações divulgadas pela Secretaria Estadual, caso em Tambaú. A divulgação serve como alerta de prevenção para a população e para os serviços de saúde da região.</p></div>
     <p class="fonte-materia">Fonte: Secretaria de Estado da Saúde de São Paulo (SES-SP), confirmações divulgadas em 14 e 16/12/2026; Agência Brasil, 16/12/2026. Orientações de prevenção do Ministério da Saúde.</p>
     <!-- leia-tambem: mesma editoria primeiro, depois mais recentes -->
@@ -439,7 +452,7 @@ nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)
   <div class="wrap">
     <div class="cols">
       <div>
-        <span class="logo-rodape"><img src="../assets/logo-rodape-branco.svg" alt="Tambaú Online"></span>
+        <span class="logo-rodape"><img width="1062" height="563" src="../assets/logo-rodape-branco.svg" alt="Tambaú Online"></span>
         <p style="margin-top:14px">Portal de notícias de Tambaú/SP e região.<br>A notícia da nossa cidade, perto de você.</p>
       </div>
       <div>

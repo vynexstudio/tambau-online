@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#031b3c">
 <title>Tambaú Online — A notícia da nossa cidade, perto de você</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tambaú Online — O Portal da Cidade">
@@ -466,6 +467,17 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 .busca-topo button{padding:11px 18px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:800;cursor:pointer}
 .busca-status{text-align:center;color:var(--muted);font-size:.9rem;margin-top:6px}
 @media(max-width:640px){.topbar .wrap{justify-content:center;text-align:center}.busca-topo form{padding:0 4px}}
+
+/* web-guidelines 16/12/2026: foco visível, skip link, movimento reduzido */
+.skip-link{position:absolute;left:16px;top:-64px;z-index:1000;background:var(--red,#d81f26);color:#fff;padding:10px 16px;border-radius:0 0 8px 8px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--red,#d81f26);outline-offset:2px}
+a,button,input,select,textarea,label,[tabindex]{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 <!-- Google Analytics 4 (medição de audiência) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
@@ -477,6 +489,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 </script>
 </head>
 <body>
+<a class="skip-link" href="#inicio">Pular para o conteúdo</a>
 
 <div class="topbar">
   <div class="wrap">
@@ -493,7 +506,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 
 <header class="masthead">
   <div class="wrap">
-    <a class="logo" href="#"><img src="assets/logo.svg" alt="Tambaú Online"></a>
+    <a class="logo" href="#"><img width="1080" height="572" src="assets/logo.svg" alt="Tambaú Online"></a>
     <div class="slogan">A notícia da nossa cidade, perto de você
       <small>Notícias • Região • Serviços • Esportes — Tambaú/SP</small>
     </div>
@@ -519,7 +532,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
   </div>
 </nav>
 
-<main class="wrap" id="inicio">
+<main class="wrap" id="inicio" tabindex="-1">
   <!-- MENU BÁSICO DE EDITORIAS (15/12/2026, pedido do Wanderson):
        Início · Cidade · Polícia · Saúde · Educação · Cultura · Agro ·
        Esporte · Serviço · Luto · Empregos (+ Anuncie discreto).
@@ -610,7 +623,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
     <div class="hero-grid">
       <!-- destaque principal de 16/12/2026: jornada de 42 horas (pedido do Wanderson) -->
       <article class="manchete" data-materia="sindicato-pede-vacinacao-covid-servidores-tambau" data-editoria="saude" data-posicao="principal" data-data="2026-12-16" data-fixado="sim">
-        <img class="foto" src="assets/covid-boletim-16-dez.svg" alt="Boletim oficial de Covid-19 da Prefeitura de Tambaú" style="object-fit:contain;background:#fff">
+        <img fetchpriority="high" width="2048" height="2048" class="foto" src="assets/covid-boletim-16-dez.svg" alt="Boletim oficial de Covid-19 da Prefeitura de Tambaú" style="object-fit:contain;background:#fff">
         <div class="texto">
           <span class="etiqueta">Saúde</span>
           <h1><a href="noticias/sindicato-pede-vacinacao-covid-servidores-tambau.html">Covid em Tambaú: boletim oficial aponta 65 casos positivos</a></h1>
@@ -622,7 +635,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
       <div class="destaques">
         <article class="card" data-materia="sindicato-cobra-transparencia-fundeb-tambau" data-editoria="educacao" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/sindicato-cobra-transparencia-fundeb-tambau.html">
-            <img class="arte" src="assets/fundeb-sindicato.svg" alt="Arte do Sindicato dos Servidores Municipais de Tambaú com o presidente Cidinho Boava cobrando transparência sobre o FUNDEB">
+            <img loading="lazy" width="600" height="799" class="arte" src="assets/fundeb-sindicato.svg" alt="Arte do Sindicato dos Servidores Municipais de Tambaú com o presidente Cidinho Boava cobrando transparência sobre o FUNDEB">
           </a>
           <div class="corpo">
             <span class="etiqueta azul">Educação</span>
@@ -635,7 +648,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 
         <article class="card" data-materia="encontro-regional-igualdade-racial-tambau" data-editoria="cidade" data-posicao="secundaria" data-data="2026-12-15" data-fixado="nao">
           <a class="foto-box" href="noticias/encontro-regional-igualdade-racial-tambau.html">
-            <img class="arte" src="assets/encontro-igualdade-racial.svg" alt="Arte oficial da Prefeitura de Tambaú do 1º Encontro Regional dos Conselhos e Coletivos de Promoção da Igualdade Racial">
+            <img loading="lazy" width="640" height="640" class="arte" src="assets/encontro-igualdade-racial.svg" alt="Arte oficial da Prefeitura de Tambaú do 1º Encontro Regional dos Conselhos e Coletivos de Promoção da Igualdade Racial">
           </a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
@@ -647,7 +660,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
         <article class="card" data-materia="parque-do-noel-celtra-iluminado-tambau" data-editoria="cultura" data-posicao="secundaria" data-data="2026-12-16" data-fixado="nao">
           <a class="foto-box" href="noticias/parque-do-noel-celtra-iluminado-tambau.html">
-            <img src="assets/parque-noel-celtra-tunel-v3.svg" alt="Túnel de luzes do Parque do Noel no CELTRA, em Tambaú">
+            <img loading="lazy" width="1200" height="1600" src="assets/parque-noel-celtra-tunel-v3.svg" alt="Túnel de luzes do Parque do Noel no CELTRA, em Tambaú">
           </a>
           <div class="corpo">
             <span class="etiqueta azul">Cultura</span>
@@ -665,13 +678,13 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
   <!-- Seções do portal -->
   <section class="secoes" aria-label="Seções do portal">
     <div class="secoes-grade">
-      <a class="secao-icone" href="#ultimas"><img src="assets/icone-noticias.svg" alt="Notícias" loading="lazy"><span>Notícias</span></a>
-      <a class="secao-icone" href="tempo.html"><img src="assets/icone-tempo.svg" alt="Previsão do tempo" loading="lazy"><span>Tempo</span></a>
-      <a class="secao-icone" href="eventos.html"><img src="assets/icone-eventos.svg" alt="Eventos" loading="lazy"><span>Eventos</span></a>
-      <a class="secao-icone" href="empregos.html"><img src="assets/icone-empregos.svg" alt="Empregos" loading="lazy"><span>Empregos</span></a>
-      <a class="secao-icone" href="servicos.html"><img src="assets/icone-servicos.svg" alt="Serviços" loading="lazy"><span>Serviços</span></a>
-      <a class="secao-icone" href="empresas.html"><img src="assets/icone-empresas.svg" alt="Empresas" loading="lazy"><span>Empresas</span></a>
-      <a class="secao-icone" href="https://wa.me/5519995203873?text=Ol%C3%A1%2C%20Tamba%C3%BA%20Online%21%20Quero%20enviar%20uma%20not%C3%ADcia/foto%3A%20" target="_blank" rel="noopener"><img src="assets/icone-envie-noticia.svg" alt="Envie sua notícia" loading="lazy"><span>Envie sua notícia</span></a>
+      <a class="secao-icone" href="#ultimas"><img width="480" height="480" src="assets/icone-noticias.svg" alt="Notícias" loading="lazy"><span>Notícias</span></a>
+      <a class="secao-icone" href="tempo.html"><img width="480" height="480" src="assets/icone-tempo.svg" alt="Previsão do tempo" loading="lazy"><span>Tempo</span></a>
+      <a class="secao-icone" href="eventos.html"><img width="480" height="480" src="assets/icone-eventos.svg" alt="Eventos" loading="lazy"><span>Eventos</span></a>
+      <a class="secao-icone" href="empregos.html"><img width="480" height="480" src="assets/icone-empregos.svg" alt="Empregos" loading="lazy"><span>Empregos</span></a>
+      <a class="secao-icone" href="servicos.html"><img width="480" height="480" src="assets/icone-servicos.svg" alt="Serviços" loading="lazy"><span>Serviços</span></a>
+      <a class="secao-icone" href="empresas.html"><img width="480" height="480" src="assets/icone-empresas.svg" alt="Empresas" loading="lazy"><span>Empresas</span></a>
+      <a class="secao-icone" href="https://wa.me/5519995203873?text=Ol%C3%A1%2C%20Tamba%C3%BA%20Online%21%20Quero%20enviar%20uma%20not%C3%ADcia/foto%3A%20" target="_blank" rel="noopener"><img width="480" height="480" src="assets/icone-envie-noticia.svg" alt="Envie sua notícia" loading="lazy"><span>Envie sua notícia</span></a>
     </div>
   </section>
 
@@ -681,18 +694,18 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
       <div class="secao-titulo"><h2>Últimas notícias</h2></div>
       <div class="lista-noticias" id="lista-ultimas">
         <article class="item-noticia" data-materia="dengue-tambau-boletim-seis-positivos" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
-          <a class="foto-box" href="noticias/dengue-tambau-boletim-seis-positivos.html"><img class="arte" src="assets/dengue-boletim-16-dez.svg" alt="Boletim oficial de dengue da Prefeitura de Tambaú"></a>
+          <a class="foto-box" href="noticias/dengue-tambau-boletim-seis-positivos.html"><img loading="lazy" width="2048" height="2048" class="arte" src="assets/dengue-boletim-16-dez.svg" alt="Boletim oficial de dengue da Prefeitura de Tambaú"></a>
           <div class="corpo"><span class="etiqueta azul">Saúde</span>
             <h3><a href="noticias/dengue-tambau-boletim-seis-positivos.html">Dengue em Tambaú: boletim aponta 6 casos positivos</a></h3><p>Prefeitura divulgou 103 casos notificados, 6 positivos e 97 descartados em 2026; boletim não detalha o período exato dos registros.</p>
             <div class="meta"><span>16 de dezembro de 2026</span><a class="leia-mais" href="noticias/dengue-tambau-boletim-seis-positivos.html">Leia mais</a><span class="credito">Boletim: Prefeitura de Tambaú / Saúde</span></div>
           </div></article>
 
         <article class="item-noticia" data-materia="jornada-42-horas-duas-folgas-tambau" data-editoria="servico" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
-          <a class="foto-box" href="noticias/jornada-42-horas-duas-folgas-tambau.html"><img src="assets/jornada-42-horas-v2.svg" alt="Operadora de caixa em supermercado"></a>
+          <a class="foto-box" href="noticias/jornada-42-horas-duas-folgas-tambau.html"><img loading="lazy" width="1600" height="916" src="assets/jornada-42-horas-v2.svg" alt="Operadora de caixa em supermercado"></a>
           <div class="corpo"><span class="etiqueta azul">Serviço</span><h3><a href="noticias/jornada-42-horas-duas-folgas-tambau.html">Jornada de 42 horas e duas folgas por semana começam nesta quarta; veja o que muda em Tambaú</a></h3><p>Máximo de 42 horas semanais e dois dias de descanso remunerado, sem redução de salário.</p><div class="meta"><span>16 de dezembro de 2026</span><a class="leia-mais" href="noticias/jornada-42-horas-duas-folgas-tambau.html">Leia mais</a></div></div>
         </article>
         <article class="item-noticia" data-materia="caminhao-tomba-vicinal-mococa-tambau" data-editoria="policia" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
-          <a class="foto-box" href="noticias/caminhao-tomba-vicinal-mococa-tambau.html"><img class="arte" src="assets/caminhao-vicinal-foto-v2.svg" alt="Arte do Tambaú Online sobre caminhão tombado na vicinal Mococa–Tambaú"></a>
+          <a class="foto-box" href="noticias/caminhao-tomba-vicinal-mococa-tambau.html"><img loading="lazy" width="1200" height="801" class="arte" src="assets/caminhao-vicinal-foto-v2.svg" alt="Arte do Tambaú Online sobre caminhão tombado na vicinal Mococa–Tambaú"></a>
           <div class="corpo"><span class="etiqueta azul">Polícia</span>
             <h3><a href="noticias/caminhao-tomba-vicinal-mococa-tambau.html">Caminhão com chapas de ferro tomba na vicinal Mococa–Tambaú; motorista tem ferimentos leves</a></h3><p>Veículo com placas de Belo Horizonte tombou na tarde de terça (15), pouco antes do Rio Pardo. Causa ainda será esclarecida, segundo o Jornal Região em Noticia.</p>
             <div class="meta"><span>16 de dezembro de 2026</span><a class="leia-mais" href="noticias/caminhao-tomba-vicinal-mococa-tambau.html">Leia mais</a><span class="credito">Arte: Tambaú Online</span></div>
@@ -700,35 +713,35 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 
 
         <article class="item-noticia" data-materia="prefeitura-licitacao-duas-ambulancias-tambau" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
-          <a class="foto-box" href="noticias/prefeitura-licitacao-duas-ambulancias-tambau.html"><img class="arte" src="assets/ambulancias-foto-v2.svg" alt="Arte do Tambaú Online sobre licitação de duas ambulâncias em Tambaú"></a>
+          <a class="foto-box" href="noticias/prefeitura-licitacao-duas-ambulancias-tambau.html"><img loading="lazy" width="900" height="600" class="arte" src="assets/ambulancias-foto-v2.svg" alt="Arte do Tambaú Online sobre licitação de duas ambulâncias em Tambaú"></a>
           <div class="corpo"><span class="etiqueta azul">Saúde</span>
             <h3><a href="noticias/prefeitura-licitacao-duas-ambulancias-tambau.html">Prefeitura abre licitação para comprar duas ambulâncias novas para Tambaú</a></h3><p>Pregão Eletrônico 87/2026, publicado em 14 de dezembro, tem abertura marcada para 4 de janeiro. Veículos são de simples remoção, para transporte de pacientes.</p>
             <div class="meta"><span>16 de dezembro de 2026</span><a class="leia-mais" href="noticias/prefeitura-licitacao-duas-ambulancias-tambau.html">Leia mais</a><span class="credito">Arte: Tambaú Online</span></div>
           </div></article>
 
         <article class="item-noticia" data-materia="operacao-alta-tensao-casa-branca-furtos-fios" data-editoria="policia" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
-          <a class="foto-box" href="noticias/operacao-alta-tensao-casa-branca-furtos-fios.html"><img class="arte" src="assets/operacao-alta-tensao-foto-v2.svg" alt="Arte do Tambaú Online sobre a Operação Alta Tensão em Casa Branca"></a>
+          <a class="foto-box" href="noticias/operacao-alta-tensao-casa-branca-furtos-fios.html"><img loading="lazy" width="1200" height="675" class="arte" src="assets/operacao-alta-tensao-foto-v2.svg" alt="Arte do Tambaú Online sobre a Operação Alta Tensão em Casa Branca"></a>
           <div class="corpo"><span class="etiqueta azul">Polícia</span>
             <h3><a href="noticias/operacao-alta-tensao-casa-branca-furtos-fios.html">Operação Alta Tensão prende três suspeitos por furtos de fios e transformadores em Casa Branca</a></h3><p>Ação da DIG/DISE na manhã de terça (15) cumpriu três mandados e apreendeu armas, munições, ferramentas, fios e um veículo, segundo a Rádio Jota.</p>
             <div class="meta"><span>16 de dezembro de 2026</span><a class="leia-mais" href="noticias/operacao-alta-tensao-casa-branca-furtos-fios.html">Leia mais</a><span class="credito">Arte: Tambaú Online</span></div>
           </div></article>
 
         <article class="item-noticia" data-materia="semana-chuva-forte-terca-mais-critica" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
-          <a class="foto-box" href="noticias/semana-chuva-forte-terca-mais-critica.html"><img class="foto" src="assets/alerta-laranja-16-dez-v2.svg" alt="Chuva forte em rua da cidade, com pedestres de guarda-chuva"></a>
+          <a class="foto-box" href="noticias/semana-chuva-forte-terca-mais-critica.html"><img loading="lazy" width="1200" height="800" class="foto" src="assets/alerta-laranja-16-dez-v2.svg" alt="Chuva forte em rua da cidade, com pedestres de guarda-chuva"></a>
           <div class="corpo"><span class="etiqueta azul">Alerta</span>
             <h3><a href="noticias/semana-chuva-forte-terca-mais-critica.html">Alerta laranja: tempestade forte hoje em Tambaú, diz INMET</a></h3><p>Alerta de perigo das 12h às 23h59 desta quarta (16): 50 a 100 mm de chuva, ventos de 60 a 100 km/h e granizo. Veja os cuidados.</p>
             <div class="meta"><span>16 de dezembro de 2026</span><a class="leia-mais" href="noticias/semana-chuva-forte-terca-mais-critica.html">Leia mais</a><span class="credito">Imagem ilustrativa</span></div>
           </div></article>
 
         <article class="item-noticia" data-materia="mpox-primeira-morte-sao-paulo-2026" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-16" data-fixado="nao">
-          <a class="foto-box" href="noticias/mpox-primeira-morte-sao-paulo-2026.html"><img class="arte" src="assets/mpox-segunda-morte-lab-16-dez.svg" alt="Laboratório (foto ilustrativa)"></a>
+          <a class="foto-box" href="noticias/mpox-primeira-morte-sao-paulo-2026.html"><img loading="lazy" width="1200" height="800" class="arte" src="assets/mpox-segunda-morte-lab-16-dez.svg" alt="Laboratório (foto ilustrativa)"></a>
           <div class="corpo"><span class="etiqueta azul">Saúde</span>
             <h3><a href="noticias/mpox-primeira-morte-sao-paulo-2026.html">Mpox: São Paulo confirma segunda morte de 2026; vítima era de Mogi Guaçu</a></h3><p>Homem de 41 anos, morador de Mogi Guaçu, morreu em 12 de dezembro. Estado soma 932 casos em 2026. Não há caso em Tambaú informado.</p>
             <div class="meta"><span>15 de dezembro de 2026</span><a class="leia-mais" href="noticias/mpox-primeira-morte-sao-paulo-2026.html">Leia mais</a><span class="credito">Foto: divulgação</span></div>
           </div></article>
 
         <article class="item-noticia" data-materia="escabiose-sarna-humana-orientacoes-medico-tambau" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
-          <a class="foto-box" href="noticias/escabiose-sarna-humana-orientacoes-medico-tambau.html"><img style="object-position:center 25%" src="assets/escabiose-dr-angelo.svg" alt="Dr. Ângelo Roberto Júnior, infectologista e pediatra"></a>
+          <a class="foto-box" href="noticias/escabiose-sarna-humana-orientacoes-medico-tambau.html"><img loading="lazy" width="680" height="550" style="object-position:center 25%" src="assets/escabiose-dr-angelo.svg" alt="Dr. Ângelo Roberto Júnior, infectologista e pediatra"></a>
           <div class="corpo">
             <span class="etiqueta azul">Saúde</span>
             <h3><a href="noticias/escabiose-sarna-humana-orientacoes-medico-tambau.html">Escabiose: médico explica sintomas, transmissão e cuidados com a sarna humana</a></h3>
@@ -738,7 +751,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="santa-casa-tambau-contribuicao-solidariedade-12-mil" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
-          <a class="foto-box" href="noticias/santa-casa-tambau-contribuicao-solidariedade-12-mil.html"><img class="arte" src="assets/santa-casa-fachada-v2.svg" alt="Fachada da Santa Casa de Misericórdia de Tambaú"></a>
+          <a class="foto-box" href="noticias/santa-casa-tambau-contribuicao-solidariedade-12-mil.html"><img loading="lazy" width="1200" height="1129" class="arte" src="assets/santa-casa-fachada-v2.svg" alt="Fachada da Santa Casa de Misericórdia de Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Saúde</span>
             <h3><a href="noticias/santa-casa-tambau-contribuicao-solidariedade-12-mil.html">Santa Casa de Tambaú receberá R$ 12,5 mil da Contribuição de Solidariedade</a></h3>
@@ -748,7 +761,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="concurso-camara-tambau-retificacao-inscricoes-prova-janeiro" data-editoria="servico" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
-          <a class="foto-box" href="noticias/concurso-camara-tambau-retificacao-inscricoes-prova-janeiro.html"><img class="arte" src="assets/camara-fachada-v2.svg" alt="Fachada da Câmara Municipal de Tambaú"></a>
+          <a class="foto-box" href="noticias/concurso-camara-tambau-retificacao-inscricoes-prova-janeiro.html"><img loading="lazy" width="1200" height="409" class="arte" src="assets/camara-fachada-v2.svg" alt="Fachada da Câmara Municipal de Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Serviço</span>
             <h3><a href="noticias/concurso-camara-tambau-retificacao-inscricoes-prova-janeiro.html">Concurso da Câmara de Tambaú: retificação das inscrições e prova em 10 de janeiro</a></h3>
@@ -758,7 +771,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="historia-presepio-mecanico-rocco-tambau" data-editoria="cultura" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
-          <a class="foto-box" href="noticias/historia-presepio-mecanico-rocco-tambau.html"><img style="object-position:center 35%" src="assets/presepio-mecanico.svg" alt="Presépio Mecânico Rocco iluminado em Tambaú, com a vila em miniatura, cercas brancas, figuras e roda-gigante"></a>
+          <a class="foto-box" href="noticias/historia-presepio-mecanico-rocco-tambau.html"><img loading="lazy" width="960" height="717" style="object-position:center 35%" src="assets/presepio-mecanico.svg" alt="Presépio Mecânico Rocco iluminado em Tambaú, com a vila em miniatura, cercas brancas, figuras e roda-gigante"></a>
           <div class="corpo">
             <span class="etiqueta ">Cultura</span>
             <h3><a href="noticias/historia-presepio-mecanico-rocco-tambau.html">Presépio Rocco: mais de 80 anos de tradição do Natal em Tambaú</a></h3>
@@ -768,7 +781,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="tambau-se-despede-ex-policial-militar-sasaki" data-editoria="luto" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
-          <a class="foto-box" href="noticias/tambau-se-despede-ex-policial-militar-sasaki.html"><img style="object-position:center 28%" src="assets/sasaki-familia.svg" alt="Sasaki, de cabelos brancos e blusa verde-água, ao lado de familiares"></a>
+          <a class="foto-box" href="noticias/tambau-se-despede-ex-policial-militar-sasaki.html"><img loading="lazy" width="640" height="480" style="object-position:center 28%" src="assets/sasaki-familia.svg" alt="Sasaki, de cabelos brancos e blusa verde-água, ao lado de familiares"></a>
           <div class="corpo">
             <span class="etiqueta">Luto</span>
             <h3><a href="noticias/tambau-se-despede-ex-policial-militar-sasaki.html">Tambaú se despede do ex-policial militar Sasaki</a></h3>
@@ -778,7 +791,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="procon-tambau-suspende-atendimento-presencial" data-editoria="servico" data-posicao="ultimas" data-data="2026-12-15" data-fixado="nao">
-          <a class="foto-box" href="noticias/procon-tambau-suspende-atendimento-presencial.html"><img class="arte" src="assets/procon-tambau.svg" alt="Arte oficial da Prefeitura de Tambaú com o comunicado de férias do PROCON Tambaú"></a>
+          <a class="foto-box" href="noticias/procon-tambau-suspende-atendimento-presencial.html"><img loading="lazy" width="640" height="640" class="arte" src="assets/procon-tambau.svg" alt="Arte oficial da Prefeitura de Tambaú com o comunicado de férias do PROCON Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Serviço</span>
             <h3><a href="noticias/procon-tambau-suspende-atendimento-presencial.html">PROCON Tambaú suspende atendimento presencial até 12 de janeiro</a></h3>
@@ -788,7 +801,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="operacao-carreta-do-milhao-santa-casa-casa-branca" data-editoria="policia" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/operacao-carreta-do-milhao-santa-casa-casa-branca.html"><img style="object-position:center 45%" src="assets/carreta-do-milhao.svg" alt="Viatura da Polícia Militar durante a Operação Carreta do Milhão"></a>
+          <a class="foto-box" href="noticias/operacao-carreta-do-milhao-santa-casa-casa-branca.html"><img loading="lazy" width="1080" height="627" style="object-position:center 45%" src="assets/carreta-do-milhao.svg" alt="Viatura da Polícia Militar durante a Operação Carreta do Milhão"></a>
           <div class="corpo">
             <span class="etiqueta ">Polícia • Região</span>
             <h3><a href="noticias/operacao-carreta-do-milhao-santa-casa-casa-branca.html">Operação Carreta do Milhão: GAECO faz buscas na Santa Casa de Casa Branca</a></h3>
@@ -798,7 +811,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="rotary-club-premia-alunos-bolsas-integrais" data-editoria="educacao" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/rotary-club-premia-alunos-bolsas-integrais.html"><img class="arte" src="assets/rotary.svg" alt="Premiação de alunos pelo Rotary Club de Tambaú"></a>
+          <a class="foto-box" href="noticias/rotary-club-premia-alunos-bolsas-integrais.html"><img loading="lazy" width="1638" height="2048" class="arte" src="assets/rotary.svg" alt="Premiação de alunos pelo Rotary Club de Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Educação</span>
             <h3><a href="noticias/rotary-club-premia-alunos-bolsas-integrais.html">Rotary Club premia alunos de Tambaú e entrega duas bolsas integrais</a></h3>
@@ -808,7 +821,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="presepio-mecanico-rocco-abertura" data-editoria="cultura" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
-          <a class="foto-box" href="noticias/presepio-mecanico-rocco-abertura.html"><img style="object-position:center 35%" src="assets/presepio.svg" alt="Presépio Mecânico Rocco, em Tambaú"></a>
+          <a class="foto-box" href="noticias/presepio-mecanico-rocco-abertura.html"><img loading="lazy" width="940" height="640" style="object-position:center 35%" src="assets/presepio.svg" alt="Presépio Mecânico Rocco, em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta ">Cultura</span>
             <h3><a href="noticias/presepio-mecanico-rocco-abertura.html">Presépio Mecânico Rocco abre nesta segunda em Tambaú</a></h3>
@@ -818,7 +831,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="ferias-escolares-acidentes-criancas" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/ferias-escolares-acidentes-criancas.html"><img style="object-position:center 45%" src="assets/ferias-escolares-criancas.svg" alt="Duas crianças pequenas brincando com blocos de madeira no chão de casa, vistas de cima"></a>
+          <a class="foto-box" href="noticias/ferias-escolares-acidentes-criancas.html"><img loading="lazy" width="1125" height="750" style="object-position:center 45%" src="assets/ferias-escolares-criancas.svg" alt="Duas crianças pequenas brincando com blocos de madeira no chão de casa, vistas de cima"></a>
           <div class="corpo">
             <span class="etiqueta">Saúde</span>
             <h3><a href="noticias/ferias-escolares-acidentes-criancas.html">Férias escolares: acidentes com crianças aumentam e pediatras alertam para riscos dentro de casa</a></h3>
@@ -828,7 +841,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="almoco-solidario-casa-da-crianca-domingo-20" data-editoria="servico" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html"><img class="arte" src="assets/almoco-solidario-prefeitura.svg" alt="Arte oficial da Prefeitura de Tambaú do Almoço Solidário, domingo 20 de dezembro, na Casa da Criança"></a>
+          <a class="foto-box" href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html"><img loading="lazy" width="800" height="1000" class="arte" src="assets/almoco-solidario-prefeitura.svg" alt="Arte oficial da Prefeitura de Tambaú do Almoço Solidário, domingo 20 de dezembro, na Casa da Criança"></a>
           <div class="corpo">
             <span class="etiqueta azul">Agenda</span>
             <h3><a href="noticias/almoco-solidario-casa-da-crianca-domingo-20.html">Almoço Solidário reúne famílias na Casa da Criança neste domingo (20)</a></h3>
@@ -838,7 +851,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="covid-alta-pais-moradores-cobram-boletim-tambau" data-editoria="saude" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/covid-alta-pais-moradores-cobram-boletim-tambau.html"><img class="arte" src="assets/covid-vacina.svg" alt="Frasco de vacina contra a Covid-19 e seringa"></a>
+          <a class="foto-box" href="noticias/covid-alta-pais-moradores-cobram-boletim-tambau.html"><img loading="lazy" width="840" height="830" class="arte" src="assets/covid-vacina.svg" alt="Frasco de vacina contra a Covid-19 e seringa"></a>
           <div class="corpo">
             <span class="etiqueta">Saúde</span>
             <h3><a href="noticias/covid-alta-pais-moradores-cobram-boletim-tambau.html">Covid em alta no país: moradores cobram boletim atualizado de Tambaú</a></h3>
@@ -848,7 +861,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="camara-titulo-cidadao-tambauense" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/camara-titulo-cidadao-tambauense.html"><img class="arte" src="assets/camara-cidadao.svg" alt="Arte oficial da Câmara com os homenageados do Título de Cidadão Tambauense" style="object-position:center 12%"></a>
+          <a class="foto-box" href="noticias/camara-titulo-cidadao-tambauense.html"><img loading="lazy" width="700" height="875" class="arte" src="assets/camara-cidadao.svg" alt="Arte oficial da Câmara com os homenageados do Título de Cidadão Tambauense" style="object-position:center 12%"></a>
           <div class="corpo">
             <span class="etiqueta azul">Câmara</span>
             <h3><a href="noticias/camara-titulo-cidadao-tambauense.html">Câmara entrega Título de Cidadão Tambauense nesta segunda (14)</a></h3>
@@ -858,7 +871,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="acet-encontro-produtores-rurais" data-editoria="agro" data-posicao="ultimas" data-data="2026-12-14" data-fixado="nao">
-          <a class="foto-box" href="noticias/acet-encontro-produtores-rurais.html"><img style="object-position:center 38%" src="assets/acet-produtores.svg" alt="Participantes do 2º Encontro de Produtores Rurais de Tambaú"></a>
+          <a class="foto-box" href="noticias/acet-encontro-produtores-rurais.html"><img loading="lazy" width="900" height="675" style="object-position:center 38%" src="assets/acet-produtores.svg" alt="Participantes do 2º Encontro de Produtores Rurais de Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Agro</span>
             <h3><a href="noticias/acet-encontro-produtores-rurais.html">ACET participa do 2º Encontro de Produtores Rurais de Tambaú</a></h3>
@@ -870,7 +883,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 
 
         <article class="item-noticia" data-materia="ajuda-familias-atingidas-temporal" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
-          <a class="foto-box" href="noticias/ajuda-familias-atingidas-temporal.html"><img style="object-position:center 40%" src="assets/ajuda-familias.svg" alt="Ajuda humanitária enviada às famílias atingidas pelas chuvas"></a>
+          <a class="foto-box" href="noticias/ajuda-familias-atingidas-temporal.html"><img loading="lazy" width="750" height="500" style="object-position:center 40%" src="assets/ajuda-familias.svg" alt="Ajuda humanitária enviada às famílias atingidas pelas chuvas"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
             <h3><a href="noticias/ajuda-familias-atingidas-temporal.html">Ajuda chegou para as famílias atingidas pelo temporal</a></h3>
@@ -880,7 +893,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="clamor-pela-nacao-praca-da-biblia" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-13" data-fixado="nao">
-          <a class="foto-box" href="noticias/clamor-pela-nacao-praca-da-biblia.html"><img src="assets/clamor-pela-nacao-foto-v2.svg" alt="Mãos em oração sobre a Bíblia (foto ilustrativa)"></a>
+          <a class="foto-box" href="noticias/clamor-pela-nacao-praca-da-biblia.html"><img loading="lazy" width="1200" height="800" src="assets/clamor-pela-nacao-foto-v2.svg" alt="Mãos em oração sobre a Bíblia (foto ilustrativa)"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
             <h3><a href="noticias/clamor-pela-nacao-praca-da-biblia.html">Clamor pela Nação reuniu fiéis na Praça da Bíblia</a></h3>
@@ -890,7 +903,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="inmet-aviso-amarelo-temporal-sabado-12" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-12" data-fixado="nao">
-          <a class="foto-box" href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html"><img class="arte" src="assets/alerta-temporal.svg" alt="Arte do alerta de temporal publicado pelo Tambaú Online" style="object-position:center 15%"></a>
+          <a class="foto-box" href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html"><img loading="lazy" width="1080" height="630" class="arte" src="assets/alerta-temporal.svg" alt="Arte do alerta de temporal publicado pelo Tambaú Online" style="object-position:center 15%"></a>
           <div class="corpo">
             <span class="etiqueta">Alerta</span>
             <h3><a href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html">INMET manteve aviso amarelo de temporal para Tambaú no sábado (12)</a></h3>
@@ -900,7 +913,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="empresarios-parados-12-dias-temporal" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-11" data-fixado="nao">
-          <a class="foto-box" href="noticias/empresarios-parados-12-dias-temporal.html"><img style="object-position:center 40%" src="assets/empresarios.svg" alt="Morador em meio à lama e móveis destruídos após o temporal em Tambaú"></a>
+          <a class="foto-box" href="noticias/empresarios-parados-12-dias-temporal.html"><img loading="lazy" width="2160" height="1215" style="object-position:center 40%" src="assets/empresarios.svg" alt="Morador em meio à lama e móveis destruídos após o temporal em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Cidade</span>
             <h3><a href="noticias/empresarios-parados-12-dias-temporal.html">12 dias depois do temporal, empresários de Tambaú ainda estão parados</a></h3>
@@ -910,7 +923,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         </article>
 
         <article class="item-noticia" data-materia="vereador-pede-cancelamento-carnaval-2027" data-editoria="cidade" data-posicao="ultimas" data-data="2026-12-10" data-fixado="nao">
-          <a class="foto-box" href="noticias/vereador-pede-cancelamento-carnaval-2027.html"><img style="object-position:center 42%" src="assets/carnaval.svg" alt="Tambaú Folia 2026, desfile de Carnaval em Tambaú"></a>
+          <a class="foto-box" href="noticias/vereador-pede-cancelamento-carnaval-2027.html"><img loading="lazy" width="1440" height="1080" style="object-position:center 42%" src="assets/carnaval.svg" alt="Tambaú Folia 2026, desfile de Carnaval em Tambaú"></a>
           <div class="corpo">
             <span class="etiqueta azul">Política</span>
             <h3><a href="noticias/vereador-pede-cancelamento-carnaval-2027.html">Vereador pede cancelamento do Carnaval 2027 e redirecionamento de recursos</a></h3>
@@ -985,7 +998,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
   <div class="secao-titulo"><h2>Participe e siga o portal</h2></div>
   <div class="chamadas-grade">
     <article class="chamada">
-      <a href="https://wa.me/5519995203873?text=Ol%C3%A1%21%20Tenho%20uma%20not%C3%ADcia%20para%20enviar%20ao%20Tamba%C3%BA%20Online." target="_blank" rel="noopener"><img src="assets/tem-uma-noticia.svg" alt="Tem uma notícia? Envie foto, vídeo ou informação para o Tambaú Online" loading="lazy"></a>
+      <a href="https://wa.me/5519995203873?text=Ol%C3%A1%21%20Tenho%20uma%20not%C3%ADcia%20para%20enviar%20ao%20Tamba%C3%BA%20Online." target="_blank" rel="noopener"><img width="576" height="720" src="assets/tem-uma-noticia.svg" alt="Tem uma notícia? Envie foto, vídeo ou informação para o Tambaú Online" loading="lazy"></a>
       <div class="corpo">
         <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>Tem uma notícia?</h3>
         <p>Viu algo acontecendo em Tambaú? Envie foto, vídeo ou informação para a nossa redação pelo WhatsApp. Sua informação pode virar notícia.</p>
@@ -993,7 +1006,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
       </div>
     </article>
     <article class="chamada">
-      <a href="https://whatsapp.com/channel/0029Vb9Kh99GufJ0b8zrLR28" target="_blank" rel="noopener"><img src="assets/canal-whatsapp.svg" alt="Entre no Canal do WhatsApp do Tambaú Online" loading="lazy"></a>
+      <a href="https://whatsapp.com/channel/0029Vb9Kh99GufJ0b8zrLR28" target="_blank" rel="noopener"><img width="576" height="720" src="assets/canal-whatsapp.svg" alt="Entre no Canal do WhatsApp do Tambaú Online" loading="lazy"></a>
       <div class="corpo">
         <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#37d67a"/></svg> Canal do WhatsApp</h3>
         <p>Siga o Canal do Tambaú Online no WhatsApp e receba as principais notícias de Tambaú e região direto no seu celular.</p>
@@ -1001,7 +1014,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
       </div>
     </article>
     <article class="chamada quadrada">
-      <a href="https://www.instagram.com/tambauonline" target="_blank" rel="noopener"><img src="assets/siga-instagram.svg" alt="Siga nosso Instagram @tambauonline" loading="lazy"></a>
+      <a href="https://www.instagram.com/tambauonline" target="_blank" rel="noopener"><img width="800" height="800" src="assets/siga-instagram.svg" alt="Siga nosso Instagram @tambauonline" loading="lazy"></a>
       <div class="corpo">
         <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Siga nosso Instagram</h3>
         <p>Notícias, tempo, eventos e bastidores da cidade todos os dias em <strong>@tambauonline</strong>.</p>
@@ -1019,7 +1032,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3l4 .5V10.5zM7 10.5 19 5v13l-12-3.5M7 14.5V19a2 2 0 0 0 4 0v-3.2"/></svg>Anuncie no Tambaú Online</h2>
         <p class="sub">Sua marca onde Tambaú presta atenção: audiência majoritariamente da cidade, principalmente de 25 a 44 anos. Formatos para todos os tamanhos de negócio, sem fidelidade — comece pequeno e cresça com o portal.</p>
       </div>
-      <img class="anuncie-arte" src="assets/anuncie-aqui.svg" alt="Anuncie aqui! Sua empresa pode aparecer no Tambaú Online" loading="lazy">
+      <img width="800" height="800" class="anuncie-arte" src="assets/anuncie-aqui.svg" alt="Anuncie aqui! Sua empresa pode aparecer no Tambaú Online" loading="lazy">
     </div>
     <div class="precos">
       <div class="preco">
@@ -1047,7 +1060,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
         <p>Entre em contato e receba nosso mídia kit com formatos e condições, sem compromisso.</p>
       </div>
     </div>
-    <img class="como-funciona" src="assets/como-funciona.svg" alt="Como funciona anunciar no Tambaú Online: contato, briefing, produção, aprovação e publicação" loading="lazy">
+    <img width="1000" height="667" class="como-funciona" src="assets/como-funciona.svg" alt="Como funciona anunciar no Tambaú Online: contato, briefing, produção, aprovação e publicação" loading="lazy">
     <a class="btn-whats" href="https://wa.me/5519995203873?text=Ol%C3%A1!%20Quero%20anunciar%20no%20Tamba%C3%BA%20Online.%20Pode%20me%20passar%20os%20formatos%20e%20valores%3F" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg> Entre em contato pelo WhatsApp</a>
     <p class="contato">Prefere e-mail? <a href="mailto:contato@tambauonline.com.br">contato@tambauonline.com.br</a></p>
   </div>
@@ -1057,7 +1070,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
   <div class="wrap">
     <div class="cols">
       <div>
-        <span class="logo-rodape"><img src="assets/logo-rodape-branco.svg" alt="Tambaú Online"></span>
+        <span class="logo-rodape"><img width="1062" height="563" src="assets/logo-rodape-branco.svg" alt="Tambaú Online"></span>
         <p style="margin-top:14px">Portal de notícias de Tambaú/SP e região.<br>A notícia da nossa cidade, perto de você.</p>
       </div>
       <div>
@@ -1147,7 +1160,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 
   /* ===== Tempo: Open-Meteo (Tambaú/SP -21.705, -47.274) ===== */
   window.carregarTempo = function(){
-  $('tempo-conteudo').innerHTML = '<p style="color:var(--muted)">Carregando previsão ao vivo...</p>';
+  $('tempo-conteudo').innerHTML = '<p style="color:var(--muted)">Carregando previsão ao vivo…</p>';
   buscar('https://api.open-meteo.com/v1/forecast?latitude=-21.705&longitude=-47.274&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=4')
     .then(function(d){
       var c = d.current, cond = condicao(c.weather_code);
@@ -1181,7 +1194,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 
   /* ===== Alertas INMET via RadarMeteorológico (IBGE 3553302 = Tambaú/SP) ===== */
   window.carregarAlertas = function(){
-  $('alerta-conteudo').innerHTML = '<p style="color:var(--muted)">Consultando avisos meteorológicos...</p>';
+  $('alerta-conteudo').innerHTML = '<p style="color:var(--muted)">Consultando avisos meteorológicos…</p>';
   buscar('https://radarmeteorologico.com.br/api/v1/alertas?uf=SP')
     .then(function(d){
       var lista = Array.isArray(d) ? d : (d.alertas || d.data || []);
@@ -1213,7 +1226,7 @@ body.filtrando .hero,body.filtrando .secoes,body.filtrando .corpo-grid{display:n
 
   /* ===== Câmbio: AwesomeAPI ===== */
   window.carregarCambio = function(){
-  $('cambio-conteudo').innerHTML = '<p style="color:var(--muted)">Carregando cotações...</p>';
+  $('cambio-conteudo').innerHTML = '<p style="color:var(--muted)">Carregando cotações…</p>';
   buscar('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL')
     .then(function(d){
       function linha(rotulo, moeda){

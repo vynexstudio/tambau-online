@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#031b3c">
 <title>Clamor pela Nação reuniu fiéis na Praça da Bíblia — Tambaú Online</title>
 <meta name="description" content="A Praça da Bíblia recebeu o encontro de oração neste domingo. Veja o que foi registrado — e como enviar suas fotos para a redação.">
 <meta property="og:type" content="article">
@@ -338,6 +339,17 @@ h2 .ico,h3 .ico{color:var(--red);margin-right:8px}
 @media(max-width:759px){.chamada img{max-height:none;height:auto}}
 .materia figure img{max-height:80vh;object-fit:contain;background:var(--navy)}
 nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)}
+
+/* web-guidelines 16/12/2026: foco visível, skip link, movimento reduzido */
+.skip-link{position:absolute;left:16px;top:-64px;z-index:1000;background:var(--red,#d81f26);color:#fff;padding:10px 16px;border-radius:0 0 8px 8px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+:focus-visible{outline:3px solid var(--red,#d81f26);outline-offset:2px}
+a,button,input,select,textarea,label,[tabindex]{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 <!-- Google Analytics 4 (medição de audiência) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
@@ -379,6 +391,7 @@ nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)
 </script>
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <div class="topbar">
   <div class="wrap">
@@ -393,7 +406,7 @@ nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)
 
 <header class="masthead">
   <div class="wrap">
-    <a class="logo" href="../index.html"><img src="../assets/logo.svg" alt="Tambaú Online"></a>
+    <a class="logo" href="../index.html"><img width="1080" height="572" src="../assets/logo.svg" alt="Tambaú Online"></a>
     <div class="slogan">A notícia da nossa cidade, perto de você
       <small>Notícias • Região • Serviços • Esportes — Tambaú/SP</small>
     </div>
@@ -418,7 +431,7 @@ nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="conteudo" tabindex="-1">
   <article class="materia">
     <span class="etiqueta azul">Cidade</span>
     <h1>Clamor pela Nação reuniu fiéis na Praça da Bíblia</h1>
@@ -428,7 +441,7 @@ nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)
       <span>Por Tambaú Online</span>
     </div>
     <figure>
-      <img class="arte" src="../assets/clamor-pela-nacao-foto-v2.svg" alt="Mãos em oração sobre a Bíblia (foto ilustrativa)">
+      <img fetchpriority="high" width="1200" height="800" class="arte" src="../assets/clamor-pela-nacao-foto-v2.svg" alt="Mãos em oração sobre a Bíblia (foto ilustrativa)">
       <figcaption>Foto ilustrativa: Pexels. Fonte da notícia: Jornal Região em Noticia.</figcaption>
     </figure>
     <div class="texto">
@@ -453,7 +466,7 @@ nav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)
   <div class="wrap">
     <div class="cols">
       <div>
-        <span class="logo-rodape"><img src="../assets/logo-rodape-branco.svg" alt="Tambaú Online"></span>
+        <span class="logo-rodape"><img width="1062" height="563" src="../assets/logo-rodape-branco.svg" alt="Tambaú Online"></span>
         <p style="margin-top:14px">Portal de notícias de Tambaú/SP e região.<br>A notícia da nossa cidade, perto de você.</p>
       </div>
       <div>
