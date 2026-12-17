@@ -13,6 +13,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-natal-tambau.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
+      <news:title>Feira de Natal tem Papai Noel, desfile e show hoje na Praça Santo Antônio</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/formatura-noturno-padre-donizetti-tambau.html</loc>
     <news:news>
       <news:publication>
