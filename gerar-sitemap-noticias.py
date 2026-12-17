@@ -7,7 +7,7 @@
 - Normalizes every article: byline "Por Tambaú Online" (author is the
   portal itself until Wanderson's journalist registration comes out;
   no personal name), NewsArticle author Organization with the home URL,
-  and a "Leia também" block with 3 internal links (same editoria first,
+  and a "Leia também" block with 3 image cards (same editoria first,
   most recent first; fills with the most recent of other editorias).
 - Refreshes JobPosting JSON-LD in empregos.html and Event JSON-LD in
   eventos.html from the VAGAS/EVENTOS arrays already shown on those
@@ -55,6 +55,12 @@ def article_data(path):
     desc = re.search(r'<meta name="description" content="([^"]*)"', s)
     canon = re.search(r'<link rel="canonical" href="([^"]*)"', s)
     img = re.search(r'<figure>\s*<img[^>]*src="([^"]*)"', s)
+    imgtag = re.search(r'<figure>\s*(<img[^>]*>)', s)
+    def _attr(name):
+        m = re.search(r'\b' + name + r'="([^"]*)"', imgtag.group(1)) if imgtag else None
+        return html.unescape(m.group(1)) if m else ""
+    img_w = int(_attr("width")) if _attr("width").isdigit() else 1200
+    img_h = int(_attr("height")) if _attr("height").isdigit() else 800
     mod = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', s)
     lastmod = max(pub, date.fromisoformat(mod.group(1))) if mod else pub
     dp = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', s)
@@ -68,6 +74,9 @@ def article_data(path):
         "desc": html.unescape(desc.group(1)) if desc else "",
         "url": canon.group(1) if canon else f"{BASE}/{path}",
         "image": (BASE + "/noticias/" + img.group(1)).replace("/noticias/../", "/") if img else "",
+        "img_src": img.group(1) if img else "",
+        "img_alt": _attr("alt"), "img_w": img_w, "img_h": img_h,
+        "img_arte": "arte" in _attr("class").split(),
     }
 
 
@@ -144,8 +153,11 @@ def fmt_data_pt(d):
 
 
 def leia_tambem_block(a, articles):
-    """3 internal links: same editoria first (most recent first), then the
-    most recent of other editorias. Real titles, no photo (keeps it light)."""
+    """3 internal links as image cards (17/12/2026): real photo/art of the
+    related article, editoria and title. Same editoria first (most recent
+    first), then the most recent of other editorias. Art with text and
+    portrait/square images use object-fit:contain on a neutral background
+    (never cropped); landscape photos use cover with a high focal point."""
     others = [x for x in articles if x["slug"] != a["slug"]]
     same = sorted([x for x in others if x["editoria"] and x["editoria"] == a["editoria"]],
                   key=lambda x: x["published"], reverse=True)
@@ -154,17 +166,49 @@ def leia_tambem_block(a, articles):
     picks = (same + rest)[:3]
     if not picks:
         return ""
-    items = "".join(
-        f'<li style="margin:0 0 10px"><a href="{x["slug"]}.html" '
-        f'style="color:var(--navy);font-weight:700;text-decoration:none">'
-        f'{escape(x["title"])}</a>'
-        f'<span style="display:block;font-size:.82rem;color:#5b6b7d">'
-        f'{escape(x["editoria"])} · {fmt_data_pt(x["published"])}</span></li>'
-        for x in picks)
-    return ('<!-- leia-tambem: mesma editoria primeiro, depois mais recentes -->\n'
+    def card(x):
+        contain = x.get("img_arte") or x.get("img_h", 0) >= x.get("img_w", 1)
+        fit = "contain" if contain else "cover"
+        pos = "center" if contain else "center 25%"
+        foto = ""
+        if x.get("img_src"):
+            foto = (f'<span class="lt-foto"><img loading="lazy" '
+                    f'width="{x["img_w"]}" height="{x["img_h"]}" '
+                    f'src="{escape(x["img_src"], {chr(34): "&quot;"})}" '
+                    f'alt="{escape(x["img_alt"] or x["title"], {chr(34): "&quot;"})}" '
+                    f'style="object-fit:{fit};object-position:{pos}"></span>')
+        return (f'<li><a class="lt-card" href="{x["slug"]}.html">{foto}'
+                f'<span class="lt-corpo"><span class="lt-editoria">'
+                f'{escape(x["editoria"])}</span>'
+                f'<span class="lt-titulo">{escape(x["title"])}</span>'
+                f'<span class="lt-data">{fmt_data_pt(x["published"])}</span>'
+                f'</span></a></li>')
+    items = "".join(card(x) for x in picks)
+    css = ("<style>"
+           ".leia-tambem .lt-grade{display:grid;gap:14px;list-style:none;margin:0;padding:0;"
+           "grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}"
+           ".leia-tambem .lt-card{display:flex;flex-direction:column;height:100%;background:#fff;"
+           "border:1px solid #e3e9f1;border-radius:14px;overflow:hidden;text-decoration:none;"
+           "box-shadow:0 2px 10px rgba(3,27,60,.08)}"
+           ".leia-tambem .lt-foto{display:block;aspect-ratio:16/10;background:#eef2f7;overflow:hidden}"
+           ".leia-tambem .lt-foto img{width:100%;height:100%;display:block}"
+           ".leia-tambem .lt-corpo{display:flex;flex-direction:column;gap:5px;padding:12px 14px 14px}"
+           ".leia-tambem .lt-editoria{font-size:.72rem;font-weight:800;letter-spacing:.09em;"
+           "text-transform:uppercase;color:var(--red)}"
+           ".leia-tambem .lt-titulo{font-size:1rem;line-height:1.3;font-weight:800;color:var(--navy);"
+           "text-wrap:balance}"
+           ".leia-tambem .lt-data{font-size:.82rem;color:#5b6b7d}"
+           "@media(max-width:640px){.leia-tambem .lt-grade{grid-template-columns:1fr}"
+           ".leia-tambem .lt-card{flex-direction:row;align-items:stretch}"
+           ".leia-tambem .lt-foto{flex:0 0 118px;aspect-ratio:auto;align-self:stretch}"
+           ".leia-tambem .lt-corpo{justify-content:center;padding:12px 14px}"
+           ".leia-tambem .lt-titulo{font-size:.98rem}}"
+           "</style>")
+    return ('<!-- leia-tambem: cards com imagem; mesma editoria primeiro -->\n'
             '<aside class="leia-tambem" style="margin-top:28px;border-top:3px solid var(--red);padding-top:16px">'
+            + css +
             '<h2 style="font-size:1.15rem;margin:0 0 12px;color:var(--navy)">Leia também</h2>'
-            f'<ul style="list-style:none;margin:0;padding:0">{items}</ul></aside>\n'
+            f'<ul class="lt-grade">{items}</ul></aside>\n'
             '<!-- /leia-tambem -->\n    ')
 
 
