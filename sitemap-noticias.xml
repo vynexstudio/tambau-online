@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/doenca-da-mariposa-orientacoes-medico-tambau.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
+      <news:title>Doença da mariposa: médico explica coceira e quando procurar ajuda</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/limpeza-rio-arrependido-ponte-morandim.html</loc>
     <news:news>
       <news:publication>
@@ -120,105 +131,6 @@
       </news:publication>
       <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
       <news:title>Covid em Tambaú: boletim oficial aponta 65 casos positivos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/concurso-camara-tambau-retificacao-inscricoes-prova-janeiro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Concurso da Câmara de Tambaú: retificação das inscrições e prova em 10 de janeiro</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/encontro-regional-igualdade-racial-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Tambaú recebe hoje o 1º Encontro Regional dos Conselhos e Coletivos de Promoção da Igualdade Racial</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/escabiose-sarna-humana-orientacoes-medico-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Escabiose: médico explica sintomas, transmissão e cuidados com a sarna humana</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/historia-presepio-mecanico-rocco-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Presépio Rocco: mais de 80 anos de tradição do Natal em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/mpox-primeira-morte-sao-paulo-2026.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Mpox: São Paulo confirma segunda morte de 2026; vítima era de Mogi Guaçu</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/procon-tambau-suspende-atendimento-presencial.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>PROCON Tambaú suspende atendimento presencial até 12 de janeiro</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/santa-casa-tambau-contribuicao-solidariedade-12-mil.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Santa Casa de Tambaú receberá R$ 12,5 mil da Contribuição de Solidariedade</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/sindicato-cobra-transparencia-fundeb-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Sindicato cobra transparência da Prefeitura sobre recursos do FUNDEB em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/tambau-se-despede-ex-policial-militar-sasaki.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
-      <news:title>Tambaú se despede do ex-policial militar Sasaki</news:title>
     </news:news>
   </url>
 </urlset>
