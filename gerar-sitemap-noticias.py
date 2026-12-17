@@ -5,7 +5,10 @@
   headline, description, canonical URL, image and the visible publication
   date already on the page (author shown on the page: Tambaú Online).
 - Regenerates sitemap-noticias.xml with only articles from the last 48 hours
-  (by the visible publication date) and sitemap.xml with all public pages.
+  (by the visible publication date) and sitemap.xml with all public pages,
+  each with a real <lastmod>: articles use the later of the visible
+  publication date and the NewsArticle dateModified on the page (never the
+  regeneration date); fixed pages use the file's modification date.
 Run from the site root. Safe to run repeatedly (idempotent).
 IMPORTANT: run in BOTH copies (site-github with .jpg/.png assets and
 site-github-publicacao with .svg assets) and publish ONLY the
@@ -36,8 +39,10 @@ def article_data(path):
     desc = re.search(r'<meta name="description" content="([^"]*)"', s)
     canon = re.search(r'<link rel="canonical" href="([^"]*)"', s)
     img = re.search(r'<figure>\s*<img[^>]*src="([^"]*)"', s)
+    mod = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', s)
+    lastmod = max(pub, date.fromisoformat(mod.group(1))) if mod else pub
     return {
-        "path": path, "html": s, "date": pub,
+        "path": path, "html": s, "date": pub, "lastmod": lastmod,
         "title": html.unescape(re.sub(r"<[^>]+>", "", title.group(1))).strip() if title else "",
         "desc": html.unescape(desc.group(1)) if desc else "",
         "url": canon.group(1) if canon else f"{BASE}/{path}",
@@ -140,14 +145,19 @@ def main():
     out.append("</urlset>")
     open("sitemap-noticias.xml", "w", encoding="utf-8").write("\n".join(out) + "\n")
 
-    pages = ["index.html", "sobre.html", "contato.html", "privacidade.html",
+    fixed = ["index.html", "sobre.html", "contato.html", "privacidade.html",
              "eventos.html", "empregos.html", "servicos.html", "empresas.html",
-             "tempo.html"] + [a["path"] for a in articles]
+             "tempo.html"]
+    tz = timezone(timedelta(hours=-3))
+    entries = [(BASE + "/" if p == "index.html" else f"{BASE}/{p}",
+                datetime.fromtimestamp(os.path.getmtime(p), tz).date())
+               for p in fixed]
+    entries += [(a["url"], a["lastmod"]) for a in articles]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for p in pages:
-        loc = BASE + "/" if p == "index.html" else f"{BASE}/{p}"
-        out += ["  <url>", f"    <loc>{escape(loc)}</loc>", "  </url>"]
+    for loc, lastmod in entries:
+        out += ["  <url>", f"    <loc>{escape(loc)}</loc>",
+                f"    <lastmod>{lastmod.isoformat()}</lastmod>", "  </url>"]
     out.append("</urlset>")
     open("sitemap.xml", "w", encoding="utf-8").write("\n".join(out) + "\n")
 
