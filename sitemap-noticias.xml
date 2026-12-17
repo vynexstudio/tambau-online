@@ -35,17 +35,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://tambauonline.com.br/noticias/mpox-primeira-morte-sao-paulo-2026.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
-      <news:title>Mpox: São Paulo confirma segunda morte de 2026; vítima era de Mogi Guaçu</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://tambauonline.com.br/noticias/operacao-alta-tensao-casa-branca-furtos-fios.html</loc>
     <news:news>
       <news:publication>
@@ -142,6 +131,17 @@
       </news:publication>
       <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
       <news:title>Presépio Rocco: mais de 80 anos de tradição do Natal em Tambaú</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/mpox-primeira-morte-sao-paulo-2026.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T12:00:00-03:00</news:publication_date>
+      <news:title>Mpox: São Paulo confirma segunda morte de 2026; vítima era de Mogi Guaçu</news:title>
     </news:news>
   </url>
   <url>

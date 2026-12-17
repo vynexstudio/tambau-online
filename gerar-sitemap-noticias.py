@@ -4,6 +4,16 @@
 - Injects NewsArticle JSON-LD into noticias/*.html when missing, using the
   headline, description, canonical URL, image and the visible publication
   date already on the page (author shown on the page: Tambaú Online).
+- Normalizes every article: byline "Por Tambaú Online" (author is the
+  portal itself until Wanderson's journalist registration comes out;
+  no personal name), NewsArticle author Organization with the home URL,
+  and a "Leia também" block with 3 internal links (same editoria first,
+  most recent first; fills with the most recent of other editorias).
+- Refreshes JobPosting JSON-LD in empregos.html and Event JSON-LD in
+  eventos.html from the VAGAS/EVENTOS arrays already shown on those
+  pages, using only real data from the arrays (job without a disclosed
+  city and past/expired items are left out; no invented salary, date
+  or time).
 - Regenerates sitemap-noticias.xml with only articles from the last 48 hours
   (by the visible publication date) and sitemap.xml with all public pages,
   each with a real <lastmod>: articles use the later of the visible
@@ -41,8 +51,13 @@ def article_data(path):
     img = re.search(r'<figure>\s*<img[^>]*src="([^"]*)"', s)
     mod = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', s)
     lastmod = max(pub, date.fromisoformat(mod.group(1))) if mod else pub
+    dp = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', s)
+    et = re.search(r'class="etiqueta[^"]*">([^<]+)<', s)
     return {
         "path": path, "html": s, "date": pub, "lastmod": lastmod,
+        "slug": os.path.splitext(os.path.basename(path))[0],
+        "published": date.fromisoformat(dp.group(1)) if dp else pub,
+        "editoria": et.group(1).split("•")[0].strip() if et else "",
         "title": html.unescape(re.sub(r"<[^>]+>", "", title.group(1))).strip() if title else "",
         "desc": html.unescape(desc.group(1)) if desc else "",
         "url": canon.group(1) if canon else f"{BASE}/{path}",
@@ -98,7 +113,7 @@ def inject_jsonld(a):
         "datePublished": a["date"].isoformat() + "T12:00:00-03:00",
         "dateModified": a["date"].isoformat() + "T12:00:00-03:00",
         "author": {"@type": "Organization", "name": "Tambaú Online",
-                   "url": BASE + "/sobre.html"},
+                   "url": BASE + "/"},
         "publisher": {"@type": "Organization", "name": "Tambaú Online",
                       "url": BASE + "/",
                       "logo": {"@type": "ImageObject",
@@ -115,10 +130,243 @@ def inject_jsonld(a):
     return True
 
 
+MESES_NOME = {v: k for k, v in MESES.items()}
+
+
+def fmt_data_pt(d):
+    return f"{d.day} de {MESES_NOME[d.month]} de {d.year}"
+
+
+def leia_tambem_block(a, articles):
+    """3 internal links: same editoria first (most recent first), then the
+    most recent of other editorias. Real titles, no photo (keeps it light)."""
+    others = [x for x in articles if x["slug"] != a["slug"]]
+    same = sorted([x for x in others if x["editoria"] and x["editoria"] == a["editoria"]],
+                  key=lambda x: x["published"], reverse=True)
+    rest = sorted([x for x in others if x not in same],
+                  key=lambda x: x["published"], reverse=True)
+    picks = (same + rest)[:3]
+    if not picks:
+        return ""
+    items = "".join(
+        f'<li style="margin:0 0 10px"><a href="{x["slug"]}.html" '
+        f'style="color:var(--navy);font-weight:700;text-decoration:none">'
+        f'{escape(x["title"])}</a>'
+        f'<span style="display:block;font-size:.82rem;color:#5b6b7d">'
+        f'{escape(x["editoria"])} · {fmt_data_pt(x["published"])}</span></li>'
+        for x in picks)
+    return ('<!-- leia-tambem: mesma editoria primeiro, depois mais recentes -->\n'
+            '<aside class="leia-tambem" style="margin-top:28px;border-top:3px solid var(--red);padding-top:16px">'
+            '<h2 style="font-size:1.15rem;margin:0 0 12px;color:var(--navy)">Leia também</h2>'
+            f'<ul style="list-style:none;margin:0;padding:0">{items}</ul></aside>\n'
+            '<!-- /leia-tambem -->\n    ')
+
+
+def normalize_article(a, articles):
+    """Byline, author URL and Leia também. Idempotent; writes only on change."""
+    s = a["html"]
+    # NewsArticle author = portal itself, home URL (no personal name yet)
+    s = s.replace('"url": "https://tambauonline.com.br/sobre.html"',
+                  '"url": "https://tambauonline.com.br/"')
+    # visible byline next to the date already in .meta
+    s = s.replace("<span>Tambaú Online</span>", "<span>Por Tambaú Online</span>")
+    # updated article without a visible publication date gains one
+    if "Atualizado em" in s and "Publicado em" not in s:
+        s = re.sub(r'(<div class="meta">\s*)(<span>Atualizado em)',
+                   r'\1<span>Publicado em ' + fmt_data_pt(a["published"]) + r'</span>\2',
+                   s, count=1)
+    block = leia_tambem_block(a, articles)
+    if block:
+        if "<!-- leia-tambem" in s:
+            s = re.sub(r"<!-- leia-tambem.*?<!-- /leia-tambem -->\n    ",
+                       block.replace("\\", "\\\\"), s, count=1, flags=re.S)
+        else:
+            s = re.sub(r'(<div class="compartilhar"[^>]*>)',
+                       lambda m: block + m.group(1), s, count=1)
+    if s != a["html"]:
+        open(a["path"], "w", encoding="utf-8").write(s)
+        a["html"] = s
+        return True
+    return False
+
+
+def parse_js_array(html_text, varname):
+    m = re.search(r"var " + varname + r"\s*=\s*", html_text)
+    if not m:
+        return None
+    data, _ = json.JSONDecoder().raw_decode(html_text[m.end():])
+    return data
+
+
+def upsert_jsonld(page, marker, payload):
+    """Insert or replace one JSON-LD block identified by id=marker."""
+    if not os.path.exists(page):
+        return False
+    s = open(page, encoding="utf-8").read()
+    block = (f'<script type="application/ld+json" id="{marker}">\n'
+             + json.dumps(payload, ensure_ascii=False, indent=1)
+             + "\n</script>\n")
+    pat = re.compile(r'<script type="application/ld\+json" id="' + marker +
+                     r'">.*?</script>\n', re.S)
+    new = pat.sub(block.replace("\\", "\\\\"), s, count=1) if pat.search(s) \
+        else s.replace("</head>", block + "</head>", 1)
+    if new != s:
+        open(page, "w", encoding="utf-8").write(new)
+        return True
+    return False
+
+
+def build_jobpostings(today):
+    """JobPosting per visible job, only with real data from VAGAS.
+    Jobs whose city the source did not disclose stay out (no invented
+    location); expired deadlines stay out too."""
+    if not os.path.exists("empregos.html"):
+        return [], []
+    vagas = parse_js_array(open("empregos.html", encoding="utf-8").read(), "VAGAS") or []
+    out, skipped = [], []
+    for v in vagas:
+        if "Tambaú" not in (v.get("cidade") or ""):
+            skipped.append(v["cargo"] + " (" + v["empresa"] + "): cidade não divulgada")
+            continue
+        valid = None
+        m = re.search(r"(?:[Pp]razo[^.]*?|inscrições só) até (\d{2})/(\d{2})/(\d{4})",
+                      v.get("resumo", ""))
+        if m:
+            valid = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+            if valid < today:
+                skipped.append(v["cargo"] + " (" + v["empresa"] + "): prazo vencido")
+                continue
+        desc = v.get("resumo", "")
+        if v.get("fonte"):
+            desc += " Fonte: " + v["fonte"] + "."
+        if v.get("link"):
+            desc += " Candidatura: " + v["link"]
+        addr = {"@type": "PostalAddress", "addressLocality": "Tambaú",
+                "addressRegion": "SP", "addressCountry": "BR"}
+        rua = re.search(r"\(([^()]*,\s*\d+),\s*Tambaú", v.get("resumo", ""))
+        if rua:
+            addr["streetAddress"] = rua.group(1)
+        job = {
+            "@context": "https://schema.org", "@type": "JobPosting",
+            "title": v["cargo"], "description": desc,
+            "datePosted": v["data"],
+            "hiringOrganization": {"@type": "Organization", "name": v["empresa"]},
+            "jobLocation": {"@type": "Place", "address": addr},
+            "url": BASE + "/empregos.html", "directApply": False,
+            "identifier": {"@type": "PropertyValue", "name": v["empresa"],
+                           "value": v["empresa"] + " - " + v["cargo"]},
+        }
+        if valid:
+            job["validThrough"] = valid.isoformat() + "T23:59:59-03:00"
+        if "Aprendizagem" in (v.get("tipo") or ""):
+            job["employmentType"] = "INTERN"
+        elif "final de semana" in (v.get("tipo") or ""):
+            job["employmentType"] = "PART_TIME"
+        n = re.search(r"\((\d+) vagas\)", v["cargo"])
+        if n:
+            job["totalJobOpenings"] = int(n.group(1))
+        out.append(job)
+    return out, skipped
+
+
+def build_events(now):
+    """Event per visible agenda item, one entry per day it happens.
+    Past days drop out on each run; no time is invented when the agenda
+    does not confirm one (date only)."""
+    if not os.path.exists("eventos.html"):
+        return [], []
+    eventos = parse_js_array(open("eventos.html", encoding="utf-8").read(), "EVENTOS") or []
+    today = now.date()
+    out, skipped = [], []
+    for e in eventos:
+        inicio = date.fromisoformat(e["inicio"])
+        fim = date.fromisoformat(e["fim"])
+        if fim < today:
+            skipped.append(e["titulo"] + ": já passou")
+            continue
+        quando = e.get("quando", "")
+        h_ini = h_fim = None
+        m = re.search(r"das (\d{1,2})h(\d{2})? às (\d{1,2})h(\d{2})?", quando)
+        if m:
+            h_ini = (int(m.group(1)), int(m.group(2) or 0))
+            h_fim = (int(m.group(3)), int(m.group(4) or 0))
+        else:
+            m = re.search(r"(?:a partir das|às) (\d{1,2})h(\d{2})?", quando)
+            if m:
+                h_ini = (int(m.group(1)), int(m.group(2) or 0))
+        dias = re.search(r"Dias ([\d, e]+) de", quando)
+        if dias:
+            days = []
+            for d in re.findall(r"\d+", dias.group(1)):
+                day = date(inicio.year, inicio.month, int(d))
+                if day < inicio:
+                    day = date(inicio.year + (inicio.month == 12),
+                               inicio.month % 12 + 1, int(d))
+                days.append(day)
+        elif fim > inicio:
+            days = [inicio + timedelta(days=i)
+                    for i in range((fim - inicio).days + 1)]
+        else:
+            days = [inicio]
+        onde = e.get("onde", "Tambaú/SP")
+        addr = {"@type": "PostalAddress", "addressLocality": "Tambaú",
+                "addressRegion": "SP", "addressCountry": "BR"}
+        rua = re.match(r"(.+?,\s*\d+),", onde)
+        if rua and "Tambaú" in onde:
+            addr["streetAddress"] = rua.group(1)
+        for day in days:
+            if day < today:
+                continue
+            if h_ini:
+                start = datetime(day.year, day.month, day.day, *h_ini,
+                                 tzinfo=timezone(timedelta(hours=-3)))
+                end = (datetime(day.year, day.month, day.day, *h_fim,
+                                tzinfo=timezone(timedelta(hours=-3)))
+                       if h_fim else None)
+                if (end or start) < now:
+                    continue
+                start_s = start.isoformat()
+                end_s = end.isoformat() if end else None
+            else:
+                start_s, end_s = day.isoformat(), None
+            ev = {
+                "@context": "https://schema.org", "@type": "Event",
+                "name": e["titulo"],
+                "description": (e.get("resumo", "") + " " + quando + ".").strip(),
+                "startDate": start_s,
+                "eventStatus": "https://schema.org/EventScheduled",
+                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                "location": {"@type": "Place",
+                             "name": onde.split(" (")[0], "address": addr},
+                "url": BASE + "/" + e["link"] if e.get("link") else BASE + "/eventos.html",
+            }
+            if end_s:
+                ev["endDate"] = end_s
+            if e.get("foto"):
+                ev["image"] = [BASE + "/" + e["foto"]]
+            if re.search(r"gratu[ií]t", (e["titulo"] + " " + e.get("resumo", "")), re.I):
+                ev["offers"] = {"@type": "Offer", "price": "0",
+                                "priceCurrency": "BRL",
+                                "availability": "https://schema.org/InStock",
+                                "url": BASE + "/eventos.html"}
+            out.append(ev)
+    return out, skipped
+
+
 def main():
     articles = [a for a in (article_data(p) for p in sorted(glob.glob("noticias/*.html"))) if a]
     changed = sum(1 for a in articles if inject_og(a))
     changed += sum(1 for a in articles if inject_jsonld(a))
+    changed += sum(1 for a in articles if normalize_article(a, articles))
+    now_sp = datetime.now(timezone(timedelta(hours=-3)))
+    jobs, jobs_skipped = build_jobpostings(now_sp.date())
+    if jobs:
+        changed += upsert_jsonld("empregos.html", "seo-jobposting", jobs)
+    events, events_skipped = build_events(now_sp)
+    if events:
+        changed += upsert_jsonld("eventos.html", "seo-event", events)
+    for note in jobs_skipped + events_skipped:
+        print("fora do JSON-LD:", note)
     # last 48 hours: publication moment = visible date at midday (page shows no time)
     now = datetime.now(timezone(timedelta(hours=-3)))
     recent = [a for a in articles
@@ -165,8 +413,8 @@ def main():
         "User-agent: *\nAllow: /\n\n"
         f"Sitemap: {BASE}/sitemap.xml\n"
         f"Sitemap: {BASE}/sitemap-noticias.xml\n")
-    print(f"artigos={len(articles)} jsonld_injetado={changed} "
-          f"no_sitemap_noticias_48h={len(recent)}")
+    print(f"artigos={len(articles)} alteracoes={changed} vagas_jsonld={len(jobs)} "
+          f"eventos_jsonld={len(events)} no_sitemap_noticias_48h={len(recent)}")
 
 
 if __name__ == "__main__":
