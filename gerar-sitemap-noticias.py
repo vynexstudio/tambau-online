@@ -361,6 +361,8 @@ def build_events(now):
 
 
 WEB_CSS = """
+/* img-height-auto 16/12: atributo height nao pode virar altura fixa */
+img{height:auto}
 /* web-guidelines 16/12/2026: foco visível, skip link, movimento reduzido */
 .skip-link{position:absolute;left:16px;top:-64px;z-index:1000;background:var(--red,#d81f26);color:#fff;padding:10px 16px;border-radius:0 0 8px 8px;font-weight:700;text-decoration:none}
 .skip-link:focus{top:0}
@@ -424,6 +426,12 @@ def normalize_web(path):
     # shared CSS once, at the end of the first <style>
     if "web-guidelines 16/12/2026" not in s and "</style>" in s:
         s = s.replace("</style>", WEB_CSS + "</style>", 1)
+    # img height:auto (pages normalized before this rule existed):
+    # without it, the height attribute becomes a fixed CSS height and
+    # square icons render as tall ovals. Idempotent via the marker.
+    if "img-height-auto 16/12" not in s and "</style>" in s:
+        s = s.replace("</style>",
+                      "\n/* img-height-auto 16/12 */\nimg{height:auto}\n</style>", 1)
     # skip link to the main content (reuse the main id when there is one)
     main = re.search(r"<main\b[^>]*>", s)
     if main:
