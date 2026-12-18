@@ -13,6 +13,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/luto-joao-fortunato-94-anos.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
+      <news:title>Luto em Tambaú: morre João Fortunato, aos 94 anos</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/morador-cobra-limpeza-rio-entulho-enchente-tambau.html</loc>
     <news:news>
       <news:publication>
@@ -109,94 +120,6 @@
       </news:publication>
       <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
       <news:title>Tambaú vai receber R$ 177,6 mil para atender famílias atingidas pelas chuvas</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/caminhao-tomba-vicinal-mococa-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
-      <news:title>Caminhão com chapas de ferro tomba na vicinal Mococa–Tambaú; motorista tem ferimentos leves</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/dengue-tambau-boletim-seis-positivos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
-      <news:title>Dengue em Tambaú: boletim aponta 6 casos positivos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/jornada-42-horas-duas-folgas-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
-      <news:title>Jornada de 42 horas e duas folgas por semana começam nesta quarta; veja o que muda em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/operacao-alta-tensao-casa-branca-furtos-fios.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
-      <news:title>Operação Alta Tensão prende três suspeitos por furtos de fios e transformadores em Casa Branca</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/parque-do-noel-celtra-iluminado-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
-      <news:title>Parque do Noel já está iluminado no CELTRA e abre o clima do Natal Iluminado em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/prefeitura-licitacao-duas-ambulancias-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
-      <news:title>Prefeitura abre licitação para comprar duas ambulâncias novas para Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/semana-chuva-forte-terca-mais-critica.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
-      <news:title>Alerta laranja: tempestade forte hoje em Tambaú, diz INMET</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/sindicato-pede-vacinacao-covid-servidores-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T12:00:00-03:00</news:publication_date>
-      <news:title>Covid em Tambaú: boletim oficial aponta 65 casos positivos</news:title>
     </news:news>
   </url>
 </urlset>
