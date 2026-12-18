@@ -24,6 +24,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/luto-arcenio-de-sena-94-anos.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
+      <news:title>Luto em Tambaú: morre Arcenio de Sena, aos 94 anos</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/luto-edna-maria-boas-ribeiro-70-anos.html</loc>
     <news:news>
       <news:publication>
