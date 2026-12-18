@@ -189,6 +189,17 @@ aside{display:flex;flex-direction:column;gap:20px}
 .mais-lidas a:hover{color:var(--red)}
 .mais-lidas small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
 
+
+/* São Paulo e Brasil: manchetes externas (18/12/2026) */
+.sp-brasil{list-style:none}
+.sp-brasil li{padding:10px 0;border-bottom:1px solid var(--line)}
+.sp-brasil li:last-child{border-bottom:none}
+.sp-brasil a{font-weight:700;font-size:.94rem;color:var(--navy);text-decoration:none;line-height:1.35}
+.sp-brasil a:hover{color:var(--red)}
+.sp-brasil p{color:var(--muted);font-size:.86rem;margin-top:3px}
+.sp-brasil small{display:block;color:#8fa1b5;font-size:.74rem;margin-top:4px;text-transform:uppercase;letter-spacing:.03em;font-weight:700}
+.sp-brasil li.alerta{border-left:5px solid #f5a623;background:#fff8ec;border-radius:8px;padding:12px 14px;margin-bottom:6px}
+
 .oficial a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:.94rem}
 .oficial a:last-child{border-bottom:none}
 .oficial a:hover{color:var(--red)}
@@ -1104,6 +1115,57 @@ h1,h2,h3{text-wrap:balance}
           </ol>
         </div>
       </section>
+
+<!-- sao-paulo-e-brasil:inicio -->
+      <section class="widget" id="sao-paulo-e-brasil">
+        <div class="cab"><span>São Paulo e Brasil</span></div>
+        <div class="conteudo">
+          <ul class="sp-brasil">
+            <li class="alerta">
+              <a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','clique_sao_paulo_brasil',{fonte:'INMET'});">INMET mantém alerta de tempestade para São Paulo nesta sexta</a>
+              <p>Aviso de perigo vale até as 23h59, com chuva intensa, ventos fortes e possibilidade de granizo. Evite áreas alagadas.</p>
+              <small>INMET · 18/12</small>
+            </li>
+            <li>
+              <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/empresas-tem-ate-esta-sexta-para-pagar-segunda-parcela-do-13o" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','clique_sao_paulo_brasil',{fonte:'Agência Brasil'});">Empresas têm até esta sexta para pagar segunda parcela do 13º</a>
+              <p>Prazo vale para 99,7 milhões de trabalhadores; como o dia 20 cai no domingo, o pagamento foi antecipado.</p>
+              <small>Agência Brasil · 18/12 · 07h02</small>
+            </li>
+            <li>
+              <a href="https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/mais-medicos-abre-800-vagas-em-588-cidades-bolsa-e-r-141-mil" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','clique_sao_paulo_brasil',{fonte:'Agência Brasil'});">Mais Médicos abre 800 vagas em 588 cidades; bolsa é R$ 14,1 mil</a>
+              <p>Inscrições da nova seleção vão até 26 de dezembro, para municípios de 26 estados.</p>
+              <small>Agência Brasil · 18/12 · 10h58</small>
+            </li>
+            <li>
+              <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/arrecadacao-federal-bate-recorde-de-r-2539-bilhoes-em-novembro" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','clique_sao_paulo_brasil',{fonte:'Agência Brasil'});">Arrecadação federal bate recorde de R$ 253,9 bilhões em novembro</a>
+              <p>Receita Federal divulgou o resultado do mês, o maior já registrado para novembro.</p>
+              <small>Agência Brasil · 18/12 · 11h52</small>
+            </li>
+            <li>
+              <a href="https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/12/18/golpe-do-falso-advogado-oab-diz-ter-mais-de-8-mil-denuncias-em-sp-e-duas-vitimas-perdem-r-165-mil-em-ribeirao-preto.ghtml" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','clique_sao_paulo_brasil',{fonte:'G1 Ribeirão Preto'});">Golpe do falso advogado: OAB diz ter mais de 8 mil denúncias em SP, e duas vítimas perdem R$ 165 mil em Ribeirão Preto</a>
+              <p>Criminosos usam dados de processos reais e simulam audiências para enganar as vítimas.</p>
+              <small>G1 Ribeirão Preto · 18/12</small>
+            </li>
+            <li>
+              <a href="https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/12/17/justica-mantem-preso-jovem-que-arrancou-couro-cabeludo-da-namorada-de-17-anos-em-ribeirao-preto.ghtml" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','clique_sao_paulo_brasil',{fonte:'G1 Ribeirão Preto'});">Justiça mantém preso jovem que arrancou couro cabeludo da namorada de 17 anos</a>
+              <p>Prisão virou preventiva em Ribeirão Preto; adolescente segue internada no Hospital das Clínicas.</p>
+              <small>G1 Ribeirão Preto · 17/12</small>
+            </li>
+            <li>
+              <a href="https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/12/18/homem-mata-companheira-e-morre-apos-confronto-com-a-gcm-no-interior-de-sp.ghtml" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','clique_sao_paulo_brasil',{fonte:'G1 São Carlos'});">Homem mata companheira e morre após confronto com a GCM no interior de SP</a>
+              <p>Crime foi nesta sexta em Leme; suspeito foi baleado ao avançar contra os guardas.</p>
+              <small>G1 São Carlos · 18/12 · 10h09</small>
+            </li>
+            <li>
+              <a href="https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/12/17/chuva-forte-transborda-corrego-e-alaga-o-centro-de-sao-carlos.ghtml" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','clique_sao_paulo_brasil',{fonte:'G1 São Carlos'});">Chuva forte transborda córrego e alaga o Centro de São Carlos</a>
+              <p>Temporal de quinta acumulou 95,6 mm e a Defesa Civil orientou evitar a região central.</p>
+              <small>G1 São Carlos · 17/12 · 13h25</small>
+            </li>
+          </ul>
+          <p class="fonte">Manchetes de outros veículos, com link para a matéria original. Atualizado em 18/12 às 16h58.</p>
+        </div>
+      </section>
+      <!-- sao-paulo-e-brasil:fim -->
 
       <section class="widget">
         <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>Câmbio</span><span class="ponto" title="Ao vivo"></span></div>
