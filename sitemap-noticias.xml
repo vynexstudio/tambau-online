@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/morador-cobra-limpeza-rio-entulho-enchente-tambau.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
+      <news:title>Morador cobra limpeza do rio e retirada do entulho da enchente</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/prefeito-palacio-bandeirantes-reconstrucao-tambau.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
+      <news:title>Prefeito cobra reconstrução de Tambaú no Palácio dos Bandeirantes</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/doenca-da-mariposa-orientacoes-medico-tambau.html</loc>
     <news:news>
       <news:publication>
