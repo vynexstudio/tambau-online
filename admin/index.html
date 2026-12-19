@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#031b3c">
+<title>Painel — Tambaú Online</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon-v2.svg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#031b3c;--red:#d81f26;--ink:#16202e;--muted:#5b6b7d;--line:#e3e9f1;--bg:#f4f6fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:14px 16px;border-bottom:4px solid var(--red);display:flex;justify-content:space-between;align-items:center}
+header b{font-family:'Archivo',sans-serif;font-size:1.05rem}
+header button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:8px;padding:6px 12px;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(3,27,60,.08)}
+h1{font-family:'Archivo',sans-serif;color:var(--navy);font-size:1.4rem;margin-bottom:6px}
+p.sub{color:var(--muted);margin-bottom:16px}
+label{display:block;font-weight:700;margin:14px 0 5px;font-size:.92rem}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:180px}
+.btn{display:block;width:100%;margin-top:18px;padding:15px;border:none;border-radius:12px;background:var(--navy);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:1rem;cursor:pointer}
+.btn.vermelho{background:var(--red)}
+.btn:disabled{opacity:.55}
+.abas{display:flex;gap:8px;margin-bottom:16px}
+.abas button{flex:1;padding:12px 6px;border:1px solid var(--line);background:#fff;border-radius:10px;font-family:'Archivo',sans-serif;font-weight:800;color:var(--navy);cursor:pointer}
+.abas button.ativa{background:var(--navy);color:#fff}
+.aviso{background:#fff7e6;border:1px solid #f0d48a;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.92rem}
+.erro{background:#fdecec;border:1px solid #f3b3b3;border-radius:10px;padding:12px 14px;margin-top:14px}
+.ok{background:#e9f7ee;border:1px solid #a9dcbb;border-radius:10px;padding:12px 14px;margin-top:14px}
+iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:14px}
+[hidden]{display:none!important}
+small.dica{color:var(--muted);display:block;margin-top:4px}
+</style>
+</head>
+<body>
+<header><b>Tambaú Online — Painel</b><button id="sair" hidden>Sair</button></header>
+<main>
+  <section id="tela-login" class="card">
+    <h1>Entrar</h1>
+    <p class="sub">Área restrita da redação. Publique matéria, vaga e nota de luto com prévia antes de ir ao ar.</p>
+    <label>Usuário</label><input id="usuario" autocomplete="username">
+    <label>Senha</label><input id="senha" type="password" autocomplete="current-password">
+    <button class="btn" id="entrar">Entrar</button>
+    <div id="login-msg"></div>
+  </section>
+
+  <section id="tela-painel" hidden>
+    <div class="abas">
+      <button data-aba="materia" class="ativa">Matéria</button>
+      <button data-aba="vaga">Vaga</button>
+      <button data-aba="luto">Luto</button>
+    </div>
+
+    <form id="form-materia" class="card">
+      <h1>Nova matéria</h1>
+      <label>Título</label><input name="titulo" required>
+      <label>Editoria</label>
+      <select name="editoria"><option>Cidade</option><option>Saúde</option><option>Esporte</option><option>Cultura</option><option>Educação</option><option>Economia</option><option>Especialistas</option><option>Região</option></select>
+      <label>Resumo (linha fina)</label><textarea name="resumo" style="min-height:70px" required></textarea>
+      <label>Texto</label><textarea name="texto" required></textarea>
+      <small class="dica">Parágrafos separados por linha em branco. Subtítulo: comece a linha com ## </small>
+      <label>Foto</label><input type="file" id="foto-materia" accept="image/*">
+      <label>Legenda da foto</label><input name="fotoLegenda">
+      <label>Crédito da foto</label><input name="fotoCredito" placeholder="Ex.: Tambaú Online">
+      <label>Fonte</label><input name="fonte" placeholder="Ex.: Prefeitura de Tambaú">
+      <label>Data</label><input type="date" name="data" required>
+      <button type="button" class="btn" data-previa="materia">Ver prévia</button>
+      <button type="submit" class="btn vermelho">Publicar matéria</button>
+    </form>
+
+    <form id="form-vaga" class="card" hidden>
+      <h1>Nova vaga de emprego</h1>
+      <label>Cargo</label><input name="cargo" required>
+      <label>Empresa</label><input name="empresa" required>
+      <label>Cidade</label><input name="cidade" value="Tambaú/SP">
+      <label>Tipo</label><input name="tipoVaga" placeholder="Ex.: Presencial, CLT">
+      <label>Área</label><input name="area" placeholder="Ex.: Comercial">
+      <label>Descrição e como se candidatar</label><textarea name="resumo" required></textarea>
+      <label>Link de candidatura (WhatsApp, e-mail ou site)</label><input name="link" required placeholder="https://wa.me/55...">
+      <label>Fonte</label><input name="fonte" placeholder="Ex.: Divulgação da empresa">
+      <label>Data</label><input type="date" name="data" required>
+      <button type="submit" class="btn vermelho">Publicar vaga</button>
+    </form>
+
+    <form id="form-luto" class="card" hidden>
+      <h1>Nota de luto</h1>
+      <div class="aviso">Padrão do portal: arte própria e sóbria, fonte atribuída (funerária/família) e foto só com autorização.</div>
+      <label>Título</label><input name="titulo" required placeholder="Luto em Tambaú: morre Nome, aos XX anos">
+      <label>Resumo</label><textarea name="resumo" style="min-height:70px" required></textarea>
+      <label>Texto da nota</label><textarea name="texto" required></textarea>
+      <label>Foto (opcional, com autorização)</label><input type="file" id="foto-luto" accept="image/*">
+      <label>Crédito da foto</label><input name="fotoCredito" placeholder="Ex.: Funerária Tambaú / família">
+      <label>Fonte</label><input name="fonte" placeholder="Ex.: Organização Caliman">
+      <label>Data</label><input type="date" name="data" required>
+      <button type="button" class="btn" data-previa="luto">Ver prévia</button>
+      <button type="submit" class="btn vermelho">Publicar nota</button>
+    </form>
+
+    <div id="previa-box" hidden><iframe id="previa" title="Prévia"></iframe></div>
+    <div id="painel-msg"></div>
+  </section>
+</main>
+<script>
+// URL do Worker de autenticação/publicação (preenchida no deploy)
+const WORKER_URL = "https://tambau-admin.wcbastos.workers.dev";
+let token = sessionStorage.getItem('tambau_token') || '';
+const $=s=>document.querySelector(s);
+function msg(el,html,cls){el.innerHTML=html?`<div class="${cls||'aviso'}">${html}</div>`:''}
+function mostrarPainel(){$('#tela-login').hidden=true;$('#tela-painel').hidden=false;$('#sair').hidden=false;
+ document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10))}
+if(token)mostrarPainel();
+$('#sair').onclick=()=>{sessionStorage.removeItem('tambau_token');location.reload()};
+$('#entrar').onclick=async()=>{
+ const b=$('#entrar');b.disabled=true;b.textContent='Entrando…';
+ try{const r=await fetch(WORKER_URL+'/login',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({usuario:$('#usuario').value.trim(),senha:$('#senha').value})});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.erro||'Falha no login');
+  token=d.token;sessionStorage.setItem('tambau_token',token);mostrarPainel();
+ }catch(e){msg($('#login-msg'),e.message==='Failed to fetch'?'Serviço de login ainda não ativado. Avise a Berta.':e.message,'erro')}
+ b.disabled=false;b.textContent='Entrar'};
+document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.abas button').forEach(x=>x.classList.toggle('ativa',x===b));
+ ['materia','vaga','luto'].forEach(a=>$('#form-'+a).hidden=a!==b.dataset.aba);
+ $('#previa-box').hidden=true;msg($('#painel-msg'),'');});
+function redimensionar(file,largura,altura){
+ return new Promise((res,rej)=>{const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');
+   if(altura){c.width=largura;c.height=altura;const s=Math.max(largura/img.width,altura/img.height);
+    const w=img.width*s,h=img.height*s;c.getContext('2d').drawImage(img,(largura-w)/2,(altura-h)/2,w,h)}
+   else{const s=Math.min(1,largura/img.width);c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height)}
+   res({b64:c.toDataURL('image/jpeg',0.85).split(',')[1],w:c.width,h:c.height})};
+  img.onerror=rej;img.src=URL.createObjectURL(file)})}
+async function coletar(tipo){
+ const f=$('#form-'+tipo);const d={tipo:tipo==='vaga'?'vaga':'materia'};
+ new FormData(f).forEach((v,k)=>d[k]=v);
+ if(tipo==='luto')d.editoria='Luto';
+ const fileInput=tipo==='materia'?$('#foto-materia'):tipo==='luto'?$('#foto-luto'):null;
+ if(fileInput&&fileInput.files[0]){
+  const hero=await redimensionar(fileInput.files[0],1280);
+  const og=await redimensionar(fileInput.files[0],1200,630);
+  d.fotoHero=hero.b64;d.fotoW=hero.w;d.fotoH=hero.h;d.fotoOg=og.b64;
+  d.fotoAlt=d.titulo}
+ return d}
+document.querySelectorAll('[data-previa]').forEach(b=>b.onclick=async()=>{
+ const d=await coletar(b.dataset.previa);
+ const foto=d.fotoHero?`<img src="data:image/jpeg;base64,${d.fotoHero}" style="width:100%;height:auto;border-radius:12px"><p style="color:#5b6b7d;font-size:.85rem">${d.fotoLegenda||''} Foto: ${d.fotoCredito||'Tambaú Online'}.</p>`:'';
+ const paras=(d.texto||'').split(/\n\s*\n/).map(p=>p.startsWith('## ')?`<h2>${p.slice(3)}</h2>`:`<p>${p}</p>`).join('');
+ $('#previa').srcdoc=`<body style="font-family:system-ui;max-width:680px;margin:0 auto;padding:20px;color:#16202e">
+  <span style="background:#1d5fc4;color:#fff;padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:800;text-transform:uppercase">${d.editoria||''}</span>
+  <h1 style="color:#031b3c">${d.titulo||''}</h1><p style="color:#5b6b7d;font-size:1.05rem">${d.resumo||''}</p>
+  <p style="color:#5b6b7d;font-size:.85rem">Por Tambaú Online</p>${foto}${paras}</body>`;
+ $('#previa-box').hidden=false;$('#previa-box').scrollIntoView({behavior:'smooth'})});
+['materia','vaga','luto'].forEach(tipo=>{
+ $('#form-'+tipo).onsubmit=async e=>{e.preventDefault();
+  if(!confirm('Publicar agora no site?'))return;
+  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Publicando…';
+  try{const d=await coletar(tipo);
+   const r=await fetch(WORKER_URL+'/publicar',{method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(d)});
+   const out=await r.json();if(!r.ok)throw new Error(out.erro||'Falha ao publicar');
+   msg($('#painel-msg'),`Publicado! <a href="${out.url}" target="_blank"><b>Abrir no site</b></a> (pode levar 1-2 min para aparecer).`,'ok');
+   e.target.reset();document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10));
+  }catch(err){msg($('#painel-msg'),err.message,'erro')}
+  btn.disabled=false;btn.textContent='Publicar'}});
+</script>
+</body>
+</html>
