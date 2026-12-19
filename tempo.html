@@ -344,6 +344,16 @@ h1,h2,h3{text-wrap:balance}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Rodapé compacto 18/12/2026 */
+footer{padding:26px 0 20px}
+footer .rodape-topo{display:flex;flex-direction:column;gap:14px}
+footer .logo-rodape img{height:52px}
+footer .rodape-frase{margin-top:8px;color:#c9dbf2}
+footer .rodape-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+footer .rodape-links a{display:inline-flex;align-items:center;min-height:40px;padding:4px 0;font-weight:600}
+footer .base{margin-top:16px;padding-top:14px}
+@media(min-width:900px){footer .rodape-topo{flex-direction:row;align-items:center;justify-content:space-between}footer .rodape-links{justify-content:flex-end;max-width:640px}}
 </style>
 <!-- Google Analytics 4 (medição de audiência) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
@@ -561,36 +571,26 @@ h1,h2,h3{text-wrap:balance}
 </script>
 <footer>
   <div class="wrap">
-    <div class="cols">
+    <div class="rodape-topo">
       <div>
         <span class="logo-rodape"><img width="1062" height="563" src="assets/logo-rodape-branco.svg" alt="Tambaú Online"></span>
-        <p style="margin-top:14px">Portal de notícias de Tambaú/SP e região.<br>A notícia da nossa cidade, perto de você.</p>
+        <p class="rodape-frase">A notícia da nossa cidade, perto de você.</p>
       </div>
-      <div>
-        <h4>Siga o portal</h4>
-        <a href="https://www.instagram.com/tambauonline" target="_blank" rel="noopener">Instagram @tambauonline</a>
-        <a href="https://www.facebook.com/profile.php?id=61555901923718" target="_blank" rel="noopener">Facebook — Página Tambaú Online</a>
+      <nav class="rodape-links" aria-label="Links do rodapé">
+        <a href="https://www.instagram.com/tambauonline" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61555901923718" target="_blank" rel="noopener">Facebook</a>
         <a href="https://whatsapp.com/channel/0029Vb9Kh99GufJ0b8zrLR28" target="_blank" rel="noopener">Canal do WhatsApp</a>
-      </div>
-      <div>
-        <h4>Contato e serviços</h4>
         <a href="https://wa.me/5519995203873" target="_blank" rel="noopener">WhatsApp (19) 99520-3873</a>
         <a href="mailto:contato@tambauonline.com.br">contato@tambauonline.com.br</a>
-        <a href="anuncie.html">Anuncie conosco</a>
-        <a href="index.html#oficial">Oficiais</a>
-        <a href="tempo.html">Tempo em Tambaú</a>
-        <a href="eventos.html">Eventos</a>
-        <a href="empregos.html">Empregos</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="empresas.html">Empresas e publicidade</a>
+        <a href="anuncie.html">Anuncie aqui</a>
         <a href="sobre.html">Sobre o portal</a>
         <a href="contato.html">Contato</a>
         <a href="privacidade.html">Política de Privacidade</a>
-      </div>
+      </nav>
     </div>
     <div class="base">
       <span>© <span id="ano"></span> Tambaú Online — Tambaú/SP. Todos os direitos reservados.</span>
-      <span>Tempo: Open-Meteo • Câmbio: AwesomeAPI • Alertas: INMET</span>
+      <span>Tempo: Open-Meteo • Câmbio: AwesomeAPI • Bolsa: Yahoo Finance • Alertas: INMET</span>
     </div>
   </div>
 </footer>
