@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#031b3c">
+<!-- painel-versao: 2026-12-19-login -->
 <title>Painel — Tambaú Online</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon-v2.svg">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -335,7 +336,6 @@ function msg(el,html,cls){el.innerHTML=html?`<div class="${cls||'aviso'}">${html
 function mostrarPainel(){$('#tela-login').hidden=true;$('#tela-painel').hidden=false;$('#sair').hidden=false;
  document.querySelectorAll('input[type=date]').forEach(i=>{if(i.id!=='evento-fim')i.value=new Date().toISOString().slice(0,10)});carregarFila()}
 if(token)mostrarPainel();
-atualizarLuto();
 $('#sair').onclick=()=>{sessionStorage.removeItem('tambau_token');location.reload()};
 $('#entrar').onclick=async()=>{
  const b=$('#entrar');b.disabled=true;b.textContent='Entrando…';
@@ -446,6 +446,7 @@ function atualizarLuto(){const c=lutoCampos();const t=lutoTexto(c);
  ['titulo','resumo','texto'].forEach(k=>{if(!lutoEditado[k])$('#luto-'+k).value=t[k]});
  const cred=$('#luto-foto-credito');
  if(!cred.value)cred.placeholder='Ex.: '+c.funeraria+' / família'}
+atualizarLuto();
 document.querySelectorAll('#form-luto input,#form-luto select,#form-luto textarea').forEach(el=>{
  if(['luto-titulo','luto-resumo','luto-texto'].includes(el.id))return;
  el.addEventListener('input',atualizarLuto);el.addEventListener('change',atualizarLuto)});
