@@ -503,6 +503,16 @@ h1,h2,h3{text-wrap:balance}
  .manchete img.foto{flex:1 1 auto;min-height:0}
  .manchete .texto{flex:none}
 }
+
+.anuncie-faixa{padding:26px 0 30px}
+.anuncie-faixa-inner{display:flex;flex-direction:column;gap:16px}
+.anuncie-faixa h2{font-size:clamp(1.3rem,3vw,1.7rem)}
+.anuncie-faixa p{color:#c9dbf2;margin-top:6px;max-width:620px}
+.anuncie-faixa-botoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.anuncie-faixa .btn-whats{margin-top:0;padding:13px 24px}
+.btn-anuncie{display:inline-flex;align-items:center;background:var(--red);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:1.02rem;padding:13px 26px;border-radius:50px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.btn-anuncie:hover{background:var(--red-dark)}
+@media(min-width:900px){.anuncie-faixa-inner{flex-direction:row;align-items:center;justify-content:space-between}}
 </style>
 <!-- Google Analytics 4 (medição de audiência) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YK47E4R1WC"></script>
@@ -520,7 +530,7 @@ h1,h2,h3{text-wrap:balance}
   <div class="wrap">
     <span id="data-hoje">Tambaú/SP</span>
     <span class="tempo-topo" id="tempo-topo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg> Carregando o tempo…</span>
-    <span class="institucional"><a href="sobre.html">Quem somos</a><a href="contato.html">Contato</a><a href="empresas.html">Anuncie conosco</a></span>
+    <span class="institucional"><a href="sobre.html">Quem somos</a><a href="contato.html">Contato</a><a href="anuncie.html">Anuncie conosco</a></span>
     <span class="redes">
       <a href="https://www.instagram.com/tambauonline" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/profile.php?id=61555901923718" target="_blank" rel="noopener">Facebook</a>
@@ -554,7 +564,7 @@ h1,h2,h3{text-wrap:balance}
     <a href="#luto" data-filtro="luto">Luto</a>
     <a href="especialistas.html">Especialistas</a>
     <a href="empregos.html">Empregos</a>
-    <a href="#anuncie" class="destaque">Anuncie</a>
+    <a href="anuncie.html" class="destaque">Anuncie</a>
   </div>
 </nav>
 
@@ -1228,44 +1238,16 @@ h1,h2,h3{text-wrap:balance}
 </section>
 
 <!-- Anuncie -->
-<section class="anuncie" id="anuncie">
-  <div class="wrap">
-    <div class="anuncie-top">
-      <div>
-        <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3l4 .5V10.5zM7 10.5 19 5v13l-12-3.5M7 14.5V19a2 2 0 0 0 4 0v-3.2"/></svg>Anuncie no Tambaú Online</h2>
-        <p class="sub">Sua marca onde Tambaú presta atenção: audiência majoritariamente da cidade, principalmente de 25 a 44 anos. Formatos para todos os tamanhos de negócio, sem fidelidade — comece pequeno e cresça com o portal.</p>
-      </div>
-      <img width="800" height="800" class="anuncie-arte" src="assets/anuncie-aqui.svg" alt="Anuncie aqui! Sua empresa pode aparecer no Tambaú Online" loading="lazy">
+<section class="anuncie anuncie-faixa" id="anuncie">
+  <div class="wrap anuncie-faixa-inner">
+    <div>
+      <h2>Anuncie no Tambaú Online</h2>
+      <p>Sua marca onde Tambaú presta atenção, sem fidelidade. Conheça os formatos e peça o mídia kit.</p>
     </div>
-    <div class="precos">
-      <div class="preco">
-        <h3>Oferecimento — Story do Tempo</h3>
-        <p>Sua marca todos os dias no story de previsão do tempo, o mais visto da manhã.</p>
-      </div>
-      <div class="preco">
-        <h3>Post patrocinado</h3>
-        <p>Publicação no feed do Instagram com arte produzida pelo portal, identificada como publicidade.</p>
-      </div>
-      <div class="preco">
-        <h3>Story avulso</h3>
-        <p>Um story para divulgar promoção, novidade ou horário especial do seu negócio.</p>
-      </div>
-      <div class="preco">
-        <h3>Cobertura de inauguração/evento</h3>
-        <p>Presença do portal no seu evento, com fotos, story e post de cobertura.</p>
-      </div>
-      <div class="preco">
-        <h3>Pacotes mensais</h3>
-        <p>Combinações de posts e stories para manter sua marca presente o mês todo.</p>
-      </div>
-      <div class="preco destaque">
-        <h3>Quer anunciar?</h3>
-        <p>Entre em contato e receba nosso mídia kit com formatos e condições, sem compromisso.</p>
-      </div>
+    <div class="anuncie-faixa-botoes">
+      <a class="btn-anuncie" href="anuncie.html">Anuncie aqui</a>
+      <a class="btn-whats" href="https://wa.me/5519995203873?text=Ol%C3%A1!%20Quero%20anunciar%20no%20Tamba%C3%BA%20Online.%20Pode%20me%20enviar%20o%20m%C3%ADdia%20kit%3F" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <img width="1000" height="667" class="como-funciona" src="assets/como-funciona.svg" alt="Como funciona anunciar no Tambaú Online: contato, briefing, produção, aprovação e publicação" loading="lazy">
-    <a class="btn-whats" href="https://wa.me/5519995203873?text=Ol%C3%A1!%20Quero%20anunciar%20no%20Tamba%C3%BA%20Online.%20Pode%20me%20passar%20os%20formatos%20e%20valores%3F" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg> Entre em contato pelo WhatsApp</a>
-    <p class="contato">Prefere e-mail? <a href="mailto:contato@tambauonline.com.br">contato@tambauonline.com.br</a></p>
   </div>
 </section>
 
@@ -1286,7 +1268,7 @@ h1,h2,h3{text-wrap:balance}
         <h4>Contato e serviços</h4>
         <a href="https://wa.me/5519995203873" target="_blank" rel="noopener">WhatsApp (19) 99520-3873</a>
         <a href="mailto:contato@tambauonline.com.br">contato@tambauonline.com.br</a>
-        <a href="#anuncie">Anuncie conosco</a>
+        <a href="anuncie.html">Anuncie conosco</a>
         <a href="#oficial">Oficiais</a>
         <a href="tempo.html">Tempo em Tambaú</a>
         <a href="eventos.html">Eventos</a>

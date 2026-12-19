@@ -540,7 +540,7 @@ def main():
     articles = [a for a in (article_data(p) for p in sorted(glob.glob("noticias/*.html"))) if a]
     pages = (["index.html", "sobre.html", "contato.html", "privacidade.html",
               "eventos.html", "empregos.html", "servicos.html", "empresas.html",
-              "tempo.html", "especialistas.html"] + sorted(glob.glob("noticias/*.html")))
+              "tempo.html", "especialistas.html", "anuncie.html"] + sorted(glob.glob("noticias/*.html")))
     changed = sum(1 for p in pages if os.path.exists(p) and normalize_web(p))
     for a in articles:
         a["html"] = open(a["path"], encoding="utf-8").read()
@@ -584,7 +584,7 @@ def main():
 
     fixed = ["index.html", "sobre.html", "contato.html", "privacidade.html",
              "eventos.html", "empregos.html", "servicos.html", "empresas.html",
-             "tempo.html", "especialistas.html"]
+             "tempo.html", "especialistas.html", "anuncie.html"]
     tz = timezone(timedelta(hours=-3))
     entries = [(BASE + "/" if p == "index.html" else f"{BASE}/{p}",
                 datetime.fromtimestamp(os.path.getmtime(p), tz).date())
