@@ -122,8 +122,10 @@ nav.menu a.destaque{color:#ffb3b6}
 /* 16/12/2026 (pedido do Wanderson): Últimas notícias mostra as 10 mais
    recentes e o botão "Mais notícias >" revela a lista completa;
    "Mais lidas da semana" fica na lateral direita, abaixo dos Alertas
-   do INMET e acima do Câmbio. No celular: notícias, depois a lateral
-   na mesma ordem (tempo, alertas, mais lidas, câmbio, oficiais). */
+   do INMET e acima do Câmbio. "São Paulo e Brasil" fica abaixo das
+   Últimas notícias (depois do botão Mais notícias), na largura da
+   coluna principal. No celular: notícias, São Paulo e Brasil, depois
+   a lateral (tempo, alertas, mais lidas, câmbio, oficiais). */
 .corpo-grid{display:grid;grid-template-columns:1fr;gap:26px;padding:26px 0 10px;grid-template-areas:"noticias" "lateral"}
 #ultimas{grid-area:noticias}
 .corpo-grid>aside{grid-area:lateral}
@@ -190,10 +192,14 @@ aside{display:flex;flex-direction:column;gap:20px}
 .mais-lidas small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
 
 
-/* São Paulo e Brasil: manchetes externas (18/12/2026) */
-.sp-brasil{list-style:none}
+/* São Paulo e Brasil: manchetes externas (18/12/2026; 22:33 movida da
+   lateral para abaixo das Últimas notícias, largura da coluna principal,
+   grade 2 colunas no desktop e 1 no celular) */
+#sao-paulo-e-brasil{margin-top:26px}
+.sp-brasil{list-style:none;display:grid;grid-template-columns:1fr;gap:0 28px}
 .sp-brasil li{padding:10px 0;border-bottom:1px solid var(--line)}
-.sp-brasil li:last-child{border-bottom:none}
+.sp-brasil li.alerta{grid-column:1/-1}
+@media(min-width:760px){.sp-brasil{grid-template-columns:1fr 1fr}}
 .sp-brasil a{font-weight:700;font-size:.94rem;color:var(--navy);text-decoration:none;line-height:1.35}
 .sp-brasil a:hover{color:var(--red)}
 .sp-brasil p{color:var(--muted);font-size:.86rem;margin-top:3px}
@@ -1080,43 +1086,8 @@ h1,h2,h3{text-wrap:balance}
 
       </div>
       <button type="button" class="btn-mais-noticias" id="btn-mais-noticias" aria-expanded="false" aria-controls="lista-ultimas" hidden>Mais notícias &gt;</button>
-    </section>
 
-    <aside>
-      <section class="widget" id="tempo">
-        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/><path d="M20 20.5a3.8 3.8 0 0 0 .5-7.6 5 5 0 0 0-9.6 1.2A3.4 3.4 0 0 0 12 20.5z"/></svg>Tempo em Tambaú</span><span class="ponto" title="Ao vivo"></span></div>
-        <div class="conteudo" id="tempo-conteudo">
-          <p style="color:var(--muted)">Carregando previsão ao vivo…</p>
-        </div>
-      </section>
-
-      <section class="widget" id="alertas">
-        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5h.01"/></svg>Alertas do INMET</span><span class="ponto" title="Ao vivo"></span></div>
-        <div class="conteudo">
-          <div id="alerta-conteudo"><p style="color:var(--muted)">Consultando avisos meteorológicos…</p></div>
-          <div class="telefones">
-            <a href="tel:199">Defesa Civil<span>199</span></a>
-            <a href="tel:193" class="vermelho">Bombeiros<span>193</span></a>
-          </div>
-          <p class="fonte">Aviso do INMET não é alerta da Defesa Civil local. Para receber alertas por SMS, envie seu CEP para <strong>40199</strong>. Fonte: INMET / RadarMeteorológico.</p>
-        </div>
-      </section>
-
-
-      <section class="widget" id="mais-lidas">
-        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a2 2 0 0 0 4 0c0-1-.5-1.8-.5-1.8S17 10 17 14a5 5 0 0 1-10 0c0-4 4-6 5-11z"/></svg>Mais lidas da semana</span></div>
-        <div class="conteudo">
-          <ol class="mais-lidas">
-            <li><span class="num">1</span><div><a href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html">Alerta de temporal em Tambaú</a><small>12 de dezembro de 2026</small></div></li>
-            <li><span class="num">2</span><div><a href="noticias/vereador-pede-cancelamento-carnaval-2027.html">Vereador pede cancelamento do Carnaval 2027</a><small>10 de dezembro de 2026</small></div></li>
-            <li><span class="num">3</span><div><a href="noticias/empresarios-parados-12-dias-temporal.html">Empresários ainda parados após o temporal</a><small>11 de dezembro de 2026</small></div></li>
-            <li><span class="num">4</span><div><a href="noticias/rotary-club-premia-alunos-bolsas-integrais.html">Rotary premia alunos e entrega duas bolsas integrais</a><small>14 de dezembro de 2026</small></div></li>
-            <li><span class="num">5</span><div><a href="noticias/presepio-mecanico-rocco-abertura.html">Presépio Mecânico Rocco abre nesta segunda</a><small>13 de dezembro de 2026</small></div></li>
-          </ol>
-        </div>
-      </section>
-
-<!-- sao-paulo-e-brasil:inicio -->
+      <!-- sao-paulo-e-brasil:inicio -->
       <section class="widget" id="sao-paulo-e-brasil">
         <div class="cab"><span>São Paulo e Brasil</span></div>
         <div class="conteudo">
@@ -1162,10 +1133,46 @@ h1,h2,h3{text-wrap:balance}
               <small>G1 São Carlos · 17/12 · 13h25</small>
             </li>
           </ul>
-          <p class="fonte">Manchetes de outros veículos, com link para a matéria original. Atualizado em 18/12 às 16h58.</p>
+          <p class="fonte">Manchetes de outros veículos, com link para a matéria original. Atualizado em 18/12 às 22h33.</p>
         </div>
       </section>
       <!-- sao-paulo-e-brasil:fim -->
+    </section>
+
+    <aside>
+      <section class="widget" id="tempo">
+        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/><path d="M20 20.5a3.8 3.8 0 0 0 .5-7.6 5 5 0 0 0-9.6 1.2A3.4 3.4 0 0 0 12 20.5z"/></svg>Tempo em Tambaú</span><span class="ponto" title="Ao vivo"></span></div>
+        <div class="conteudo" id="tempo-conteudo">
+          <p style="color:var(--muted)">Carregando previsão ao vivo…</p>
+        </div>
+      </section>
+
+      <section class="widget" id="alertas">
+        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5h.01"/></svg>Alertas do INMET</span><span class="ponto" title="Ao vivo"></span></div>
+        <div class="conteudo">
+          <div id="alerta-conteudo"><p style="color:var(--muted)">Consultando avisos meteorológicos…</p></div>
+          <div class="telefones">
+            <a href="tel:199">Defesa Civil<span>199</span></a>
+            <a href="tel:193" class="vermelho">Bombeiros<span>193</span></a>
+          </div>
+          <p class="fonte">Aviso do INMET não é alerta da Defesa Civil local. Para receber alertas por SMS, envie seu CEP para <strong>40199</strong>. Fonte: INMET / RadarMeteorológico.</p>
+        </div>
+      </section>
+
+
+      <section class="widget" id="mais-lidas">
+        <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a2 2 0 0 0 4 0c0-1-.5-1.8-.5-1.8S17 10 17 14a5 5 0 0 1-10 0c0-4 4-6 5-11z"/></svg>Mais lidas da semana</span></div>
+        <div class="conteudo">
+          <ol class="mais-lidas">
+            <li><span class="num">1</span><div><a href="noticias/inmet-aviso-amarelo-temporal-sabado-12.html">Alerta de temporal em Tambaú</a><small>12 de dezembro de 2026</small></div></li>
+            <li><span class="num">2</span><div><a href="noticias/vereador-pede-cancelamento-carnaval-2027.html">Vereador pede cancelamento do Carnaval 2027</a><small>10 de dezembro de 2026</small></div></li>
+            <li><span class="num">3</span><div><a href="noticias/empresarios-parados-12-dias-temporal.html">Empresários ainda parados após o temporal</a><small>11 de dezembro de 2026</small></div></li>
+            <li><span class="num">4</span><div><a href="noticias/rotary-club-premia-alunos-bolsas-integrais.html">Rotary premia alunos e entrega duas bolsas integrais</a><small>14 de dezembro de 2026</small></div></li>
+            <li><span class="num">5</span><div><a href="noticias/presepio-mecanico-rocco-abertura.html">Presépio Mecânico Rocco abre nesta segunda</a><small>13 de dezembro de 2026</small></div></li>
+          </ol>
+        </div>
+      </section>
+
 
       <section class="widget">
         <div class="cab"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>Câmbio e Bolsa</span><span class="ponto" title="Ao vivo"></span></div>
