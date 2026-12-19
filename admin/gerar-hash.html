@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#031b3c">
+<title>Gerar hash da senha — Painel Tambaú Online</title>
+<style>
+  :root{--navy:#031b3c;--navy2:#07254f;--red:#d81f26;--ink:#16202e;--muted:#5b6b7d;--line:#d7e0ec;--bg:#f4f6fa;--ok:#137a3f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding:20px 16px 40px}
+  main{max-width:520px;margin:0 auto}
+  .cab{background:var(--navy);color:#fff;border-radius:14px 14px 0 0;padding:22px 20px}
+  .cab .marca{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;color:#ffb3b6}
+  .cab h1{font-size:1.45rem;line-height:1.2;margin-top:6px}
+  .cartao{background:#fff;border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;padding:20px;box-shadow:0 2px 10px rgba(3,27,60,.08)}
+  .aviso{background:#effbf3;border-left:5px solid #37d67a;border-radius:8px;padding:12px 14px;font-size:.95rem;margin-bottom:18px}
+  label{display:block;font-weight:700;color:var(--navy);margin:14px 0 6px}
+  input{width:100%;font-size:1.05rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus{outline:3px solid rgba(216,31,38,.35);border-color:var(--red)}
+  button{width:100%;min-height:52px;margin-top:18px;border:none;border-radius:50px;background:var(--red);color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;touch-action:manipulation}
+  button:active{filter:brightness(.92)}
+  button[disabled]{opacity:.55;cursor:wait}
+  button.secundario{background:var(--navy)}
+  .erro{display:none;background:#fff1f1;border-left:5px solid var(--red);border-radius:8px;padding:12px 14px;margin-top:16px;font-size:.95rem}
+  .resultado{display:none;margin-top:20px}
+  .resultado h2{font-size:1.05rem;color:var(--navy);margin-bottom:8px}
+  textarea{width:100%;min-height:96px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);word-break:break-all}
+  .copiado{display:none;color:var(--ok);font-weight:700;margin-top:10px}
+  .nota{color:var(--muted);font-size:.9rem;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <div class="cab">
+    <div class="marca">Tambaú Online · Painel</div>
+    <h1>Gerar o hash da sua senha</h1>
+  </div>
+  <div class="cartao">
+    <p class="aviso"><strong>Sua senha não sai do celular.</strong> Esta página calcula o hash aqui mesmo, no aparelho. Só o hash — um código que não revela a senha — vai para a Cloudflare.</p>
+
+    <label for="senha">Senha do painel</label>
+    <input id="senha" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Digite a senha que você escolheu">
+
+    <label for="confirmar">Repita a senha</label>
+    <input id="confirmar" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Digite de novo, igualzinha">
+
+    <button id="gerar" type="button">Gerar hash</button>
+    <p class="erro" id="erro" role="alert"></p>
+
+    <div class="resultado" id="resultado">
+      <h2>Hash gerado</h2>
+      <textarea id="hash" readonly aria-label="Hash gerado"></textarea>
+      <button class="secundario" id="copiar" type="button">Copiar hash</button>
+      <p class="copiado" id="copiado">Copiado! Agora cole no campo seguro que a Berta te mandar.</p>
+    </div>
+
+    <p class="nota">Guarde a senha num lugar seguro: sem ela, não dá para entrar no painel. Se gerar de novo, o hash muda (isso é normal) — vale o último que for cadastrado.</p>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var senhaEl = document.getElementById("senha");
+  var confirmarEl = document.getElementById("confirmar");
+  var gerarBtn = document.getElementById("gerar");
+  var erroEl = document.getElementById("erro");
+  var resultadoEl = document.getElementById("resultado");
+  var hashEl = document.getElementById("hash");
+  var copiarBtn = document.getElementById("copiar");
+  var copiadoEl = document.getElementById("copiado");
+
+  function b64(buf) {
+    var bytes = new Uint8Array(buf);
+    var s = "";
+    for (var i = 0; i < bytes.length; i += 8192) {
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    }
+    return btoa(s);
+  }
+
+  function mostrarErro(msg) {
+    erroEl.textContent = msg;
+    erroEl.style.display = "block";
+  }
+
+  gerarBtn.addEventListener("click", function () {
+    erroEl.style.display = "none";
+    copiadoEl.style.display = "none";
+    var senha = senhaEl.value;
+    if (!senha) { mostrarErro("Digite a senha primeiro."); senhaEl.focus(); return; }
+    if (senha.length < 8) { mostrarErro("Use uma senha com pelo menos 8 caracteres."); senhaEl.focus(); return; }
+    if (senha !== confirmarEl.value) { mostrarErro("As duas senhas não conferem. Confira e tente de novo."); confirmarEl.focus(); return; }
+    if (!window.crypto || !crypto.subtle) { mostrarErro("Este navegador não suporta a geração segura. Abra a página no Chrome atualizado."); return; }
+
+    gerarBtn.disabled = true;
+    gerarBtn.textContent = "Gerando…";
+
+    var saltBytes = crypto.getRandomValues(new Uint8Array(16));
+    crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveBits"])
+      .then(function (key) {
+        return crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt: saltBytes, iterations: 210000, hash: "SHA-256" },
+          key, 256);
+      })
+      .then(function (bits) {
+        hashEl.value = "pbkdf2$" + b64(saltBytes) + "$" + b64(bits);
+        resultadoEl.style.display = "block";
+        resultadoEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      })
+      .catch(function () {
+        mostrarErro("Não consegui gerar agora. Tente de novo.");
+      })
+      .finally(function () {
+        gerarBtn.disabled = false;
+        gerarBtn.textContent = "Gerar hash";
+      });
+  });
+
+  copiarBtn.addEventListener("click", function () {
+    function ok() { copiadoEl.style.display = "block"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(hashEl.value).then(ok, function () {
+        hashEl.select();
+        document.execCommand("copy");
+        ok();
+      });
+    } else {
+      hashEl.select();
+      document.execCommand("copy");
+      ok();
+    }
+  });
+})();
+</script>
+</body>
+</html>
