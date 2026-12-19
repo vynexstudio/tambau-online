@@ -1,0 +1,1041 @@
+
+// Painel Admin Tambaú Online — Cloudflare Worker (fase 1: matéria, vaga, luto, eventos, destaques, mais lidas, São Paulo e Brasil, agendamento, correção e retirada do ar)
+// Binding KV: AGENDADOS (fila de agendados, fora do site público) + Cron Trigger a cada 5 min (scheduled)
+// Secrets (wrangler secret put): ADMIN_USER, ADMIN_PASS_HASH (Wanderson), BERTA_USER, BERTA_PASS_HASH (Berta/Muse), SESSION_SECRET, GITHUB_TOKEN — hashes no formato pbkdf2$salt$hash
+// Vars: GITHUB_REPO=vynexstudio/tambau-online, GITHUB_BRANCH=gh-pages, ALLOWED_ORIGIN=https://tambauonline.com.br
+const STYLE="<style>\n:root{\n  --navy:rgb(3,27,60); --navy2:#07254f; --red:#d81f26; --red-dark:#b3121a;\n  --ink:#16202e; --muted:#5b6b7d; --line:#e3e9f1; --bg:#f4f6fa; --card:#fff;\n  --radius:14px; --shadow:0 2px 10px rgba(3,27,60,.08);\n}\n*{box-sizing:border-box;margin:0;padding:0}\nhtml{scroll-behavior:smooth}\nbody{font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}\nh1,h2,h3,h4{font-family:'Archivo',system-ui,sans-serif;line-height:1.18}\na{color:inherit;text-decoration:none}\nimg{display:block;max-width:100%;height:auto} /* img-height-auto 16/12 */\n.wrap{max-width:1180px;margin:0 auto;padding:0 16px}\n\n/* ===== Topo ===== */\n.topbar{background:var(--navy);color:#cfe0f5;font-size:.82rem}\n.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}\n.topbar .tempo-topo{display:flex;align-items:center;gap:8px;font-weight:600;color:#fff}\n.topbar a{color:#cfe0f5}\n.topbar a:hover{color:#fff}\n.topbar .redes{display:flex;gap:14px;font-weight:600}\n\n.masthead{background:#fff;border-bottom:4px solid var(--red)}\n.masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}\n.logo img{height:72px;width:auto}\n.slogan{font-family:'Archivo',sans-serif;font-weight:700;color:var(--navy);font-size:1.02rem;text-align:right}\n.slogan small{display:block;font-family:'Public Sans',sans-serif;font-weight:500;color:var(--muted);font-size:.85rem;margin-top:2px}\n\nnav.menu{background:var(--navy);position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(3,27,60,.25)}\nnav.menu .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}\nnav.menu .wrap::-webkit-scrollbar{display:none}\nnav.menu a{color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;padding:13px 10px;white-space:nowrap;border-bottom:3px solid transparent}\nnav.menu a:hover{border-bottom-color:var(--red);background:rgba(255,255,255,.06)}\nnav.menu a.destaque{color:#ffb3b6}\n\n/* ===== Manchete ===== */\n.hero{padding:22px 0 6px}\n.hero-grid{display:grid;grid-template-columns:1fr;gap:18px}\n.manchete{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--navy);min-height:420px;display:flex;align-items:flex-end}\n.manchete img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}\n.manchete .veu{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,27,60,.96) 0%,rgba(3,27,60,.72) 42%,rgba(3,27,60,.08) 75%)}\n.manchete .texto{position:relative;padding:26px;color:#fff;width:100%}\n.etiqueta{display:inline-block;background:var(--red);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:6px;margin-bottom:12px}\n.etiqueta.azul{background:#1d5fc4}\n.manchete h1{font-size:clamp(1.55rem,4.2vw,2.5rem);font-weight:900;max-width:820px}\n.manchete p{margin-top:10px;color:#dbe7f7;max-width:760px;font-size:1rem}\n.meta{margin-top:14px;font-size:.82rem;color:#a9c2e0;display:flex;gap:14px;flex-wrap:wrap;align-items:center}\n.meta a{color:#fff;font-weight:700;border-bottom:2px solid var(--red)}\n\n.destaques{display:grid;grid-template-columns:1fr;gap:18px}\n.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}\n.card .foto-box{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy)}\n.card .foto-box img{width:100%;height:100%;object-fit:cover}\n.card .foto-box .etiqueta{position:absolute;top:12px;left:12px;margin:0}\n.card .corpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}\n.card h3{font-size:1.14rem;font-weight:800;color:var(--navy)}\n.card p{color:var(--muted);font-size:.94rem;flex:1}\n.card .meta{color:var(--muted);margin-top:4px}\n.card .meta a{color:var(--red);border-bottom:none}\n.credito{font-size:.72rem;color:#8fa1b5}\n\n/* ===== Corpo / lateral ===== */\n/* LAYOUT TEMPORÁRIO (14/12/2026, pedido do Wanderson): sem anunciante ainda,\n   \"Mais lidas\" saiu da coluna da direita e foi para baixo das Últimas notícias\n   (área \"extras\") para tapar o buraco cinza. Para voltar ao layout anterior\n   quando houver notícias suficientes e anunciantes: mover a seção \"Mais lidas\"\n   de volta para dentro do <aside>, apagar o bloco .extras e as grid-areas\n   abaixo, e usar a coluna da direita (abaixo dos widgets) como espaço do\n   anunciante. No celular a ordem continua: notícias, tempo/alertas/câmbio,\n   mais lidas. */\n.corpo-grid{display:grid;grid-template-columns:1fr;gap:26px;padding:26px 0 10px;grid-template-areas:\"noticias\" \"lateral\" \"extras\"}\n#ultimas{grid-area:noticias}\n.corpo-grid>aside{grid-area:lateral}\n.extras{grid-area:extras}\n.extras .mais-lidas{display:grid;grid-template-columns:1fr;column-gap:32px}\n@media(min-width:760px){.extras .mais-lidas{grid-template-columns:1fr 1fr}}\n.secao-titulo{display:flex;align-items:center;gap:12px;margin-bottom:16px}\n.secao-titulo h2{font-size:1.35rem;font-weight:900;color:var(--navy);text-transform:uppercase;letter-spacing:.02em}\n.secao-titulo::after{content:\"\";flex:1;height:3px;background:linear-gradient(to right,var(--red),transparent);border-radius:2px}\n\n.lista-noticias{display:flex;flex-direction:column;gap:16px}\n.item-noticia{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:150px 1fr}\n.item-noticia .foto-box{position:relative;min-height:130px;background:var(--navy)}\n.item-noticia .foto-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.item-noticia .corpo{padding:14px 16px}\n.item-noticia h3{font-size:1.05rem;font-weight:800;color:var(--navy);margin:4px 0 6px}\n.item-noticia p{color:var(--muted);font-size:.92rem}\n.item-noticia .etiqueta{margin:0;font-size:.65rem;padding:3px 8px}\n.item-noticia .meta{color:var(--muted);margin-top:8px}\n.item-noticia .meta a{color:var(--red);border-bottom:none}\n\naside{display:flex;flex-direction:column;gap:20px}\n.widget{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}\n.widget .cab{background:var(--navy);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.05em;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}\n.widget .cab .ponto{width:9px;height:9px;border-radius:50%;background:#37d67a;box-shadow:0 0 0 3px rgba(55,214,122,.25)}\n.widget .conteudo{padding:16px}\n.widget .fonte{font-size:.72rem;color:#8fa1b5;margin-top:10px}\n\n.tempo-agora{display:flex;align-items:center;gap:14px}\n.tempo-agora .temp{font-family:'Archivo',sans-serif;font-size:2.6rem;font-weight:900;color:var(--navy);line-height:1}\n.tempo-agora .cond{font-weight:700;color:var(--ink)}\n.tempo-agora .detalhe{color:var(--muted);font-size:.86rem}\n.previsao-dias{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;text-align:center}\n.previsao-dias .dia{background:var(--bg);border-radius:10px;padding:9px 4px}\n.previsao-dias .nome{font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--muted)}\n.previsao-dias .icone{font-size:1.25rem;margin:3px 0}\n.previsao-dias .minmax{font-size:.82rem;font-weight:700;color:var(--navy)}\n.previsao-dias .chuva{font-size:.72rem;color:#1d5fc4;font-weight:600}\n\n.alerta-box{border-left:5px solid #f5a623;background:#fff8ec;border-radius:8px;padding:12px 14px;font-size:.92rem}\n.alerta-box.sem-aviso{border-left-color:#37d67a;background:#effbf3}\n.alerta-box strong{color:var(--navy)}\n.telefones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}\n.telefones a{background:var(--navy);color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:700;font-size:.88rem}\n.telefones a span{display:block;font-family:'Archivo',sans-serif;font-size:1.15rem;font-weight:900}\n.telefones a.vermelho{background:var(--red)}\n\n.cambio-linha{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}\n.cambio-linha:last-child{border-bottom:none}\n.cambio-linha .moeda{font-weight:700;color:var(--navy)}\n.cambio-linha .valor{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.08rem}\n.cambio-linha .var{font-size:.8rem;font-weight:700}\n.var.alta{color:#c0392b}.var.baixa{color:#1e9e57}\n\n.mais-lidas{list-style:none;counter-reset:ml}\n.mais-lidas li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}\n.mais-lidas li:last-child{border-bottom:none}\n.mais-lidas .num{font-family:'Archivo',sans-serif;font-weight:900;font-size:1.5rem;color:var(--red);line-height:1;min-width:28px}\n.mais-lidas a{font-weight:600;font-size:.94rem;color:var(--ink)}\n.mais-lidas a:hover{color:var(--red)}\n.mais-lidas small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}\n\n.oficial a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:.94rem}\n.oficial a:last-child{border-bottom:none}\n.oficial a:hover{color:var(--red)}\n.oficial small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}\n\n\n/* ===== Seções do portal (ícones) ===== */\n.secoes{margin:26px 0 4px}\n.secoes-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}\n.secao-icone{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}\n.secao-icone img{width:100%;height:auto;max-width:118px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px rgba(3,27,60,.22);transition:transform .18s}\na.secao-icone:hover img{transform:translateY(-3px) scale(1.03)}\n.secao-icone span{font-family:'Archivo',sans-serif;font-weight:800;font-size:.82rem;color:var(--navy);text-transform:uppercase;letter-spacing:.02em}\n.secao-icone small{font-size:.72rem;color:var(--muted);margin-top:-5px}\n@media(min-width:760px){.secoes-grade{grid-template-columns:repeat(7,1fr)}}\n\n/* ===== Chamadas (artes) ===== */\n.chamadas{margin:36px 0 0}\n.chamadas-grade{display:grid;grid-template-columns:1fr;gap:18px}\n.chamada{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(3,27,60,.08);display:flex;flex-direction:column}\n.chamada img{width:100%;display:block;object-fit:cover}\n.chamada .corpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}\n.chamada h3{font-size:1.05rem;font-weight:900;color:var(--navy)}\n.chamada p{font-size:.92rem;color:var(--muted);flex:1}\n.chamada .btn{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;gap:8px;font-family:'Archivo',sans-serif;font-weight:800;padding:12px 18px;border-radius:50px;color:#fff;background:var(--navy)}\n.chamada .btn.verde{background:#1faa55}\n.chamada .btn.rosa{background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045)}\n.chamada .btn:hover{filter:brightness(1.08)}\n@media(min-width:760px){.chamadas-grade{grid-template-columns:repeat(3,1fr)}.chamada img{aspect-ratio:4/5}.chamada.quadrada img{aspect-ratio:1/1}}\n@media(max-width:759px){.chamada img{max-height:340px;object-position:top}}\n\n/* ===== Anuncie com arte ===== */\n.anuncie-top{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}\n.anuncie-arte{width:100%;max-width:420px;margin:0 auto;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.35);display:block}\n.como-funciona{width:100%;border-radius:var(--radius);margin-top:26px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.3)}\n@media(min-width:900px){.anuncie-top{grid-template-columns:1.35fr .85fr}}\n\n/* ===== Anuncie ===== */\n.anuncie{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;margin:34px 0 0;padding:42px 0 46px}\n.anuncie h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:900}\n.anuncie .sub{color:#c9dbf2;margin-top:8px;max-width:720px}\n.precos{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px}\n.preco{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:18px}\n.preco.destaque{background:#fff;color:var(--ink);border:none;position:relative}\n.preco .selo{position:absolute;top:-11px;right:14px;background:var(--red);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:20px}\n.preco h3{font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}\n.preco .valor{font-family:'Archivo',sans-serif;font-size:1.9rem;font-weight:900;margin:8px 0 2px}\n.preco .valor small{font-size:.85rem;font-weight:600;opacity:.75}\n.preco p{font-size:.9rem;opacity:.85}\n.btn-whats{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#08351b;font-family:'Archivo',sans-serif;font-weight:800;font-size:1.02rem;padding:15px 26px;border-radius:50px;margin-top:28px;box-shadow:0 6px 18px rgba(0,0,0,.3)}\n.btn-whats:hover{background:#1fb857;color:#fff}\n.anuncie .contato{margin-top:16px;color:#c9dbf2;font-size:.92rem}\n.anuncie .contato a{color:#fff;font-weight:700;border-bottom:2px solid var(--red)}\n\n/* ===== Rodapé ===== */\nfooter{background:#02122a;color:#a9c2e0;padding:40px 0 26px;font-size:.92rem}\nfooter .cols{display:grid;grid-template-columns:1fr;gap:28px}\nfooter .logo-rodape{display:inline-block}\nfooter .logo-rodape img{height:84px;width:auto;max-width:100%;display:block}\nfooter h4{color:#fff;font-size:.92rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}\nfooter a{display:block;padding:4px 0}\nfooter a:hover{color:#fff}\nfooter .base{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem}\n\n@media(min-width:640px){\n  .destaques{grid-template-columns:1fr 1fr}\n  .precos{grid-template-columns:1fr 1fr}\n  footer .cols{grid-template-columns:1.4fr 1fr 1fr}\n}\n@media(min-width:960px){\n  .hero-grid{grid-template-columns:1.9fr 1fr}\n  .destaques{grid-template-columns:1fr}\n  .corpo-grid{grid-template-columns:1.9fr 1fr;grid-template-areas:\"noticias lateral\" \"extras lateral\"}\n  .precos{grid-template-columns:repeat(3,1fr)}\n  .item-noticia{grid-template-columns:230px 1fr}\n}\n@media(max-width:560px){\n  .logo img{height:54px}\n  .slogan{text-align:left;font-size:.92rem}\n  .manchete{min-height:380px}\n  .item-noticia{grid-template-columns:118px 1fr}\n  .item-noticia p{display:none}\n  .topbar .redes{display:none}\n}\n\n/* ===== Ícones SVG (sem emoji) ===== */\n.ico{width:1.08em;height:1.08em;vertical-align:-.2em;flex:none}\n.widget .cab .ico{color:#ffb3b6;margin-right:7px}\n.meta .ico{margin-right:5px}\nh2 .ico,h3 .ico{color:var(--red);margin-right:8px}\n.anuncie h2 .ico{color:#ffb3b6}\n.btn .ico,.btn-whats .ico{width:1.15em;height:1.15em}\n.tempo-topo .ico{color:#ffd166}\n#data-hoje .ico{color:#ffb3b6;margin-right:4px}\n.previsao-dias .icone .ico{width:26px;height:26px;color:#1d5fc4}\n.tempo-agora .cond .ico{width:1.3em;height:1.3em;color:#e8a100}\n.chuva .ico{width:.95em;height:.95em;vertical-align:-.12em}\n.alerta-box .ico{color:#d81f26;margin-right:5px}\n.alerta-box.sem-aviso .ico{color:#1e9e57}\n.var .ico{width:.9em;height:.9em;vertical-align:-.08em}\n.moeda .ico{color:#1d5fc4;margin-right:6px}\n\n/* ===== Cards enxutos + página de matéria (14/12/2026) ===== */\n.item-noticia p,.card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}\n.leia-mais{font-weight:800;color:var(--red)!important}\n.manchete h1 a:hover,.card h3 a:hover,.item-noticia h3 a:hover{color:var(--red)}\n.manchete h1 a:hover{color:#ffb3b6}\n.materia{max-width:820px;margin:0 auto;padding:26px 0 10px}\n.materia .etiqueta{margin-bottom:14px}\n.materia h1{font-size:clamp(1.6rem,4.4vw,2.4rem);font-weight:900;color:var(--navy)}\n.materia .linha-fina{margin-top:12px;font-size:1.08rem;color:var(--muted)}\n.materia .meta{color:var(--muted);margin-top:16px}\n.materia figure{margin:22px 0}\n.materia figure img{width:100%;border-radius:var(--radius);box-shadow:var(--shadow)}\n.materia figcaption{font-size:.78rem;color:#8fa1b5;margin-top:8px}\n.materia .texto{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}\n.materia .texto p{margin-bottom:16px;font-size:1.02rem}\n.materia .texto p:last-child{margin-bottom:0}\n.materia .fonte-materia{margin-top:18px;font-size:.85rem;color:var(--muted)}\n.compartilhar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}\n.compartilhar a,.compartilhar button{display:inline-flex;align-items:center;gap:8px;font-family:'Archivo',sans-serif;font-weight:800;font-size:.9rem;padding:11px 18px;border-radius:50px;border:none;cursor:pointer;color:#fff;background:var(--navy)}\n.compartilhar a.whats{background:#1faa55}\n.compartilhar a.face{background:#1d5fc4}\n.compartilhar a:hover,.compartilhar button:hover{filter:brightness(1.1)}\n.voltar{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:800;color:var(--navy)}\n.voltar:hover{color:var(--red)}\n\n/* ===== Cards no celular (14/12/2026, relato do Wanderson) =====\n   Problema: nas Últimas Notícias a foto virava faixa vertical estreita\n   (118px) com a arte cortada e o texto espremido ao lado. No celular o\n   card empilha: foto em largura total, texto abaixo, toque confortável. */\n@media(max-width:640px){\n  html,body{overflow-x:hidden}\n  .wrap{padding:0 14px}\n  .hero{padding:12px 0 2px}\n  .hero-grid,.destaques{gap:14px}\n  .manchete{min-height:300px}\n  .manchete .texto{padding:18px 16px 16px}\n  .manchete h1{font-size:1.42rem;line-height:1.22}\n  .manchete p{font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}\n  .card .foto-box{aspect-ratio:16/10}\n  .card .corpo{padding:14px 16px 16px}\n  .card h3{font-size:1.16rem;line-height:1.25}\n  .card p{font-size:.95rem}\n  .lista-noticias{gap:14px}\n  .item-noticia{grid-template-columns:1fr}\n  .item-noticia .foto-box{min-height:0;aspect-ratio:16/10}\n  .item-noticia .corpo{padding:14px 16px 16px}\n  .item-noticia h3{font-size:1.14rem;line-height:1.25;margin:6px 0 7px}\n  .item-noticia p{font-size:.95rem}\n  .item-noticia .etiqueta{font-size:.68rem;padding:4px 9px}\n  .meta{font-size:.85rem;gap:10px}\n  .card .meta,.item-noticia .meta{justify-content:space-between}\n  .leia-mais{display:inline-flex;align-items:center;min-height:40px;padding:4px 2px;font-size:.95rem}\n  .credito{display:block;margin-top:2px}\n  .secao-titulo h2{font-size:1.18rem}\n  .mais-lidas li{padding:12px 0}\n  .mais-lidas a{font-size:1rem;line-height:1.35}\n  .materia .texto{padding:20px 18px}\n  .materia h1{font-size:1.55rem;line-height:1.22}\n}\n\n/* ===== Menu hambúrguer (somente mobile, 14/12/2026) ===== */\n.menu-toggle{display:none}\n@media(max-width:760px){\n  nav.menu .menu-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;background:var(--navy);color:#fff;border:none;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;text-align:left}\n  nav.menu .menu-toggle svg{width:26px;height:26px;flex:none}\n  nav.menu .menu-toggle:active{background:var(--navy2)}\n  nav.menu .wrap{display:none;flex-direction:column;gap:0;overflow:visible;padding:0}\n  nav.menu.aberto .wrap{display:flex}\n  nav.menu .wrap a{padding:15px 16px;border-bottom:none;border-top:1px solid rgba(255,255,255,.12);white-space:normal}\n  nav.menu .wrap a:active{background:rgba(255,255,255,.1)}\n}\n\n/* ===== Enquadramento das imagens (15/12/2026, relato do Wanderson) =====\n   Artes com texto (classe .arte) aparecem inteiras, com faixinha navy\n   sobrando em vez de cortar o texto. Fotos preenchem o card com ponto\n   focal ajustado para não cortar rostos. */\n.card .foto-box{aspect-ratio:16/10}\n.card .foto-box img.arte,.item-noticia .foto-box img.arte{object-fit:contain;background:var(--navy)}\n.card .foto-box img,.item-noticia .foto-box img{object-position:center 40%}\n.chamada img{object-fit:contain;background:var(--navy)}\n@media(max-width:759px){.chamada img{max-height:none;height:auto}}\n.materia figure img{max-height:80vh;object-fit:contain;background:var(--navy)}\nnav.menu a.ativo{border-bottom-color:var(--red);background:rgba(255,255,255,.14)}\n\n/* web-guidelines 16/12/2026: foco visível, skip link, movimento reduzido */\n.skip-link{position:absolute;left:16px;top:-64px;z-index:1000;background:var(--red,#d81f26);color:#fff;padding:10px 16px;border-radius:0 0 8px 8px;font-weight:700;text-decoration:none}\n.skip-link:focus{top:0}\n:focus-visible{outline:3px solid var(--red,#d81f26);outline-offset:2px}\na,button,input,select,textarea,label,[tabindex]{touch-action:manipulation}\nh1,h2,h3{text-wrap:balance}\n@media (prefers-reduced-motion: reduce){\n  html{scroll-behavior:auto}\n  *,*::before,*::after{transition:none!important;animation:none!important}\n}\n\n/* Rodapé compacto 18/12/2026 */\nfooter{padding:26px 0 20px}\nfooter .rodape-topo{display:flex;flex-direction:column;gap:14px}\nfooter .logo-rodape img{height:52px}\nfooter .rodape-frase{margin-top:8px;color:#c9dbf2}\nfooter .rodape-links{display:flex;flex-wrap:wrap;gap:4px 20px}\nfooter .rodape-links a{display:inline-flex;align-items:center;min-height:40px;padding:4px 0;font-weight:600}\nfooter .base{margin-top:16px;padding-top:14px}\n@media(min-width:900px){footer .rodape-topo{flex-direction:row;align-items:center;justify-content:space-between}footer .rodape-links{justify-content:flex-end;max-width:640px}}\n</style>";
+const HEADER="<body>\n<a class=\"skip-link\" href=\"#conteudo\">Pular para o conte\u00fado</a>\n\n<div class=\"topbar\">\n  <div class=\"wrap\">\n    <span id=\"data-hoje\">Tamba\u00fa/SP</span>\n    <span class=\"redes\">\n      <a href=\"https://www.instagram.com/tambauonline\" target=\"_blank\" rel=\"noopener\">Instagram</a>\n      <a href=\"https://www.facebook.com/profile.php?id=61555901923718\" target=\"_blank\" rel=\"noopener\">Facebook</a>\n      <a href=\"https://whatsapp.com/channel/0029Vb9Kh99GufJ0b8zrLR28\" target=\"_blank\" rel=\"noopener\">Canal do WhatsApp</a>\n    </span>\n  </div>\n</div>\n\n<header class=\"masthead\">\n  <div class=\"wrap\">\n    <a class=\"logo\" href=\"../index.html\"><img width=\"1080\" height=\"572\" src=\"../assets/logo.svg\" alt=\"Tamba\u00fa Online\"></a>\n    <div class=\"slogan\">A not\u00edcia da nossa cidade, perto de voc\u00ea\n      <small>Not\u00edcias \u2022 Regi\u00e3o \u2022 Servi\u00e7os \u2022 Esportes \u2014 Tamba\u00fa/SP</small>\n    </div>\n  </div>\n</header>\n\n<nav class=\"menu\">\n  <button class=\"menu-toggle\" type=\"button\" aria-label=\"Abrir menu\" aria-expanded=\"false\" aria-controls=\"menu-editorias\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg>Menu</button>\n  <div class=\"wrap\" id=\"menu-editorias\">\n    <a href=\"../index.html#inicio\" data-filtro=\"inicio\">In\u00edcio</a>\n    <a href=\"../index.html#cidade\" data-filtro=\"cidade\">Cidade</a>\n    <a href=\"../index.html#policia\" data-filtro=\"policia\">Pol\u00edcia</a>\n    <a href=\"../index.html#saude\" data-filtro=\"saude\">Sa\u00fade</a>\n    <a href=\"../index.html#educacao\" data-filtro=\"educacao\">Educa\u00e7\u00e3o</a>\n    <a href=\"../index.html#cultura\" data-filtro=\"cultura\">Cultura</a>\n    <a href=\"../index.html#agro\" data-filtro=\"agro\">Agro</a>\n    <a href=\"../index.html#esporte\" data-filtro=\"esporte\">Esporte</a>\n    <a href=\"../index.html#servico\" data-filtro=\"servico\">Servi\u00e7o</a>\n    <a href=\"../index.html#luto\" data-filtro=\"luto\">Luto</a>\n    <a href=\"../especialistas.html\">Especialistas</a>\n    <a href=\"../empregos.html\">Empregos</a>\n    <a href=\"../anuncie.html\" class=\"destaque\">Anuncie</a>\n  </div>\n</nav>\n\n";
+const FOOTER="</main>\n\n<footer>\n  <div class=\"wrap\">\n    <div class=\"rodape-topo\">\n      <div>\n        <span class=\"logo-rodape\"><img width=\"1062\" height=\"563\" src=\"../assets/logo-rodape-branco.svg\" alt=\"Tambaú Online\"></span>\n        <p class=\"rodape-frase\">A notícia da nossa cidade, perto de você.</p>\n      </div>\n      <nav class=\"rodape-links\" aria-label=\"Links do rodapé\">\n        <a href=\"https://www.instagram.com/tambauonline\" target=\"_blank\" rel=\"noopener\">Instagram</a>\n        <a href=\"https://www.facebook.com/profile.php?id=61555901923718\" target=\"_blank\" rel=\"noopener\">Facebook</a>\n        <a href=\"https://whatsapp.com/channel/0029Vb9Kh99GufJ0b8zrLR28\" target=\"_blank\" rel=\"noopener\">Canal do WhatsApp</a>\n        <a href=\"https://wa.me/5519995203873\" target=\"_blank\" rel=\"noopener\">WhatsApp (19) 99520-3873</a>\n        <a href=\"mailto:contato@tambauonline.com.br\">contato@tambauonline.com.br</a>\n        <a href=\"../anuncie.html\">Anuncie aqui</a>\n        <a href=\"../sobre.html\">Sobre o portal</a>\n        <a href=\"../contato.html\">Contato</a>\n        <a href=\"../privacidade.html\">Política de Privacidade</a>\n      </nav>\n    </div>\n    <div class=\"base\">\n      <span>© <span id=\"ano\"></span> Tambaú Online — Tambaú/SP. Todos os direitos reservados.</span>\n      <span>Tempo: Open-Meteo • Câmbio: AwesomeAPI • Bolsa: Yahoo Finance • Alertas: INMET</span>\n    </div>\n  </div>\n</footer>\n\n<script>\n(function(){\n  \"use strict\";\n  var agora = new Date();\n  var fmt = new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'America/Sao_Paulo'});\n  var txt = fmt.format(agora);\n  document.getElementById('data-hoje').textContent = 'Tambaú/SP • ' + txt.charAt(0).toUpperCase() + txt.slice(1);\n  document.getElementById('ano').textContent = agora.getFullYear();\n  var btn = document.getElementById('copiar-link');\n  btn.addEventListener('click', function(){\n    var url = window.location.href;\n    function ok(){ btn.textContent = 'Link copiado!'; setTimeout(function(){ btn.textContent = 'Copiar link'; }, 2500); }\n    if (navigator.clipboard && navigator.clipboard.writeText) {\n      navigator.clipboard.writeText(url).then(ok, function(){ window.prompt('Copie o link da matéria:', url); });\n    } else { window.prompt('Copie o link da matéria:', url); }\n  });\n})();\n</script>\n\n<script>\n/* Menu hambúrguer mobile */\n(function(){\n  var nav=document.querySelector('nav.menu'), btn=nav&&nav.querySelector('.menu-toggle');\n  if(!nav||!btn) return;\n  function fechar(){nav.classList.remove('aberto');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Abrir menu');}\n  btn.addEventListener('click',function(e){\n    e.stopPropagation();\n    var aberto=nav.classList.toggle('aberto');\n    btn.setAttribute('aria-expanded',aberto?'true':'false');\n    btn.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu');\n  });\n  nav.querySelectorAll('.wrap a').forEach(function(a){a.addEventListener('click',fechar);});\n  document.addEventListener('click',function(e){if(nav.classList.contains('aberto')&&!nav.contains(e.target))fechar();});\n  document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});\n})();\n</script>\n</body>\n</html>\n";
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const slugify=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
+const b64encode=buf=>{let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)};
+const b64text=s=>b64encode(new TextEncoder().encode(s));
+async function pbkdf2(pass,saltB64){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
+ const salt=Uint8Array.from(atob(saltB64),c=>c.charCodeAt(0));
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},key,256);
+ return b64encode(bits)}
+async function hmac(secret,msg){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return b64encode(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(msg)))}
+const attempts=new Map();
+function usuarios(env){return [
+ {usuario:env.ADMIN_USER,hash:env.ADMIN_PASS_HASH},
+ {usuario:env.BERTA_USER,hash:env.BERTA_PASS_HASH}].filter(u=>u.usuario&&u.hash)}
+async function login(req,env){
+ const ip=req.headers.get('CF-Connecting-IP')||'x';const now=Date.now();
+ const {usuario,senha}=await req.json().catch(()=>({}));
+ const chave=ip+'|'+String(usuario||'');
+ const rec=attempts.get(chave)||{n:0,until:0};
+ if(rec.until>now)return json({erro:'Muitas tentativas. Aguarde alguns minutos.'},429,env);
+ let ok=false;
+ const u=usuarios(env).find(x=>x.usuario===usuario);
+ if(u&&senha){const[,salt,hash]=String(u.hash).split('$');
+  if(salt&&hash)ok=(await pbkdf2(senha,salt))===hash}
+ if(!ok){rec.n++;if(rec.n>=5){rec.until=now+15*60*1000;rec.n=0}attempts.set(chave,rec);
+  await new Promise(r=>setTimeout(r,800));return json({erro:'Usuário ou senha incorretos.'},401,env)}
+ attempts.delete(chave);
+ const exp=now+8*3600*1000;const payload=exp+'.'+usuario;
+ return json({token:payload+'.'+await hmac(env.SESSION_SECRET,payload),expira:exp,usuario},200,env)}
+async function auth(req,env){const t=(req.headers.get('Authorization')||'').replace('Bearer ','');
+ const p=t.split('.');if(p.length<3)return null;const payload=p[0]+'.'+p[1];
+ const ok=Number(p[0])>Date.now()&&p.slice(2).join('.')===await hmac(env.SESSION_SECRET,payload);
+ return ok?p[1]:null}
+function json(o,status,env){return new Response(JSON.stringify(o),{status,headers:{'Content-Type':'application/json',
+ 'Access-Control-Allow-Origin':env.ALLOWED_ORIGIN||'https://tambauonline.com.br','Access-Control-Allow-Headers':'Content-Type,Authorization','Access-Control-Allow-Methods':'GET,POST,OPTIONS'}})}
+async function gh(env,path,opts={}){const r=await fetch('https://api.github.com/repos/'+env.GITHUB_REPO+path,
+ {method:opts.method||'GET',headers:{Authorization:'Bearer '+env.GITHUB_TOKEN,Accept:'application/vnd.github+json','User-Agent':'tambau-admin','Content-Type':'application/json'},
+  body:opts.body?JSON.stringify(opts.body):undefined});
+ if(!r.ok)throw new Error('GitHub '+r.status+': '+(await r.text()).slice(0,200));return r.json()}
+async function getFile(env,path){try{const f=await gh(env,'/contents/'+path+'?ref='+env.GITHUB_BRANCH);
+ return decodeURIComponent(escape(atob(f.content.replace(/\n/g,''))))}catch(e){return null}}
+async function commitFiles(env,files,msg){ // files: [{path,content(text)|base64}]
+ const ref=await gh(env,'/git/ref/heads/'+env.GITHUB_BRANCH);
+ const base=await gh(env,'/git/commits/'+ref.object.sha);
+ const tree=[];
+ for(const f of files){
+  if(f.delete){tree.push({path:f.path,mode:'100644',type:'blob',sha:null});continue}
+  const blob=await gh(env,'/git/blobs',{method:'POST',body:{content:f.base64||b64text(f.content),encoding:'base64'}});
+  tree.push({path:f.path,mode:'100644',type:'blob',sha:blob.sha})}
+ const nt=await gh(env,'/git/trees',{method:'POST',body:{base_tree:base.tree.sha,tree}});
+ const c=await gh(env,'/git/commits',{method:'POST',body:{message:msg,tree:nt.sha,parents:[ref.object.sha]}});
+ await gh(env,'/git/refs/heads/'+env.GITHUB_BRANCH,{method:'PATCH',body:{sha:c.sha}});
+ return c.sha}
+function dataBR(iso){const[y,m,d]=iso.split('-').map(Number);return d+' de '+MESES[m-1]+' de '+y}
+function artigoHTML(d,slug,hero,fotosCorpo){const url='https://tambauonline.com.br/noticias/'+slug+'.html';
+ const og='https://tambauonline.com.br/assets/social/'+slug+'.jpg';
+ const blocos=d.texto.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean)
+  .map(p=>p.startsWith('## ')?'<h2 style="font-size:1.25rem;color:var(--navy);margin:22px 0 10px">'+esc(p.slice(3))+'</h2>':'<p>'+esc(p)+'</p>');
+ const fig=f=>`<figure style="margin:20px 0"><img loading="lazy" width="${f.w}" height="${f.h}" src="../assets/${f.nome}.svg" alt="${esc(f.alt||d.titulo)}" style="width:100%;height:auto;border-radius:12px"><figcaption>${esc(f.legenda||'')} Foto: ${esc(f.credito||'Tambaú Online')}.</figcaption></figure>`;
+ const fotos=(fotosCorpo||[]).slice().sort((a,b)=>(b.posicao||0)-(a.posicao||0)); // tras p/ frente: nao desloca posicoes
+ for(const f of fotos){const i=Math.max(0,Math.min(blocos.length,Number(f.posicao)||blocos.length));
+  blocos.splice(i,0,fig(f))}
+ const paras=blocos.join('\n        ');
+ const ld={"@context":"https://schema.org","@type":"NewsArticle",headline:d.titulo,description:d.resumo,
+  image:[og],datePublished:d.data+'T'+(d.hora||'12:00')+':00-03:00',articleSection:d.editoria,
+  author:{"@type":"Organization",name:"Tambaú Online",url:"https://tambauonline.com.br/"},
+  publisher:{"@type":"Organization",name:"Tambaú Online",url:"https://tambauonline.com.br/"},mainEntityOfPage:url};
+ return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#031b3c">
+<title>${esc(d.titulo)} — Tambaú Online</title>
+<meta name="description" content="${esc(d.resumo)}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(d.titulo)} — Tambaú Online">
+<meta property="og:description" content="${esc(d.resumo)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${og}">
+<link rel="canonical" href="${url}">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon-v2.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon-v2.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+${STYLE}
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+${HEADER}
+<main class="wrap" id="conteudo" tabindex="-1">
+  <article class="materia">
+    <span class="etiqueta azul">${esc(d.editoria)}</span>
+    <h1>${esc(d.titulo)}</h1>
+    <p class="linha-fina">${esc(d.resumo)}</p>
+    <div class="meta"><span>${dataBR(d.data)}</span><span>Por Tambaú Online</span></div>
+    ${hero?`<figure><img fetchpriority="high" width="${hero.w}" height="${hero.h}" src="../assets/${hero.nome}.svg" alt="${esc(d.fotoAlt||d.titulo)}"><figcaption>${esc(d.fotoLegenda||'')} Foto: ${esc(d.fotoCredito||'Tambaú Online')}.</figcaption></figure>`:''}
+    <div class="texto">
+        ${paras}
+        ${d.fonte?`<p class="fonte-materia">Fonte: ${esc(d.fonte)}.</p>`:''}
+    </div>
+  </article>
+${FOOTER}`}
+function cardHome(d,slug,hero){return `<article class="item-noticia" data-materia="${slug}" data-editoria="${slugify(d.editoria)}" data-posicao="ultimas" data-data="${d.data}" data-fixado="nao">
+          ${hero?`<a class="foto-box" href="noticias/${slug}.html"><img loading="lazy" width="${hero.w}" height="${hero.h}" src="assets/${hero.nome}.svg" alt="${esc(d.fotoAlt||d.titulo)}"></a>`:''}
+          <div class="corpo">
+            <span class="etiqueta azul">${esc(d.editoria)}</span>
+            <h3><a href="noticias/${slug}.html">${esc(d.titulo)}</a></h3>
+            <p>${esc(d.resumo)}</p>
+            <div class="meta"><span>${dataBR(d.data)}</span><a class="leia-mais" href="noticias/${slug}.html">Leia mais</a></div>
+          </div>
+        </article>
+        `}
+async function publicarDados(env,d,autor){
+ if(d.tipo==='evento'){
+  if(!d.titulo||!d.inicio)throw new Error('Evento precisa de nome e data de início.');
+  const fim=d.fim||d.inicio;
+  if(fim<d.inicio)throw new Error('A data final do evento é antes da inicial.');
+  const pag=await getFile(env,'eventos.html');if(!pag)throw new Error('eventos.html não encontrado');
+  const lista=parseEventos(pag);
+  if(lista.some(e=>e.titulo===d.titulo&&e.inicio===d.inicio))
+   throw new Error('Já existe um evento com esse nome nessa data.');
+  const files=[];let foto='';
+  if(d.fotoHero){const nome='evento-'+slugify(d.titulo)+'-'+d.inicio+'-'+Math.random().toString(36).slice(2,7);
+   const w=d.fotoW||1280,h=d.fotoH||860;
+   files.push({path:'assets/'+nome+'.svg',content:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" href="data:image/jpeg;base64,${d.fotoHero}"/></svg>`});
+   foto='assets/'+nome+'.svg'}
+  const ev={titulo:d.titulo,inicio:d.inicio,fim,quando:d.quando||quandoEvento(d),
+   onde:d.onde||'Tambaú/SP',resumo:d.resumo||'',foto,arte:!!d.arte,
+   alt:(d.fotoAlt||d.titulo)+(d.fotoCredito?'. Foto: '+d.fotoCredito:''),
+   link:d.link||'eventos.html',rotulo:d.rotulo||(d.link?'Saiba mais':'Agenda da cidade')};
+  lista.push(ev);
+  files.push({path:'eventos.html',content:gravarEventos(pag,lista)});
+  await commitFiles(env,files,'Painel ('+autor+'): novo evento '+d.titulo+' ('+d.inicio+')');
+  return{url:'https://tambauonline.com.br/eventos.html'}}
+ if(d.tipo==='vaga'){
+  const emp=await getFile(env,'empregos.html');if(!emp)throw new Error('empregos.html não encontrado');
+  const vaga={cargo:d.cargo,empresa:d.empresa,cidade:d.cidade||'Tambaú/SP',tipo:d.tipoVaga||'Presencial',
+   area:d.area||'Geral',data:d.data,fonte:d.fonte||'Divulgação da empresa',resumo:d.resumo,link:d.link};
+  const novo=emp.replace('var VAGAS=[','var VAGAS=[\n '+JSON.stringify(vaga,null,1)+',');
+  if(novo===emp)throw new Error('Bloco VAGAS não encontrado');
+  await commitFiles(env,[{path:'empregos.html',content:novo}],'Painel ('+autor+'): nova vaga '+d.cargo+' ('+d.empresa+')');
+  return{url:'https://tambauonline.com.br/empregos.html'}}
+ // matéria ou luto
+ const slug=slugify(d.titulo);const files=[];let hero=null;
+ if(d.fotoHero){hero={nome:slug+'-'+d.data,w:d.fotoW||1280,h:d.fotoH||860};
+  files.push({path:'assets/'+hero.nome+'.svg',content:`<svg xmlns="http://www.w3.org/2000/svg" width="${hero.w}" height="${hero.h}" viewBox="0 0 ${hero.w} ${hero.h}"><image width="${hero.w}" height="${hero.h}" href="data:image/jpeg;base64,${d.fotoHero}"/></svg>`});
+  if(d.fotoOg)files.push({path:'assets/social/'+slug+'.jpg',base64:d.fotoOg})}
+ const fotosCorpo=(Array.isArray(d.fotosCorpo)?d.fotosCorpo:[]).slice(0,12).map((f,i)=>{
+  const nome=slug+'-'+d.data+'-corpo'+(i+1)+'-'+Math.random().toString(36).slice(2,7);
+  const w=f.w||1280,h=f.h||860;
+  files.push({path:'assets/'+nome+'.svg',content:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" href="data:image/jpeg;base64,${f.b64}"/></svg>`});
+  return {nome,w,h,legenda:f.legenda,credito:f.credito,alt:f.alt,posicao:f.posicao}});
+ files.push({path:'noticias/'+slug+'.html',content:artigoHTML(d,slug,hero,fotosCorpo)});
+ const home=await getFile(env,'index.html');
+ if(home){const i=home.indexOf('<article class="item-noticia"');
+  if(i>0)files.push({path:'index.html',content:home.slice(0,i)+cardHome(d,slug,hero)+home.slice(i)})}
+ const sm=await getFile(env,'sitemap.xml');
+ if(sm&&!sm.includes(slug))files.push({path:'sitemap.xml',content:sm.replace('</urlset>',
+  `<url><loc>https://tambauonline.com.br/noticias/${slug}.html</loc><lastmod>${d.data}</lastmod></url>\n</urlset>`)});
+ await commitFiles(env,files,'Painel ('+autor+'): '+d.editoria+' — '+d.titulo);
+ return{url:'https://tambauonline.com.br/noticias/'+slug+'.html',slug}}
+
+// ===== Eventos (bloco EVENTOS de eventos.html) =====
+function parseEventos(pag){
+ const m=pag.match(/var EVENTOS=\[([\s\S]*?)\n\];/);
+ if(!m)throw new Error('Bloco EVENTOS não encontrado em eventos.html');
+ try{return JSON.parse('['+m[1]+']')}catch(e){throw new Error('Bloco EVENTOS ilegível: '+e.message)}}
+function gravarEventos(pag,lista){
+ const bloco='var EVENTOS=[\n'+lista.map(e=>' '+JSON.stringify(e)).join(',\n')+'\n];';
+ const novo=pag.replace(/var EVENTOS=\[[\s\S]*?\n\];/,bloco);
+ if(novo===pag)throw new Error('Bloco EVENTOS não encontrado em eventos.html');
+ return novo}
+function quandoEvento(d){
+ const fmt=iso=>{const[y,m,dd]=iso.split('-').map(Number);
+  const dia=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][new Date(y,m-1,dd).getDay()];
+  return dia+', '+dd+' de '+MESES[m-1]};
+ let q=(d.fim&&d.fim!==d.inicio)?('De '+fmt(d.inicio)+' a '+fmt(d.fim)):fmt(d.inicio);
+ q=q.charAt(0).toUpperCase()+q.slice(1);
+ if(d.horario)q+=', '+d.horario;
+ return q}
+async function listarEventos(env){
+ const pag=await getFile(env,'eventos.html');if(!pag)throw new Error('eventos.html não encontrado');
+ const hoje=dataHoraSP(Date.now()).data;
+ const lista=parseEventos(pag).map(e=>({...e,passado:e.fim<hoje}));
+ lista.sort((a,b)=>a.passado===b.passado?a.inicio.localeCompare(b.inicio):(a.passado?1:-1));
+ return json({ok:true,eventos:lista},200,env)}
+async function removerEvento(req,env,autor){
+ const{titulo,inicio}=await req.json();
+ const pag=await getFile(env,'eventos.html');if(!pag)throw new Error('eventos.html não encontrado');
+ const lista=parseEventos(pag);
+ const nova=lista.filter(e=>!(e.titulo===titulo&&e.inicio===inicio));
+ if(nova.length===lista.length)throw new Error('Evento não encontrado (já removido?).');
+ await commitFiles(env,[{path:'eventos.html',content:gravarEventos(pag,nova)}],
+  'Painel ('+autor+'): removeu evento '+titulo+' ('+inicio+')');
+ return json({ok:true},200,env)}
+
+// ===== Destaques da home (1 maior + 3 menores) =====
+const decEnt=s=>String(s||'').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'")
+ .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/<[^>]+>/g,'').trim();
+function parseMateriasHome(home){
+ const materias=[];const vistos=new Set();
+ const re=/<article class="(manchete|card|item-noticia)" data-materia="([^"]+)" data-editoria="([^"]*)" data-posicao="([^"]*)" data-data="([^"]*)"[^>]*>([\s\S]*?)<\/article>/g;
+ let m;
+ while((m=re.exec(home))){
+  const[,classe,slug,editoria,posicao,data,corpo]=m;
+  if(vistos.has(slug)){
+   const ex=materias.find(x=>x.slug===slug);
+   if(ex&&(posicao==='principal'||posicao==='secundaria'))ex.posicaoAtual=posicao;
+   continue}
+  vistos.add(slug);
+  const img=corpo.match(/<img[^>]*src="([^"]+)"[^>]*>/);
+  const imgTag=img?img[0]:'';
+  const attr=n=>{const a=imgTag.match(new RegExp(n+'="([^"]*)"'));return a?a[1]:''};
+  const tit=corpo.match(/<h[13]><a[^>]*>([\s\S]*?)<\/a><\/h[13]>/);
+  const res=corpo.match(/<p>([\s\S]*?)<\/p>/);
+  const etq=corpo.match(/<span class="etiqueta[^"]*">([^<]+)<\/span>/);
+  const cred=corpo.match(/<span class="credito">([\s\S]*?)<\/span>/)||
+             corpo.match(/<span>(Foto[^<]*)<\/span>/);
+  materias.push({slug,editoria,posicaoAtual:(posicao==='principal'||posicao==='secundaria')?posicao:null,
+   data,titulo:decEnt(tit?tit[1]:slug),resumo:decEnt(res?res[1]:''),
+   editoriaNome:decEnt(etq?etq[1]:editoria),foto:img?img[1]:'',alt:decEnt(attr('alt')),
+   fotoW:attr('width'),fotoH:attr('height'),arte:/class="[^"]*\barte\b/.test(imgTag),
+   credito:decEnt(cred?cred[1]:'')})}
+ return materias}
+async function lerDestaques(env){
+ const home=await getFile(env,'index.html');if(!home)throw new Error('index.html não encontrado');
+ const materias=parseMateriasHome(home);
+ const maior=materias.find(x=>x.posicaoAtual==='principal');
+ const menores=materias.filter(x=>x.posicaoAtual==='secundaria');
+ const ordem=[...home.matchAll(/data-materia="([^"]+)" data-editoria="[^"]*" data-posicao="secundaria"/g)].map(x=>x[1]);
+ menores.sort((a,b)=>ordem.indexOf(a.slug)-ordem.indexOf(b.slug));
+ const recentes=materias.slice().sort((a,b)=>b.data.localeCompare(a.data)).slice(0,40);
+ return json({ok:true,atuais:[maior?maior.slug:null,...menores.map(x=>x.slug)],materias:recentes},200,env)}
+function mancheteHTML(x){
+ return `      <article class="manchete" data-materia="${x.slug}" data-editoria="${x.editoria}" data-posicao="principal" data-data="${x.data}" data-fixado="nao">
+        ${x.foto?`<img fetchpriority="high" width="${x.fotoW||1280}" height="${x.fotoH||860}" class="foto" src="${x.foto}" alt="${esc(x.alt||x.titulo)}">`:''}
+        <div class="texto">
+          <span class="etiqueta">${esc(x.editoriaNome)}</span>
+          <h1><a href="noticias/${x.slug}.html">${esc(x.titulo)}</a></h1>
+          <p>${esc(x.resumo)}</p>
+          <div class="meta"><span>${dataBR(x.data)}</span>${x.credito?`<span>${esc(x.credito)}</span>`:''}<a class="leia-mais" href="noticias/${x.slug}.html">Leia a matéria completa</a></div>
+        </div>
+      </article>`}
+function cardDestaqueHTML(x){
+ return `        <article class="card" data-materia="${x.slug}" data-editoria="${x.editoria}" data-posicao="secundaria" data-data="${x.data}" data-fixado="nao">
+          ${x.foto?`<a class="foto-box" href="noticias/${x.slug}.html">
+            <img loading="lazy" width="${x.fotoW||1280}" height="${x.fotoH||860}"${x.arte?' class="arte"':''} src="${x.foto}" alt="${esc(x.alt||x.titulo)}">
+          </a>`:''}
+          <div class="corpo">
+            <span class="etiqueta azul">${esc(x.editoriaNome)}</span>
+            <h3><a href="noticias/${x.slug}.html">${esc(x.titulo)}</a></h3>
+            <p>${esc(x.resumo)}</p>
+            <div class="meta"><span>${dataBR(x.data)}</span><a class="leia-mais" href="noticias/${x.slug}.html">Leia mais</a></div>
+            ${x.credito?`<span class="credito">${esc(x.credito)}</span>`:''}
+          </div>
+        </article>`}
+async function salvarDestaques(req,env,autor){
+ const{slugs}=await req.json();
+ if(!Array.isArray(slugs)||slugs.length!==4||slugs.some(x=>!x))
+  throw new Error('Escolha as 4 posições: 1 maior e 3 menores.');
+ if(new Set(slugs).size!==4)throw new Error('A mesma matéria não pode ocupar duas posições.');
+ const home=await getFile(env,'index.html');if(!home)throw new Error('index.html não encontrado');
+ const materias=parseMateriasHome(home);
+ const escolhidas=slugs.map(slug=>{
+  const x=materias.find(m=>m.slug===slug);
+  if(!x)throw new Error('Matéria não encontrada na home: '+slug);
+  if(x.editoria==='luto')throw new Error('Nota de luto não entra nos destaques, pelo padrão sóbrio da editoria: '+x.titulo);
+  return x});
+ const dh=dataHoraSP(Date.now());
+ const bloco=`<div class="hero-grid">
+      <!-- destaques escolhidos no painel por ${autor} em ${dh.data} ${dh.hora} -->
+${mancheteHTML(escolhidas[0])}
+
+      <div class="destaques">
+${escolhidas.slice(1).map(cardDestaqueHTML).join('\n\n')}
+      </div>
+    </div>`;
+ const nova=home.replace(/<div class="hero-grid">[\s\S]*?\n    <\/div>\n  <\/section>/,bloco+'\n  </section>');
+ if(nova===home)throw new Error('Bloco de destaques não encontrado na home.');
+ await commitFiles(env,[{path:'index.html',content:nova}],
+  'Painel ('+autor+'): destaques da home — maior: '+escolhidas[0].titulo);
+ return json({ok:true,url:'https://tambauonline.com.br/'},200,env)}
+
+// ===== Mais lidas da semana (manual no painel + automático GA4) =====
+// Bloco na home: <ol class="mais-lidas"> com 5 itens (número, título, data).
+// Manual: escolha e ordem no painel, commit único, luto PODE entrar aqui
+// (diferente dos destaques: se a nota foi muito lida, ela aparece).
+// Automático: GA4 Data API (páginas /noticias/ mais vistas em 7 dias),
+// exige credencial de serviço (secrets GA4_SA_EMAIL/GA4_SA_PRIVATE_KEY e
+// var GA4_PROPERTY_ID) criada na ativação com o Wanderson. Sem credencial
+// ou sem dados suficientes, mantém a lista atual e registra o motivo no
+// KV (chave mais-lidas:status) — nunca inventa ordem.
+const ML_QTD=5;
+function parseMaisLidas(home){
+ const bloco=home.match(/<ol class="mais-lidas">([\s\S]*?)<\/ol>/);
+ if(!bloco)return[];
+ const itens=[];const re=/<li>[\s\S]*?<a href="noticias\/([^"]+)\.html">([\s\S]*?)<\/a>(?:<small>([\s\S]*?)<\/small>)?/g;
+ let m;while((m=re.exec(bloco[1])))itens.push({slug:m[1],titulo:decEnt(m[2]),dataTexto:decEnt(m[3]||'')});
+ return itens}
+function gravarMaisLidas(home,escolhidas,autor,origem){
+ const dh=dataHoraSP(Date.now());
+ const lis=escolhidas.map((x,i)=>
+  `            <li><span class="num">${i+1}</span><div><a href="noticias/${x.slug}.html">${esc(x.titulo)}</a><small>${dataBR(x.data)}</small></div></li>`).join('\n');
+ const bloco=`<ol class="mais-lidas">\n            <!-- mais lidas ${origem} por ${autor} em ${dh.data} ${dh.hora} -->\n${lis}\n          </ol>`;
+ const nova=home.replace(/<ol class="mais-lidas">[\s\S]*?<\/ol>/,bloco);
+ if(nova===home)throw new Error('Bloco "Mais lidas da semana" não encontrado na home.');
+ return nova}
+async function mlEstado(env){
+ let travada=false,status=null;
+ if(env.AGENDADOS){
+  travada=(await env.AGENDADOS.get('mais-lidas:travada'))==='sim';
+  const s=await env.AGENDADOS.get('mais-lidas:status');
+  if(s)try{status=JSON.parse(s)}catch(e){}}
+ return{travada,status,ga4Configurado:!!(env.GA4_SA_EMAIL&&env.GA4_SA_PRIVATE_KEY&&env.GA4_PROPERTY_ID)}}
+async function mlRegistrarStatus(env,st){
+ if(env.AGENDADOS)await env.AGENDADOS.put('mais-lidas:status',
+  JSON.stringify({...st,em:quandoSP(Date.now())}))}
+async function lerMaisLidas(env){
+ const home=await getFile(env,'index.html');if(!home)throw new Error('index.html não encontrado');
+ const materias=parseMateriasHome(home).sort((a,b)=>b.data.localeCompare(a.data)).slice(0,60);
+ return json({ok:true,atuais:parseMaisLidas(home),materias,...await mlEstado(env)},200,env)}
+async function salvarMaisLidas(req,env,autor){
+ const{slugs,travar}=await req.json();
+ if(!Array.isArray(slugs)||slugs.length!==ML_QTD||slugs.some(x=>!x))
+  throw new Error('Escolha as '+ML_QTD+' posições das Mais lidas.');
+ if(new Set(slugs).size!==ML_QTD)throw new Error('A mesma matéria não pode ocupar duas posições.');
+ const home=await getFile(env,'index.html');if(!home)throw new Error('index.html não encontrado');
+ const materias=parseMateriasHome(home);
+ const escolhidas=slugs.map(slug=>{
+  const x=materias.find(m=>m.slug===slug);
+  if(!x)throw new Error('Matéria não encontrada na home: '+slug);
+  return x}); // luto pode entrar aqui, sem bloqueio
+ const nova=gravarMaisLidas(home,escolhidas,autor,'escolhidas no painel');
+ await commitFiles(env,[{path:'index.html',content:nova}],
+  'Painel ('+autor+'): mais lidas da semana — 1ª: '+escolhidas[0].titulo);
+ if(env.AGENDADOS&&typeof travar==='boolean')
+  await env.AGENDADOS.put('mais-lidas:travada',travar?'sim':'nao');
+ return json({ok:true,url:'https://tambauonline.com.br/',travada:!!travar},200,env)}
+async function travarMaisLidas(req,env){
+ const{travada}=await req.json();
+ if(!env.AGENDADOS)throw new Error('KV AGENDADOS não ativado.');
+ await env.AGENDADOS.put('mais-lidas:travada',travada?'sim':'nao');
+ return json({ok:true,travada:!!travada},200,env)}
+// --- GA4 Data API com conta de serviço (JWT RS256 -> OAuth -> runReport) ---
+function b64url(bytes){let s='';const b=new Uint8Array(bytes);
+ for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
+ return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function ga4Token(env){
+ const agora=Math.floor(Date.now()/1000);
+ const cab=b64url(new TextEncoder().encode(JSON.stringify({alg:'RS256',typ:'JWT'})));
+ const corpo=b64url(new TextEncoder().encode(JSON.stringify({
+  iss:env.GA4_SA_EMAIL,scope:'https://www.googleapis.com/auth/analytics.readonly',
+  aud:'https://oauth2.googleapis.com/token',iat:agora,exp:agora+3600})));
+ const pem=String(env.GA4_SA_PRIVATE_KEY).replace(/\\n/g,'\n')
+  .replace(/-----BEGIN PRIVATE KEY-----/,'').replace(/-----END PRIVATE KEY-----/,'').replace(/\s+/g,'');
+ const der=Uint8Array.from(atob(pem),c=>c.charCodeAt(0));
+ const chave=await crypto.subtle.importKey('pkcs8',der.buffer,
+  {name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']);
+ const assinatura=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',chave,
+  new TextEncoder().encode(cab+'.'+corpo));
+ const jwt=cab+'.'+corpo+'.'+b64url(assinatura);
+ const r=await fetch('https://oauth2.googleapis.com/token',{method:'POST',
+  headers:{'Content-Type':'application/x-www-form-urlencoded'},
+  body:'grant_type='+encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer')+
+   '&assertion='+encodeURIComponent(jwt)});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.access_token)throw new Error('GA4: falha de autenticação ('+r.status+')');
+ return d.access_token}
+async function ga4MaisVistas(env){
+ const token=await ga4Token(env);
+ const r=await fetch('https://analyticsdata.googleapis.com/v1beta/properties/'+
+  env.GA4_PROPERTY_ID+':runReport',{method:'POST',
+  headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+  body:JSON.stringify({dateRanges:[{startDate:'7daysAgo',endDate:'today'}],
+   dimensions:[{name:'pagePath'}],metrics:[{name:'screenPageViews'}],
+   dimensionFilter:{filter:{fieldName:'pagePath',
+    stringFilter:{matchType:'BEGINS_WITH',value:'/noticias/'}}},
+   orderBys:[{metric:{metricName:'screenPageViews'},desc:true}],limit:50})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error('GA4 Data API: '+(d.error&&d.error.message||('HTTP '+r.status)));
+ return (d.rows||[]).map(row=>({
+  slug:String(row.dimensionValues[0].value).replace(/^\/noticias\//,'').replace(/\.html$/,''),
+  vistas:Number(row.metricValues[0].value)||0})).filter(x=>x.slug&&x.vistas>0)}
+async function atualizarMaisLidasGA4(env,autor){
+ const estado=await mlEstado(env);
+ if(estado.travada){
+  await mlRegistrarStatus(env,{resultado:'mantida',motivo:'lista manual travada no painel'});
+  return{ok:true,mantida:true,motivo:'lista manual travada no painel'}}
+ if(!estado.ga4Configurado){
+  await mlRegistrarStatus(env,{resultado:'mantida',motivo:'credencial do GA4 ainda não configurada'});
+  return{ok:true,mantida:true,motivo:'credencial do GA4 ainda não configurada'}}
+ let vistas;
+ try{vistas=await ga4MaisVistas(env)}
+ catch(e){await mlRegistrarStatus(env,{resultado:'mantida',motivo:String(e.message||e)});
+  return{ok:true,mantida:true,motivo:String(e.message||e)}}
+ const home=await getFile(env,'index.html');if(!home)throw new Error('index.html não encontrado');
+ const materias=parseMateriasHome(home);
+ const escolhidas=[];const vistos=new Set();
+ for(const v of vistas){
+  if(vistos.has(v.slug))continue;
+  const x=materias.find(m=>m.slug===v.slug);
+  if(!x)continue; // matéria fora da home atual: não entra sem título/data confiáveis
+  vistos.add(v.slug);escolhidas.push({...x,vistas:v.vistas});
+  if(escolhidas.length===ML_QTD)break}
+ if(escolhidas.length<ML_QTD){
+  const motivo='GA4 sem dados suficientes ('+escolhidas.length+' matérias com leitura em 7 dias)';
+  await mlRegistrarStatus(env,{resultado:'mantida',motivo});
+  return{ok:true,mantida:true,motivo}}
+ const atuais=parseMaisLidas(home).map(x=>x.slug);
+ if(JSON.stringify(atuais)===JSON.stringify(escolhidas.map(x=>x.slug))){
+  await mlRegistrarStatus(env,{resultado:'mantida',motivo:'ranking do GA4 igual ao atual',
+   ranking:escolhidas.map(x=>({slug:x.slug,vistas:x.vistas}))});
+  return{ok:true,mantida:true,motivo:'ranking do GA4 igual ao atual'}}
+ const nova=gravarMaisLidas(home,escolhidas,autor,'atualizadas pelo Google Analytics');
+ await commitFiles(env,[{path:'index.html',content:nova}],
+  'Painel ('+autor+'): mais lidas da semana pelo GA4 — 1ª: '+escolhidas[0].titulo);
+ await mlRegistrarStatus(env,{resultado:'atualizada',
+  ranking:escolhidas.map(x=>({slug:x.slug,vistas:x.vistas}))});
+ return{ok:true,atualizada:true,ranking:escolhidas.map(x=>({slug:x.slug,titulo:x.titulo,vistas:x.vistas}))}}
+async function tickMaisLidasMeiaNoite(env){
+ // Roda no tick das 00:00-00:04 (horário de Tambaú), uma vez por dia.
+ const dh=dataHoraSP(Date.now());
+ if(dh.hora>'00:04')return null;
+ if(env.AGENDADOS){
+  const ultimo=await env.AGENDADOS.get('mais-lidas:ultima-meia-noite');
+  if(ultimo===dh.data)return null;
+  await env.AGENDADOS.put('mais-lidas:ultima-meia-noite',dh.data)}
+ return atualizarMaisLidasGA4(env,'automático meia-noite')}
+
+
+// ===== São Paulo e Brasil (caixinha RSS: manual no painel + automático 2x/dia) =====
+// Bloco na home (abaixo das Últimas notícias, lista em 1 coluna só)
+// entre <!-- sao-paulo-e-brasil:inicio/fim -->: manchetes de
+// outros veículos, só título + resumo curto próprio + link + crédito +
+// horário. Nunca texto integral nem foto de terceiros.
+// Manual: lista de múltipla escolha das candidatas recentes dos feeds
+// (já ordenadas por proximidade de Tambaú, com cidade/distância à vista),
+// ordem e resumo editáveis, prévia, salvar em commit único. Alerta
+// INMET/Defesa Civil é manual (sem RSS confiável): entra no topo com
+// destaque, removível, com validade opcional que o automático respeita.
+// Automático: Cron Trigger existente (5 min) dispara às 00:00 e 12:00 de
+// Tambaú buscando os feeds do Worker (fora da VM, onde os feeds não abrem).
+// Fonte que falhar mantém os itens atuais dela; se tudo falhar ou faltar
+// manchete, mantém a caixinha como está e registra o motivo no KV
+// (sp-brasil:status) — nunca inventa manchete. Lista manual travada
+// (sp-brasil:travada) não é sobrescrita pelo automático.
+const SPB_FONTES=[
+ {chave:'agencia-brasil',nome:'Agência Brasil',qtd:3,
+  feed:'https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml'},
+ {chave:'g1-ribeirao-preto',nome:'G1 Ribeirão Preto',qtd:2,
+  feed:'https://g1.globo.com/rss/g1/sp/ribeirao-preto-franca/'},
+ {chave:'g1-sao-carlos',nome:'G1 São Carlos',qtd:2,
+  feed:'https://g1.globo.com/rss/g1/sp/sao-carlos-regiao/'}];
+const SPB_NOMES=[...SPB_FONTES.map(f=>f.nome),'INMET','Defesa Civil'];
+// Ordenação por proximidade de Tambaú (Wanderson, 18/12/2026): alerta
+// vigente no topo; depois da cidade mais próxima para a mais distante
+// (cidade detectada no título/resumo); empate ou sem cidade, mais
+// recentes primeiro. Sem cidade: regional no fim do grupo regional,
+// nacional por último — sem inventar localização. Distâncias aproximadas
+// por estrada, só critério de ordem. Espelho de DISTANCIAS em
+// atualizar-sao-paulo-brasil.py — manter iguais.
+const SPB_DISTANCIAS=[
+ ["Tambaú",0],["Santa Cruz das Palmeiras",28],["Casa Branca",32],["Santa Rita do Passa Quatro",38],
+ ["Santa Rita",38],["Porto Ferreira",48],["Vargem Grande do Sul",52],["Mococa",58],["Pirassununga",62],
+ ["Itobi",65],["Descalvado",68],["São José do Rio Pardo",72],["Aguaí",75],["Arceburgo",75],["Leme",78],
+ ["Cajuru",78],["Tapiratiba",80],["Analândia",85],["Divinolândia",85],["Santo Antônio do Jardim",85],
+ ["Santa Rosa de Viterbo",85],["São Carlos",85],["Araras",88],["Cravinhos",88],["Ribeirão Preto",90],
+ ["Guaranésia",90],["Caconde",95],["Espírito Santo do Pinhal",95],["Pinhal",95],["Monte Santo de Minas",95],
+ ["São Simão",95],["São João da Boa Vista",98],["Corumbataí",100],["Ibaté",100],["Luiz Antônio",100],
+ ["Dumont",105],["Itirapina",105],["Conchal",105],["Guaxupé",105],["Jardinópolis",110],["Andradas",110],
+ ["Itamogi",110],["Cordeirópolis",110],["Américo Brasiliense",115],["Brodósqui",115],["Rio Claro",115],
+ ["Sertãozinho",115],["Mogi Guaçu",115],["São Sebastião do Paraíso",120],["Araraquara",125],
+ ["Santa Gertrudes",125],["Mogi Mirim",125],["Ipeúna",130],["Limeira",135],["Pontal",135],["Batatais",135],
+ ["Sales Oliveira",135],["Engenheiro Coelho",135],["Itapira",135],["Poços de Caldas",135],
+ ["Artur Nogueira",140],["Matão",145],["Altinópolis",145],["Orlândia",145],["Pitangueiras",145],
+ ["São Pedro",145],["Guariba",150],["Cosmópolis",155],["Jaboticabal",155],["Morro Agudo",155],
+ ["Águas de São Pedro",155],["Charqueada",155],["Franca",165],["Holambra",165],["Monte Alto",165],
+ ["Piracicaba",165],["Jaguariúna",175],["São Joaquim da Barra",175],["Taquaritinga",175],["Campinas",190],
+ ["Bebedouro",195],["Ituverava",195],["Barretos",215],["Miguelópolis",215],["Olímpia",225],["Sorocaba",230],
+ ["Guaíra",235],["Colômbia",255],["São Paulo",270],["Osasco",275],["Guarulhos",285],["Santo André",285],
+ ["São Bernardo do Campo",290],["São José dos Campos",350],["Belo Horizonte",460],["Rio de Janeiro",520],
+ ["Curitiba",560],["Goiânia",660],["Brasília",720],["Campo Grande",780],["Florianópolis",820],
+ ["Porto Alegre",1120],["Cuiabá",1150],["Aracaju",1750],["Maceió",1950],["Recife",2250],
+ ["João Pessoa",2350],["Fortaleza",2600],["Teresina",2300],["São Luís",2600],["Belém",2900],
+ ["Porto Velho",2600],["Rio Branco",3300],["Manaus",3900],["Boa Vista",4600],["Macapá",3200]];
+const SPB_SEM_CIDADE={'G1 São Carlos':260,'G1 Ribeirão Preto':260,
+ 'Agência Brasil':5000};
+function spbNorm(t){return String(t||'').normalize('NFD')
+ .replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+const SPB_CIDADES=SPB_DISTANCIAS.map(([nome,km])=>[spbNorm(nome),nome,km])
+ .sort((a,b)=>b[0].length-a[0].length);
+function spbCidade(it){
+ const texto=' '+spbNorm((it.titulo||'')+' '+(it.resumo||''))+' ';
+ for(const[chave,nome,km]of SPB_CIDADES){
+  const re=new RegExp('(?<![a-z0-9])'+chave.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])');
+  if(re.test(texto))return{cidade:nome,distancia:km}}
+ return{cidade:null,distancia:null}}
+function spbInstante(it){
+ if(it.ts)return it.ts;
+ const m=String(it.horario||'').match(/^(\d{2})\/(\d{2})(?: · (\d{2})h(\d{2}))?/);
+ if(!m)return 0;
+ const ano=new Date().getFullYear();
+ let t=Date.UTC(ano,+m[2]-1,+m[1],+(m[3]||0),+(m[4]||0));
+ if(t>Date.now()+86400000)t=Date.UTC(ano-1,+m[2]-1,+m[1],+(m[3]||0),+(m[4]||0));
+ return t/1000}
+function spbAnotar(it){const c=spbCidade(it);it.cidade=c.cidade;
+ it.distancia=c.distancia;return it}
+function spbOrdenar(itens){
+ return itens.map(spbAnotar).slice().sort((a,b)=>{
+  const da=a.distancia!=null?a.distancia:(SPB_SEM_CIDADE[a.fonte]??5000);
+  const db=b.distancia!=null?b.distancia:(SPB_SEM_CIDADE[b.fonte]??5000);
+  return (a.alerta?0:1)-(b.alerta?0:1)||da-db||spbInstante(b)-spbInstante(a)})}
+function spbLimpar(texto,limite){
+ let t=decEnt(String(texto||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')
+  .replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim();
+ if(limite&&t.length>limite)t=t.slice(0,limite).replace(/\s+\S*$/,'').replace(/[,;:]+$/,'')+'…';
+ return t}
+function parseSpBrasil(home){
+ const bloco=home.match(/<!-- sao-paulo-e-brasil:inicio -->([\s\S]*?)<!-- sao-paulo-e-brasil:fim -->/);
+ if(!bloco)return[];
+ const itens=[];const re=/<li( class="alerta")?>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>(?:\s*<p>([\s\S]*?)<\/p>)?\s*<small>([\s\S]*?)<\/small>/g;
+ let m;while((m=re.exec(bloco[1]))){
+  const meta=decEnt(m[5]).split(' · ');
+  itens.push({alerta:!!m[1],link:decEnt(m[2]),titulo:decEnt(m[3]),
+   resumo:decEnt(m[4]||''),fonte:meta[0]||'',horario:meta.slice(1).join(' · ')})}
+ return itens}
+function gravarSpBrasil(home,itens,autor,origem){
+ const dh=dataHoraSP(Date.now());
+ const lis=itens.map(it=>{
+  const fonte=esc(it.fonte);
+  return `            <li${it.alerta?' class="alerta"':''}>
+              <a href="${esc(it.link)}" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','clique_sao_paulo_brasil',{fonte:'${fonte.replace(/'/g,"\\'")}'});">${esc(it.titulo)}</a>${it.resumo?`
+              <p>${esc(it.resumo)}</p>`:''}
+              <small>${fonte}${it.horario?' · '+esc(it.horario):''}</small>
+            </li>`}).join('\n');
+ const bloco=`<!-- sao-paulo-e-brasil:inicio -->
+      <section class="widget" id="sao-paulo-e-brasil">
+        <div class="cab"><span>São Paulo e Brasil</span></div>
+        <div class="conteudo">
+          <!-- caixinha ${origem} por ${autor} em ${dh.data} ${dh.hora} -->
+          <ul class="sp-brasil">
+${lis}
+          </ul>
+          <p class="fonte">Manchetes de outros veículos, com link para a matéria original. Atualizado em ${dh.data.slice(8,10)}/${dh.data.slice(5,7)} às ${dh.hora.replace(':','h')}.</p>
+        </div>
+      </section>
+      <!-- sao-paulo-e-brasil:fim -->`;
+ const nova=home.replace(/<!-- sao-paulo-e-brasil:inicio -->[\s\S]*?<!-- sao-paulo-e-brasil:fim -->/,bloco);
+ if(nova===home)throw new Error('Caixinha "São Paulo e Brasil" não encontrada na home.');
+ return nova}
+async function spbEstado(env){
+ let travada=false,status=null,alertaReg=null;
+ if(env.AGENDADOS){
+  travada=(await env.AGENDADOS.get('sp-brasil:travada'))==='sim';
+  const s=await env.AGENDADOS.get('sp-brasil:status');
+  if(s)try{status=JSON.parse(s)}catch(e){}
+  const a=await env.AGENDADOS.get('sp-brasil:alerta');
+  if(a)try{alertaReg=JSON.parse(a)}catch(e){}}
+ return{travada,status,alertaReg}}
+async function spbRegistrarStatus(env,st){
+ if(env.AGENDADOS)await env.AGENDADOS.put('sp-brasil:status',
+  JSON.stringify({...st,em:quandoSP(Date.now())}))}
+function spbHorarioFeed(pub){
+ const t=Date.parse(pub||'');if(!t)return'';
+ const dh=dataHoraSP(t);
+ return dh.data.slice(8,10)+'/'+dh.data.slice(5,7)+' · '+dh.hora.replace(':','h')}
+function parseFeedSpb(xml,fonte,limite){
+ const itens=[];const re=/<item>([\s\S]*?)<\/item>/g;let m;
+ const campo=(corpo,nome)=>{
+  const x=corpo.match(new RegExp('<'+nome+'>([\\s\\S]*?)</'+nome+'>'));
+  return x?x[1]:''};
+ while((m=re.exec(xml))&&itens.length<limite){
+  const titulo=spbLimpar(campo(m[1],'title'),180);
+  const link=spbLimpar(campo(m[1],'link'),500);
+  if(!titulo||!/^https?:\/\//.test(link))continue;
+  let resumo=spbLimpar(campo(m[1],'description'),140);
+  if(resumo.toLowerCase().startsWith(titulo.toLowerCase().slice(0,40)))resumo='';
+  const pub=Date.parse(campo(m[1],'pubDate')||'');
+  itens.push(spbAnotar({titulo,resumo,link,fonte:fonte.nome,
+   fonteChave:fonte.chave,horario:spbHorarioFeed(campo(m[1],'pubDate')),
+   ts:pub?Math.floor(pub/1000):0}))}
+ return itens}
+async function buscarFeedSpb(fonte,limite){
+ const r=await fetch(fonte.feed,{headers:{'User-Agent':
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
+  Accept:'application/rss+xml, application/xml, text/xml'},
+  signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ const itens=parseFeedSpb(await r.text(),fonte,limite);
+ if(!itens.length)throw new Error('feed sem itens');
+ return itens}
+async function candidatasSpb(){
+ const candidatas=[],falhas=[];
+ const resultados=await Promise.allSettled(SPB_FONTES.map(f=>buscarFeedSpb(f,10)));
+ resultados.forEach((r,i)=>{
+  if(r.status==='fulfilled')candidatas.push(...r.value);
+  else falhas.push({fonte:SPB_FONTES[i].nome,
+   erro:String(r.reason&&r.reason.message||r.reason)})});
+ return{candidatas:spbOrdenar(candidatas),falhas}}
+async function lerSpBrasil(env){
+ const home=await getFile(env,'index.html');if(!home)throw new Error('index.html não encontrado');
+ const atuais=parseSpBrasil(home).map(spbAnotar);
+ const{candidatas,falhas}=await candidatasSpb();
+ const estado=await spbEstado(env);
+ return json({ok:true,atuais,candidatas,falhas,
+  travada:estado.travada,status:estado.status,
+  alertaValidade:estado.alertaReg?estado.alertaReg.validade||null:null},200,env)}
+function validarItemSpb(it){
+ const titulo=spbLimpar(it&&it.titulo,200);
+ const link=String(it&&it.link||'').trim();
+ const fonte=String(it&&it.fonte||'').trim();
+ if(!titulo)throw new Error('Manchete sem título.');
+ if(!/^https?:\/\//.test(link))throw new Error('Link inválido: '+titulo);
+ if(!SPB_NOMES.includes(fonte))throw new Error('Fonte fora da lista definida: '+fonte);
+ return spbAnotar({titulo,link,fonte,resumo:spbLimpar(it.resumo,200),
+  horario:spbLimpar(it.horario,30),alerta:!!it.alerta,
+  ts:Number(it.ts)||0})}
+async function salvarSpBrasil(req,env,autor){
+ const{itens,alerta,travar}=await req.json();
+ if(!Array.isArray(itens)||itens.length<5||itens.length>8)
+  throw new Error('Escolha de 5 a 8 manchetes para a caixinha (sem contar o alerta).');
+ const escolhidas=itens.map(validarItemSpb).map(x=>({...x,alerta:false}));
+ if(new Set(escolhidas.map(x=>x.link)).size!==escolhidas.length)
+  throw new Error('A mesma manchete não pode entrar duas vezes.');
+ let alertaItem=null,validade=null;
+ if(alerta&&alerta.titulo){
+  alertaItem=validarItemSpb({...alerta,alerta:true});
+  validade=alerta.validade?Number(alerta.validade):null;
+  if(validade&&validade<Date.now())
+   throw new Error('A validade do alerta já passou. Ajuste ou remova o alerta.')}
+ const home=await getFile(env,'index.html');if(!home)throw new Error('index.html não encontrado');
+ const nova=gravarSpBrasil(home,[...(alertaItem?[alertaItem]:[]),...escolhidas],
+  autor,'escolhida no painel');
+ await commitFiles(env,[{path:'index.html',content:nova}],
+  'Painel ('+autor+'): São Paulo e Brasil — '+escolhidas.length+' manchetes escolhidas no painel');
+ if(env.AGENDADOS){
+  await env.AGENDADOS.put('sp-brasil:alerta',
+   JSON.stringify({alerta:alertaItem,validade}));
+  if(typeof travar==='boolean')
+   await env.AGENDADOS.put('sp-brasil:travada',travar?'sim':'nao')}
+ return json({ok:true,url:'https://tambauonline.com.br/',travada:!!travar},200,env)}
+async function travarSpBrasil(req,env){
+ const{travada}=await req.json();
+ if(!env.AGENDADOS)throw new Error('KV AGENDADOS não ativado.');
+ await env.AGENDADOS.put('sp-brasil:travada',travada?'sim':'nao');
+ return json({ok:true,travada:!!travada},200,env)}
+async function atualizarSpBrasilAuto(env,autor){
+ const estado=await spbEstado(env);
+ if(estado.travada){
+  await spbRegistrarStatus(env,{resultado:'mantida',motivo:'lista manual travada no painel'});
+  return{ok:true,mantida:true,motivo:'lista manual travada no painel'}}
+ const home=await getFile(env,'index.html');if(!home)throw new Error('index.html não encontrado');
+ const atuais=parseSpBrasil(home);
+ const porFonte={};const falhas=[];
+ for(const fonte of SPB_FONTES){
+  try{porFonte[fonte.chave]=(await buscarFeedSpb(fonte,fonte.qtd))
+   .map(x=>validarItemSpb(x))}
+  catch(e){
+   falhas.push(fonte.nome+' ('+String(e.message||e)+')');
+   porFonte[fonte.chave]=atuais.filter(x=>!x.alerta&&x.fonte===fonte.nome)
+    .slice(0,fonte.qtd)}}
+ const manchetes=spbOrdenar(SPB_FONTES.flatMap(f=>porFonte[f.chave]||[]));
+ if(falhas.length===SPB_FONTES.length||manchetes.length<5){
+  const motivo='feeds indisponíveis: '+(falhas.join(', ')||'manchetes insuficientes');
+  await spbRegistrarStatus(env,{resultado:'mantida',motivo});
+  return{ok:true,mantida:true,motivo}}
+ // Alerta: registro manual do painel manda; sem registro, mantém o da home.
+ let alertaItem=null;
+ if(estado.alertaReg){
+  if(estado.alertaReg.alerta&&
+     (!estado.alertaReg.validade||estado.alertaReg.validade>Date.now()))
+   alertaItem={...estado.alertaReg.alerta,alerta:true}}
+ else alertaItem=atuais.find(x=>x.alerta)||null;
+ const itens=[...(alertaItem?[alertaItem]:[]),...manchetes].slice(0,9);
+ const linksAtuais=atuais.map(x=>x.link),linksNovos=itens.map(x=>x.link);
+ if(JSON.stringify(linksAtuais)===JSON.stringify(linksNovos)){
+  await spbRegistrarStatus(env,{resultado:'mantida',
+   motivo:'manchetes dos feeds iguais às atuais'+(falhas.length?'; falhou: '+falhas.join(', '):'')});
+  return{ok:true,mantida:true,motivo:'manchetes dos feeds iguais às atuais'}}
+ const nova=gravarSpBrasil(home,itens,autor,'atualizada automaticamente');
+ await commitFiles(env,[{path:'index.html',content:nova}],
+  'Painel ('+autor+'): São Paulo e Brasil automática — '+manchetes.length+' manchetes'+
+  (falhas.length?' (mantidos itens de: '+falhas.join(', ')+')':''));
+ await spbRegistrarStatus(env,{resultado:'atualizada',
+  motivo:falhas.length?'mantidos itens anteriores de: '+falhas.join(', '):null,
+  manchetes:manchetes.map(x=>({fonte:x.fonte,titulo:x.titulo}))});
+ return{ok:true,atualizada:true,falhas,
+  manchetes:manchetes.map(x=>({fonte:x.fonte,titulo:x.titulo}))}}
+async function tickSpBrasil(env){
+ // Roda nos ticks das 00:00-00:04 e 12:00-12:04 (Tambaú), uma vez por horário.
+ const dh=dataHoraSP(Date.now());
+ const slot=dh.hora<='00:04'?'00':(dh.hora>='12:00'&&dh.hora<='12:04'?'12':null);
+ if(!slot)return null;
+ if(env.AGENDADOS){
+  const chave=dh.data+'-'+slot;
+  if(await env.AGENDADOS.get('sp-brasil:ultima-auto')===chave)return null;
+  await env.AGENDADOS.put('sp-brasil:ultima-auto',chave)}
+ return atualizarSpBrasilAuto(env,'automático '+(slot==='00'?'meia-noite':'meio-dia'))}
+
+// ===== Publicados: corrigir e tirar do ar =====
+function parseVagas(emp){
+ const m=emp.match(/var VAGAS=\[([\s\S]*?)\n\];/);
+ if(!m)throw new Error('Bloco VAGAS não encontrado em empregos.html');
+ try{return JSON.parse('['+m[1].replace(/,\s*$/,'')+']')}catch(e){
+  // formato antigo pode ter vírgula final entre itens; tenta item a item
+  const itens=[];const re=/\{[^{}]*\}/g;let x;
+  while((x=re.exec(m[1])))try{itens.push(JSON.parse(x[0]))}catch(_){}
+  return itens}}
+function gravarVagas(emp,lista){
+ const bloco='var VAGAS=[\n'+lista.map(v=>' '+JSON.stringify(v,null,1)).join(',\n')+(lista.length?',':'')+'\n];';
+ const novo=emp.replace(/var VAGAS=\[[\s\S]*?\n\];/,bloco);
+ if(novo===emp)throw new Error('Bloco VAGAS não encontrado em empregos.html');
+ return novo}
+async function listarPublicados(env){
+ const home=await getFile(env,'index.html');if(!home)throw new Error('index.html não encontrado');
+ const materias=parseMateriasHome(home)
+  .sort((a,b)=>b.data.localeCompare(a.data))
+  .map(m=>({slug:m.slug,titulo:m.titulo,editoria:m.editoriaNome,data:m.data,
+   foto:m.foto,url:'https://tambauonline.com.br/noticias/'+m.slug+'.html'}));
+ let vagas=[];
+ const emp=await getFile(env,'empregos.html');
+ if(emp)try{vagas=parseVagas(emp).map(v=>({cargo:v.cargo,empresa:v.empresa,data:v.data||''}))}catch(e){}
+ return json({ok:true,materias,vagas},200,env)}
+function trecho(html,inicio,fim){const i=html.indexOf(inicio);if(i<0)return null;
+ const j=html.indexOf(fim,i+inicio.length);return j<0?null:html.slice(i+inicio.length,j)}
+function textoPuro(html){return decEnt(String(html||'')
+ .replace(/<br\s*\/?>/gi,' ').replace(/<\/p>/gi,'\n\n'))}
+function parseArtigo(html,slug){
+ const titulo=decEnt((html.match(/<h1>([\s\S]*?)<\/h1>/)||[])[1]||'');
+ const editoria=decEnt((html.match(/<span class="etiqueta[^"]*">([^<]+)<\/span>/)||[])[1]||'Cidade');
+ const resumo=decEnt((html.match(/<p class="linha-fina">([\s\S]*?)<\/p>/)||[])[1]||'');
+ const data=((html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/)||[])[1])||'';
+ const heroM=html.match(/<figure>([\s\S]*?)<\/figure>/);
+ let hero=null;
+ if(heroM){const img=heroM[1].match(/<img[^>]*src="([^"]+)"[^>]*>/);
+  const cap=decEnt((heroM[1].match(/<figcaption>([\s\S]*?)<\/figcaption>/)||[])[1]||'');
+  const credM=cap.match(/Foto:\s*(.+?)\.?$/);
+  hero={src:img?img[1].replace(/^\.\.\//,''):'',
+   alt:decEnt(((img?img[0]:'').match(/alt="([^"]*)"/)||[])[1]||''),
+   legenda:credM?cap.slice(0,credM.index).trim():cap,
+   credito:credM?credM[1].trim():''}}
+ // corpo: do .texto até leia-tambem/compartilhar/fonte
+ let corpo=trecho(html,'<div class="texto">','</article>')||'';
+ corpo=corpo.split(/<!-- leia-tambem -->|<aside class="leia-tambem"|<div class="compartilhar"/)[0];
+ const fonteM=corpo.match(/<p class="fonte-materia">Fonte:\s*([\s\S]*?)<\/p>/);
+ const notaM=corpo.match(/<p class="nota-correcao">([\s\S]*?)<\/p>/);
+ corpo=corpo.replace(/<p class="fonte-materia">[\s\S]*?<\/p>/,'')
+            .replace(/<p class="nota-correcao">[\s\S]*?<\/p>/,'');
+ const blocos=[];const fotosCorpo=[];
+ const re=/<figure[^>]*>([\s\S]*?)<\/figure>|<h2[^>]*>([\s\S]*?)<\/h2>|<p[^>]*>([\s\S]*?)<\/p>/g;
+ let m,pos=0;
+ while((m=re.exec(corpo))){
+  if(m[1]!==undefined){const img=m[1].match(/<img[^>]*src="([^"]+)"[^>]*>/);
+   if(img){const cap=decEnt((m[1].match(/<figcaption>([\s\S]*?)<\/figcaption>/)||[])[1]||'');
+    const credM=cap.match(/Foto:\s*(.+?)\.?$/);
+    fotosCorpo.push({src:img[1].replace(/^\.\.\//,''),html:'<figure'+(m[0].match(/^<figure([^>]*)>/)[1]||'')+'>'+m[1]+'</figure>',
+     legenda:credM?cap.slice(0,credM.index).trim():cap,credito:credM?credM[1].trim():'',
+     posicao:pos})}}
+  else if(m[2]!==undefined){blocos.push('## '+textoPuro(m[2]));pos++}
+  else{const t=textoPuro(m[3]);if(t){blocos.push(t);pos++}}}
+ return{slug,titulo,editoria,resumo,data,hero,texto:blocos.join('\n\n'),
+  fonte:fonteM?decEnt(fonteM[1]).replace(/\.$/,''):'',
+  notaCorrecao:notaM?textoPuro(notaM[1]).replace(/^Nota de correção \([^)]*\):\s*/,''):'',
+  fotosCorpo:fotosCorpo.map(f=>({src:f.src,legenda:f.legenda,credito:f.credito,posicao:f.posicao}))}}
+async function abrirPublicado(req,env){
+ const{slug}=await req.json();
+ if(!/^[a-z0-9-]+$/.test(slug||''))throw new Error('Matéria inválida.');
+ const html=await getFile(env,'noticias/'+slug+'.html');
+ if(!html)throw new Error('Matéria não encontrada (já saiu do ar?).');
+ return json({ok:true,artigo:parseArtigo(html,slug)},200,env)}
+function trocar(html,re,novo,obrigatorio){
+ if(!re.test(html)){if(obrigatorio)throw new Error('Trecho não encontrado para corrigir: '+re);return html}
+ return html.replace(re,novo)}
+async function corrigirPublicado(req,env,autor){
+ const d=await req.json();const slug=d.slug;
+ if(!/^[a-z0-9-]+$/.test(slug||''))throw new Error('Matéria inválida.');
+ if(!d.titulo||!d.texto)throw new Error('Título e texto são obrigatórios.');
+ let html=await getFile(env,'noticias/'+slug+'.html');
+ if(!html)throw new Error('Matéria não encontrada (já saiu do ar?).');
+ const atual=parseArtigo(html,slug);
+ const files=[];const hoje=dataHoraSP(Date.now()).data;
+ const sufixo=Math.random().toString(36).slice(2,7);
+ let heroSrc=atual.hero?atual.hero.src:'';
+ // foto principal nova: nome único anti-cache + og nova
+ if(d.fotoHero){
+  const nome=slug+'-correcao-'+hoje+'-'+sufixo;
+  const w=d.fotoW||1280,h=d.fotoH||860;
+  files.push({path:'assets/'+nome+'.svg',content:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" href="data:image/jpeg;base64,${d.fotoHero}"/></svg>`});
+  heroSrc='assets/'+nome+'.svg';
+  if(d.fotoOg){const ogNome=slug+'-correcao-'+sufixo+'.jpg';
+   files.push({path:'assets/social/'+ogNome,base64:d.fotoOg});
+   const ogUrl='https://tambauonline.com.br/assets/social/'+ogNome;
+   html=html.replace(/(<meta property="og:image" content=")[^"]*(")/,'$1'+ogUrl+'$2')
+            .replace(/(<meta name="twitter:image" content=")[^"]*(")/,'$1'+ogUrl+'$2')
+            .replace(/("image"\s*:\s*\[\s*")[^"]*(")/,'$1'+ogUrl+'$2')
+            .replace(/("image"\s*:\s*")[^"]*(")/,'$1'+ogUrl+'$2')}}
+ // cabeçalho da matéria (slug e endereço NÃO mudam)
+ html=trocar(html,/<title>[\s\S]*?<\/title>/,'<title>'+esc(d.titulo)+' — Tambaú Online</title>',true);
+ html=trocar(html,/(<meta name="description" content=")[^"]*(")/,'$1'+esc(d.resumo||'')+'$2');
+ html=trocar(html,/(<meta property="og:title" content=")[^"]*(")/,'$1'+esc(d.titulo)+' — Tambaú Online$2');
+ html=trocar(html,/(<meta property="og:description" content=")[^"]*(")/,'$1'+esc(d.resumo||'')+'$2');
+ html=trocar(html,/("headline"\s*:\s*")[^"]*(")/,'$1'+esc(d.titulo).replace(/"/g,'\\"')+'$2');
+ html=trocar(html,/("description"\s*:\s*")[^"]*(")/,'$1'+esc(d.resumo||'').replace(/"/g,'\\"')+'$2');
+ html=trocar(html,/("articleSection"\s*:\s*")[^"]*(")/,'$1'+esc(d.editoria||atual.editoria)+'$2');
+ html=trocar(html,/(<span class="etiqueta[^"]*">)[^<]*(<\/span>)/,'$1'+esc(d.editoria||atual.editoria)+'$2');
+ html=trocar(html,/<h1>[\s\S]*?<\/h1>/,'<h1>'+esc(d.titulo)+'</h1>',true);
+ html=trocar(html,/<p class="linha-fina">[\s\S]*?<\/p>/,'<p class="linha-fina">'+esc(d.resumo||'')+'</p>');
+ html=trocar(html,/("dateModified"\s*:\s*")[^"]*(")/,'$1'+hoje+'T'+dataHoraSP(Date.now()).hora+':00-03:00$2');
+ // foto principal (figura) — troca src/legenda/crédito mantendo a estrutura
+ if(atual.hero||d.fotoHero){
+  const w=d.fotoW||1280,h=d.fotoH||860;
+  const fig=`<figure><img fetchpriority="high" width="${w}" height="${h}" src="../${heroSrc}" alt="${esc(d.fotoAlt||d.titulo)}"><figcaption>${esc(d.fotoLegenda||'')} Foto: ${esc(d.fotoCredito||'Tambaú Online')}.</figcaption></figure>`;
+  if(/<figure>[\s\S]*?<\/figure>/.test(html))html=html.replace(/<figure>[\s\S]*?<\/figure>/,fig);
+  else html=html.replace(/(<div class="meta">[\s\S]*?<\/div>)/,'$1\n    '+fig)}
+ // corpo: parágrafos novos + fotos mantidas (HTML original) + fotos novas
+ const manter=new Set(Array.isArray(d.manterFotosCorpo)?d.manterFotosCorpo:[]);
+ const figs=[];
+ for(const f of parseArtigo(html,slug).fotosCorpo){
+  if(!manter.has(f.src))continue;
+  const orig=(html.match(new RegExp('<figure[^>]*>(?:(?!</figure>)[\\s\\S])*?'+f.src.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:(?!</figure>)[\\s\\S])*?</figure>'))||[])[0];
+  if(orig)figs.push({posicao:f.posicao,html:orig})}
+ const novas=(Array.isArray(d.fotosCorpo)?d.fotosCorpo:[]).slice(0,12);
+ novas.forEach((f,i)=>{
+  const nome=slug+'-correcao-corpo'+(i+1)+'-'+sufixo;
+  const w=f.w||1280,h=f.h||860;
+  files.push({path:'assets/'+nome+'.svg',content:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" href="data:image/jpeg;base64,${f.b64}"/></svg>`});
+  figs.push({posicao:f.posicao,html:`<figure style="margin:20px 0"><img loading="lazy" width="${w}" height="${h}" src="../assets/${nome}.svg" alt="${esc(f.alt||d.titulo)}" style="width:100%;height:auto;border-radius:12px"><figcaption>${esc(f.legenda||'')} Foto: ${esc(f.credito||'Tambaú Online')}.</figcaption></figure>`})});
+ const blocos=d.texto.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean)
+  .map(p=>p.startsWith('## ')?'<h2 style="font-size:1.25rem;color:var(--navy);margin:22px 0 10px">'+esc(p.slice(3))+'</h2>':'<p>'+esc(p)+'</p>');
+ figs.sort((a,b)=>(b.posicao||0)-(a.posicao||0));
+ for(const f of figs){const i=Math.max(0,Math.min(blocos.length,Number(f.posicao)||blocos.length));
+  blocos.splice(i,0,f.html)}
+ if(d.notaCorrecao&&d.notaCorrecao.trim())
+  blocos.push('<p class="nota-correcao" style="border-left:4px solid var(--red);padding:10px 14px;background:#fdf2f2;font-size:.92rem"><strong>Nota de correção ('+dataBR(hoje)+'):</strong> '+esc(d.notaCorrecao.trim())+'</p>');
+ if(d.fonte)blocos.push('<p class="fonte-materia">Fonte: '+esc(d.fonte)+'.</p>');
+ const corpoNovo='\n        '+blocos.join('\n        ')+'\n    ';
+ const iTexto=html.indexOf('<div class="texto">');
+ if(iTexto<0)throw new Error('Corpo da matéria não encontrado para corrigir.');
+ const resto=html.slice(iTexto);
+ const fimM=resto.match(/<!-- leia-tambem -->|<aside class="leia-tambem"|<div class="compartilhar"|<\/article>/);
+ const fim=fimM?iTexto+fimM.index:html.length;
+ // fecha a div .texto se o trecho seguinte não for o fechamento dela
+ const depois=html.slice(fim);
+ html=html.slice(0,iTexto)+'<div class="texto">'+corpoNovo+
+  (depois.startsWith('</div>')?'':'</div>\n    ')+depois;
+ files.push({path:'noticias/'+slug+'.html',content:html});
+ // cards da home (destaque e/ou últimas) e página da editoria Especialistas
+ for(const pagina of['index.html','especialistas.html']){
+  const pag=await getFile(env,pagina);if(!pag||!pag.includes('data-materia="'+slug+'"')&&!pag.includes('noticias/'+slug+'.html'))continue;
+  let nova=pag;
+  nova=nova.replace(new RegExp('(<article[^>]*data-materia="'+slug+'"[^>]*>[\\s\\S]*?</article>)','g'),bloco=>{
+   let b=bloco;
+   b=b.replace(/(<h[13]><a[^>]*>)[\s\S]*?(<\/a><\/h[13]>)/,'$1'+esc(d.titulo)+'$2');
+   b=b.replace(/<p>[\s\S]*?<\/p>/,'<p>'+esc(d.resumo||'')+'</p>');
+   b=b.replace(/(<span class="etiqueta[^"]*">)[^<]*(<\/span>)/,'$1'+esc(d.editoria||atual.editoria)+'$2');
+   if(d.fotoHero)b=b.replace(/(<img[^>]*src=")[^"]*(")/,'$1'+heroSrc+'$2');
+   return b});
+  if(nova!==pag)files.push({path:pagina,content:nova})}
+ // sitemaps: lastmod e título da notícia
+ const sm=await getFile(env,'sitemap.xml');
+ if(sm&&sm.includes(slug))files.push({path:'sitemap.xml',content:sm.replace(
+  new RegExp('(<loc>https://tambauonline\\.com\\.br/noticias/'+slug+'\\.html</loc>\\s*<lastmod>)[^<]*(</lastmod>)'),
+  '$1'+hoje+'$2')});
+ const smn=await getFile(env,'sitemap-noticias.xml');
+ if(smn&&smn.includes(slug))files.push({path:'sitemap-noticias.xml',content:smn.replace(
+  new RegExp('(<loc>https://tambauonline\\.com\\.br/noticias/'+slug+'\\.html</loc>[\\s\\S]*?<news:title>)[\\s\\S]*?(</news:title>)'),
+  '$1'+esc(d.titulo)+'$2')});
+ await commitFiles(env,files,'Painel ('+autor+'): correção — '+d.titulo+' ('+slug+')');
+ return json({ok:true,url:'https://tambauonline.com.br/noticias/'+slug+'.html',slug},200,env)}
+async function tirarDoAr(req,env,autor){
+ const{slug}=await req.json();
+ if(!/^[a-z0-9-]+$/.test(slug||''))throw new Error('Matéria inválida.');
+ const html=await getFile(env,'noticias/'+slug+'.html');
+ if(!html)throw new Error('Matéria não encontrada (já saiu do ar?).');
+ const titulo=parseArtigo(html,slug).titulo;
+ const files=[{path:'noticias/'+slug+'.html',delete:true}];
+ let eraDestaque=false;
+ for(const pagina of['index.html','especialistas.html']){
+  const pag=await getFile(env,pagina);if(!pag)continue;
+  if(pagina==='index.html'&&new RegExp('data-materia="'+slug+'"[^>]*data-posicao="(principal|secundaria)"').test(pag))
+   eraDestaque=true;
+  const nova=pag.replace(new RegExp('\\s*<article[^>]*data-materia="'+slug+'"[^>]*>[\\s\\S]*?</article>','g'),'');
+  if(nova!==pag)files.push({path:pagina,content:nova})}
+ for(const smNome of['sitemap.xml','sitemap-noticias.xml']){
+  const sm=await getFile(env,smNome);if(!sm||!sm.includes(slug))continue;
+  const nova=sm.replace(new RegExp('\\s*<url>\\s*<loc>https://tambauonline\\.com\\.br/noticias/'+slug+'\\.html</loc>[\\s\\S]*?</url>'),'');
+  if(nova!==sm)files.push({path:smNome,content:nova})}
+ await commitFiles(env,files,'Painel ('+autor+'): tirou do ar — '+titulo+' ('+slug+')');
+ return json({ok:true,titulo,eraDestaque},200,env)}
+async function removerVaga(req,env,autor){
+ const{cargo,empresa,data}=await req.json();
+ const emp=await getFile(env,'empregos.html');if(!emp)throw new Error('empregos.html não encontrado');
+ const lista=parseVagas(emp);
+ const nova=lista.filter(v=>!(v.cargo===cargo&&v.empresa===empresa&&(!data||v.data===data)));
+ if(nova.length===lista.length)throw new Error('Vaga não encontrada (já removida?).');
+ await commitFiles(env,[{path:'empregos.html',content:gravarVagas(emp,nova)}],
+  'Painel ('+autor+'): tirou do ar vaga '+cargo+' ('+empresa+')');
+ return json({ok:true},200,env)}
+
+
+// ===== Agendamento (fila no KV, fora da branch pública) =====
+function tituloItem(d){return d.tipo==='vaga'?('Vaga: '+d.cargo+' ('+d.empresa+')'):d.tipo==='evento'?('Evento: '+d.titulo):d.titulo}
+function quandoSP(ts){return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',
+ day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(ts))}
+function dataHoraSP(ts){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',
+ year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+ .formatToParts(new Date(ts)).reduce((o,x)=>(o[x.type]=x.value,o),{});
+ return{data:p.year+'-'+p.month+'-'+p.day,hora:(p.hour==='24'?'00':p.hour)+':'+p.minute}}
+async function agendar(req,env,autor){
+ if(!env.AGENDADOS)throw new Error('Fila de agendados não ativada (KV AGENDADOS). Avise a Berta.');
+ const d=await req.json();const quando=Number(d.agendarPara);
+ if(!quando||quando<Date.now()+60*1000)throw new Error('Escolha uma data e hora futuras para agendar.');
+ const payload={...d};delete payload.agendarPara;
+ const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),quando,autor,
+  tipo:payload.tipo,titulo:tituloItem(payload),payload,status:'agendado',tentativas:0,
+  ultimoErro:null,criadoEm:Date.now()};
+ const valor=JSON.stringify(item);
+ if(valor.length>20*1024*1024)throw new Error('Conteúdo grande demais para agendar (fotos). Reduza as fotos ou publique agora.');
+ await env.AGENDADOS.put('agendado:'+quando+':'+item.id,valor);
+ return json({ok:true,id:item.id,quando,quandoBR:quandoSP(quando)},200,env)}
+async function listarItens(env){
+ if(!env.AGENDADOS)return[];
+ const lista=await env.AGENDADOS.list({prefix:'agendado:'});const itens=[];
+ for(const k of lista.keys){const v=await env.AGENDADOS.get(k.name);
+  if(v)try{itens.push({chave:k.name,...JSON.parse(v)})}catch(e){}}
+ return itens.sort((a,b)=>a.quando-b.quando)}
+async function listarAgendados(env){
+ const itens=await listarItens(env);
+ return json({ok:true,itens:itens.map(i=>({id:i.id,quando:i.quando,quandoBR:quandoSP(i.quando),
+  tipo:i.tipo,titulo:i.titulo,autor:i.autor,status:i.status,tentativas:i.tentativas,
+  ultimoErro:i.ultimoErro}))},200,env)}
+async function acharItem(env,id){const itens=await listarItens(env);return itens.find(i=>i.id===id)}
+async function cancelarAgendado(req,env){
+ const{id}=await req.json();const item=await acharItem(env,id);
+ if(!item)throw new Error('Agendamento não encontrado (já publicado ou cancelado).');
+ await env.AGENDADOS.delete(item.chave);
+ return json({ok:true},200,env)}
+async function jaPublicado(env,item){
+ if(item.payload.tipo==='evento'){const pag=await getFile(env,'eventos.html');
+  if(!pag)return false;
+  try{return parseEventos(pag).some(e=>e.titulo===item.payload.titulo&&e.inicio===item.payload.inicio)}catch(e){return false}}
+ if(item.payload.tipo==='vaga'){const emp=await getFile(env,'empregos.html');
+  return!!(emp&&emp.includes('"cargo": '+JSON.stringify(item.payload.cargo))&&emp.includes('"empresa": '+JSON.stringify(item.payload.empresa)))}
+ const slug=slugify(item.payload.titulo);
+ return!!(await getFile(env,'noticias/'+slug+'.html'))}
+async function executarItem(env,item){
+ // Reivindica o item (evita publicar duas vezes em ticks simultâneos)
+ item.status='publicando';item.reivindicadoEm=Date.now();item.tentativas=(item.tentativas||0)+1;
+ await env.AGENDADOS.put(item.chave,JSON.stringify({...item,chave:undefined}));
+ try{
+  if(await jaPublicado(env,item)){await env.AGENDADOS.delete(item.chave);return{ok:true,jaEstava:true}}
+  const dh=dataHoraSP(item.quando);
+  const d={...item.payload,data:dh.data,hora:dh.hora};
+  const out=await publicarDados(env,d,item.autor+' (agendado para '+quandoSP(item.quando)+')');
+  await env.AGENDADOS.delete(item.chave);
+  return{ok:true,url:out.url}
+ }catch(e){
+  item.status='erro';item.ultimoErro=String(e.message||e).slice(0,300);
+  await env.AGENDADOS.put(item.chave,JSON.stringify({...item,chave:undefined}));
+  return{ok:false,erro:item.ultimoErro}}}
+async function publicarAgendadoAgora(req,env){
+ const{id}=await req.json();const item=await acharItem(env,id);
+ if(!item)throw new Error('Agendamento não encontrado (já publicado ou cancelado).');
+ const out=await executarItem(env,item);
+ if(!out.ok)throw new Error('Falha ao publicar: '+out.erro+' (continua na fila)');
+ return json({ok:true,url:out.url},200,env)}
+async function tickAgendados(env){
+ const itens=await listarItens(env);const agora=Date.now();let publicados=0;
+ for(const item of itens){
+  if(item.quando>agora)continue;
+  if(item.status==='publicando'&&agora-(item.reivindicadoEm||0)<10*60*1000)continue;
+  const out=await executarItem(env,item);if(out.ok)publicados++}
+ return publicados}
+
+async function ibovespa(env){
+ // Proxy público da cotação do Ibovespa (Yahoo Finance não libera CORS p/ o navegador).
+ // Sem login e sem segredo: só repassa pontos, variação e horário, com cache curto no KV.
+ const cacheKey='ibovespa:cache';
+ try{
+  if(env.AGENDADOS){const c=await env.AGENDADOS.get(cacheKey,'json');
+   if(c&&Date.now()-c.em<5*60*1000)return json(c.dados,200,env)}
+  const r=await fetch('https://query1.finance.yahoo.com/v8/finance/chart/%5EBVSP?interval=1d&range=1d',
+   {headers:{'User-Agent':'Mozilla/5.0 tambau-admin'}});
+  if(!r.ok)throw new Error('Yahoo '+r.status);
+  const m=(await r.json())?.chart?.result?.[0]?.meta;
+  if(!m||m.regularMarketPrice==null)throw new Error('sem cotação');
+  const reg=m.currentTradingPeriod?.regular, agoraS=Date.now()/1000;
+  const dados={ok:true,pontos:m.regularMarketPrice,variacaoPct:m.regularMarketChangePercent,
+   horario:m.regularMarketTime,aberto:!!(reg&&agoraS>=reg.start&&agoraS<=reg.end),fonte:'Yahoo Finance'};
+  if(env.AGENDADOS)await env.AGENDADOS.put(cacheKey,JSON.stringify({em:Date.now(),dados}),{expirationTtl:3600});
+  return json(dados,200,env);
+ }catch(e){return json({erro:'Ibovespa indisponível: '+String(e.message||e)},502,env)}}
+export default{async scheduled(event,env,ctx){ctx.waitUntil((async()=>{await tickAgendados(env);await tickMaisLidasMeiaNoite(env);await tickSpBrasil(env)})())},
+ async fetch(req,env){
+ if(req.method==='OPTIONS')return json({},200,env);
+ const url=new URL(req.url);
+ try{
+  if(url.pathname==='/ibovespa'&&req.method==='GET')return await ibovespa(env);
+  if(url.pathname==='/login'&&req.method==='POST')return await login(req,env);
+  if(req.method==='POST'&&['/publicar','/agendar','/agendados','/agendados/cancelar','/agendados/publicar','/eventos','/eventos/remover','/destaques','/destaques/salvar','/mais-lidas','/mais-lidas/salvar','/mais-lidas/travar','/mais-lidas/ga4','/sp-brasil','/sp-brasil/salvar','/sp-brasil/travar','/sp-brasil/atualizar','/publicados','/publicados/abrir','/publicados/corrigir','/publicados/tirar','/publicados/vaga-remover'].includes(url.pathname)){
+   const autor=await auth(req,env);
+   if(!autor)return json({erro:'Sessão expirada. Entre de novo.'},401,env);
+   if(url.pathname==='/publicar')return json({ok:true,...await publicarDados(env,await req.json(),autor)},200,env);
+   if(url.pathname==='/agendar')return await agendar(req,env,autor);
+   if(url.pathname==='/agendados')return await listarAgendados(env);
+   if(url.pathname==='/agendados/cancelar')return await cancelarAgendado(req,env);
+   if(url.pathname==='/agendados/publicar')return await publicarAgendadoAgora(req,env);
+   if(url.pathname==='/eventos')return await listarEventos(env);
+   if(url.pathname==='/eventos/remover')return await removerEvento(req,env,autor);
+   if(url.pathname==='/destaques')return await lerDestaques(env);
+   if(url.pathname==='/destaques/salvar')return await salvarDestaques(req,env,autor);
+   if(url.pathname==='/mais-lidas')return await lerMaisLidas(env);
+   if(url.pathname==='/mais-lidas/salvar')return await salvarMaisLidas(req,env,autor);
+   if(url.pathname==='/mais-lidas/travar')return await travarMaisLidas(req,env);
+   if(url.pathname==='/mais-lidas/ga4')return json({ok:true,...await atualizarMaisLidasGA4(env,autor)},200,env);
+   if(url.pathname==='/sp-brasil')return await lerSpBrasil(env);
+   if(url.pathname==='/sp-brasil/salvar')return await salvarSpBrasil(req,env,autor);
+   if(url.pathname==='/sp-brasil/travar')return await travarSpBrasil(req,env);
+   if(url.pathname==='/sp-brasil/atualizar')return json({ok:true,...await atualizarSpBrasilAuto(env,autor)},200,env);
+   if(url.pathname==='/publicados')return await listarPublicados(env);
+   if(url.pathname==='/publicados/abrir')return await abrirPublicado(req,env);
+   if(url.pathname==='/publicados/corrigir')return await corrigirPublicado(req,env,autor);
+   if(url.pathname==='/publicados/tirar')return await tirarDoAr(req,env,autor);
+   if(url.pathname==='/publicados/vaga-remover')return await removerVaga(req,env,autor)}
+  return json({erro:'Não encontrado'},404,env);
+ }catch(e){return json({erro:String(e.message||e)},500,env)}}};
