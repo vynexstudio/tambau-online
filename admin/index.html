@@ -328,7 +328,7 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
 </main>
 <script>
 // URL do Worker de autenticação/publicação (preenchida no deploy)
-const WORKER_URL = "https://tambau-admin.wcbastos.workers.dev";
+const WORKER_URL = "https://tambau-admin.wc-bastos.workers.dev";
 let token = sessionStorage.getItem('tambau_token') || '';
 const $=s=>document.querySelector(s);
 function msg(el,html,cls){el.innerHTML=html?`<div class="${cls||'aviso'}">${html}</div>`:''}
