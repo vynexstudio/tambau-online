@@ -62,6 +62,26 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
 .prev-home .menor h3{font-family:'Archivo',sans-serif;color:var(--navy);font-size:1rem;line-height:1.3}
 .prev-home .etq{display:inline-block;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-bottom:6px}
 .prev-home .menor .etq{background:#1d5fc4}
+.spb-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff}
+.spb-item label{display:flex;gap:10px;align-items:flex-start;margin:0;cursor:pointer}
+.spb-item input[type=checkbox]{width:auto;margin-top:4px;flex:none}
+.spb-item .tit{font-weight:700;color:var(--navy);line-height:1.35}
+.spb-item .meta-fonte{color:var(--muted);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.spb-sel{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fbfcfe}
+.spb-sel .cab-sel{display:flex;gap:8px;align-items:flex-start}
+.spb-sel .ordem{display:flex;flex-direction:column;gap:4px;flex:none}
+.spb-sel .ordem button{width:38px;height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;font-weight:900;color:var(--navy);cursor:pointer}
+.spb-sel textarea{min-height:56px;margin-top:8px}
+.prev-spb{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px;background:#fff}
+.prev-spb .cab{background:var(--navy);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.05em;padding:12px 16px}
+.prev-spb ul{list-style:none;padding:4px 16px}
+.prev-spb li{padding:10px 0;border-bottom:1px solid var(--line)}
+.prev-spb li:last-child{border-bottom:none}
+.prev-spb li.alerta{border-left:5px solid #f5a623;background:#fff8ec;border-radius:8px;padding:12px 14px;margin:8px 0}
+.prev-spb a{font-weight:700;font-size:.94rem;color:var(--navy);line-height:1.35}
+.prev-spb p{color:var(--muted);font-size:.86rem;margin-top:3px}
+.prev-spb small{display:block;color:#8fa1b5;font-size:.74rem;margin-top:4px;text-transform:uppercase;letter-spacing:.03em;font-weight:700}
+.prev-spb .rodape{color:#8fa1b5;font-size:.72rem;padding:0 16px 14px}
 </style>
 </head>
 <body>
@@ -84,6 +104,7 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <button data-aba="evento">Eventos</button>
       <button data-aba="destaques">Destaques</button>
       <button data-aba="mais-lidas">Mais lidas</button>
+      <button data-aba="sp-brasil">SP e Brasil</button>
       <button data-aba="publicados">Publicados</button>
     </div>
 
@@ -215,6 +236,33 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <button type="button" class="btn secundario" id="ml-atualizar">Recarregar do site</button>
     </section>
 
+
+    <section id="tela-sp-brasil" class="card" hidden>
+      <h1>São Paulo e Brasil</h1>
+      <p class="sub">Manchetes de outros veículos na lateral da home: só título, resumo curto, link para a matéria original e crédito da fonte. Marque de 5 a 8 na lista, ordene e ajuste o resumo de cada uma.</p>
+      <div class="aviso" id="spb-aviso">A caixinha se atualiza sozinha <b>2x por dia</b> (meia-noite e meio-dia) pelos feeds da Agência Brasil, do G1 Ribeirão Preto e do G1 São Carlos. Salvar aqui vale na hora, mas o automático pode sobrescrever no próximo horário. Para manter a sua escolha, marque <b>"travar lista manual"</b> ao salvar.</div>
+      <div id="spb-status"><p class="sub">Carregando…</p></div>
+      <h1 style="font-size:1.1rem;margin-top:22px">Alerta no topo (opcional)</h1>
+      <p class="sub">Alerta vigente do INMET ou da Defesa Civil entra destacado no topo. Sem alerta, deixe o título vazio ou toque em remover.</p>
+      <label>Fonte do alerta</label>
+      <select id="spb-alerta-fonte"><option>INMET</option><option>Defesa Civil</option></select>
+      <label>Título do alerta</label><input id="spb-alerta-titulo" placeholder="Ex.: INMET mantém alerta de tempestade para São Paulo">
+      <label>Resumo do alerta</label><textarea id="spb-alerta-resumo" style="min-height:60px"></textarea>
+      <label>Link do alerta</label><input id="spb-alerta-link" placeholder="https://avisos.inmet.gov.br/">
+      <label>Vale até (opcional, some sozinho depois)</label><input id="spb-alerta-validade" type="datetime-local">
+      <button type="button" class="btn secundario" id="spb-alerta-remover">Remover alerta</button>
+      <h1 style="font-size:1.1rem;margin-top:26px">Manchetes candidatas</h1>
+      <p class="sub">As atuais da caixinha já vêm marcadas. Marque e desmarque à vontade; a ordem e o resumo se ajustam logo abaixo.</p>
+      <div id="spb-candidatas"><p class="sub">Carregando…</p></div>
+      <h1 style="font-size:1.1rem;margin-top:26px">Escolhidas, na ordem da caixinha</h1>
+      <div id="spb-escolhidas"></div>
+      <div id="spb-previa"></div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="spb-travar" style="width:auto"> Travar lista manual (o automático 2x/dia não sobrescreve)</label>
+      <button type="button" class="btn vermelho" id="spb-salvar">Salvar caixinha</button>
+      <button type="button" class="btn secundario" id="spb-auto">Atualizar agora pelos feeds</button>
+      <button type="button" class="btn secundario" id="spb-atualizar">Recarregar candidatas</button>
+    </section>
+
     <section id="tela-publicados" class="card" hidden>
       <h1>Publicados</h1>
       <p class="sub">Matérias e notas recentes do site. <b>Corrigir</b> mantém o mesmo endereço (o link já compartilhado continua valendo). <b>Tirar do ar</b> remove a página, o card da home e os sitemaps.</p>
@@ -290,10 +338,12 @@ document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>{
  ['materia','vaga','luto','evento'].forEach(a=>$('#form-'+a).hidden=a!==b.dataset.aba);
  $('#tela-destaques').hidden=b.dataset.aba!=='destaques';
  $('#tela-mais-lidas').hidden=b.dataset.aba!=='mais-lidas';
+ $('#tela-sp-brasil').hidden=b.dataset.aba!=='sp-brasil';
  $('#tela-publicados').hidden=b.dataset.aba!=='publicados';
  if(b.dataset.aba==='evento')carregarEventos();
  if(b.dataset.aba==='destaques')carregarDestaques();
  if(b.dataset.aba==='mais-lidas')carregarMaisLidas();
+ if(b.dataset.aba==='sp-brasil')carregarSpBrasil();
  if(b.dataset.aba==='publicados')carregarPublicados();
  $('#previa-box').hidden=true;msg($('#painel-msg'),'');});
 function redimensionar(file,largura,altura){
@@ -764,6 +814,130 @@ $('#ml-ga4').onclick=async()=>{
 $('#ml-atualizar').onclick=carregarMaisLidas;
 
 
+
+
+// ===== São Paulo e Brasil (caixinha RSS manual + automático 2x/dia) =====
+let spbItens=[],spbOrdem=[]; // spbItens: candidatas+atuais; spbOrdem: links escolhidos, na ordem
+function spbItem(link){return spbItens.find(x=>x.link===link)}
+async function carregarSpBrasil(){
+ const box=$('#spb-candidatas');if(!token)return;
+ box.innerHTML='<p class="sub">Buscando manchetes dos feeds…</p>';
+ try{const out=await api('/sp-brasil');
+  const atuais=out.atuais||[],alerta=atuais.find(x=>x.alerta);
+  const manchetesAtuais=atuais.filter(x=>!x.alerta);
+  // candidatas dos feeds + atuais que não vieram nos feeds (continuam escolhíveis)
+  spbItens=(out.candidatas||[]).slice();
+  manchetesAtuais.forEach(a=>{
+   const ex=spbItem(a.link);
+   if(ex){ex.resumo=a.resumo;ex.horario=a.horario;ex.atual=true}
+   else spbItens.push({...a,atual:true})});
+  spbOrdem=manchetesAtuais.map(x=>x.link).filter(l=>spbItem(l));
+  $('#spb-travar').checked=!!out.travada;
+  $('#spb-alerta-fonte').value=alerta?alerta.fonte:'INMET';
+  $('#spb-alerta-titulo').value=alerta?alerta.titulo:'';
+  $('#spb-alerta-resumo').value=alerta?alerta.resumo:'';
+  $('#spb-alerta-link').value=alerta?alerta.link:'';
+  $('#spb-alerta-validade').value=out.alertaValidade
+   ?new Date(out.alertaValidade-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+  const st=out.status;
+  $('#spb-status').innerHTML='<div class="aviso">'+
+   (out.travada?'<b>Lista manual travada:</b> o automático 2x/dia não sobrescreve. '
+    :'Automático ligado: meia-noite e meio-dia pelos feeds. ')+
+   ((out.falhas&&out.falhas.length)
+    ?'Agora não consegui ler: '+out.falhas.map(f=>escHtml(f.fonte)).join(', ')+
+     ' — as manchetes atuais dessa fonte continuam na lista para você manter. ':'')+
+   (st?'<br>Última atualização automática: '+escHtml(st.em||'')+' — '+
+     (st.resultado==='atualizada'?'caixinha atualizada pelos feeds.'
+      :'caixinha mantida ('+escHtml(st.motivo||'')+').'):'')+
+   '</div>';
+  renderSpbCandidatas();renderSpbEscolhidas();
+ }catch(e){box.innerHTML='<p class="sub">Não consegui carregar a caixinha ('+e.message+').</p>'}}
+function renderSpbCandidatas(){
+ const box=$('#spb-candidatas');
+ const fontes=[...new Set(spbItens.map(x=>x.fonte))];
+ box.innerHTML=fontes.map(fonte=>`<label style="margin-top:18px">${escHtml(fonte)}</label>`+
+  spbItens.filter(x=>x.fonte===fonte).map(x=>`<div class="spb-item">
+   <label><input type="checkbox" data-spb-check="${escHtml(x.link)}"${spbOrdem.includes(x.link)?' checked':''}>
+   <span><span class="tit">${escHtml(x.titulo)}</span>
+   <span class="meta-fonte" style="display:block">${escHtml(x.fonte)}${x.horario?' · '+escHtml(x.horario):''}${x.atual?' · já está na caixinha':''}</span>
+   </span></label></div>`).join('')).join('');
+ box.querySelectorAll('[data-spb-check]').forEach(c=>c.onchange=()=>{
+  if(c.checked){if(spbOrdem.length>=8){c.checked=false;
+    msg($('#painel-msg'),'A caixinha leva no máximo 8 manchetes. Desmarque uma antes.','erro');return}
+   spbOrdem.push(c.dataset.spbCheck)}
+  else spbOrdem=spbOrdem.filter(l=>l!==c.dataset.spbCheck);
+  renderSpbEscolhidas()})}
+function spbAlertaAtual(){
+ const titulo=$('#spb-alerta-titulo').value.trim();
+ if(!titulo)return null;
+ return{alerta:true,fonte:$('#spb-alerta-fonte').value,titulo,
+  resumo:$('#spb-alerta-resumo').value.trim(),
+  link:$('#spb-alerta-link').value.trim()||'https://avisos.inmet.gov.br/',
+  horario:''}}
+function renderSpbEscolhidas(){
+ const box=$('#spb-escolhidas');
+ if(!spbOrdem.length){box.innerHTML='<div class="aviso">Nenhuma manchete marcada. Escolha de 5 a 8 na lista acima.</div>'}
+ else box.innerHTML=spbOrdem.map((link,i)=>{const x=spbItem(link);return `<div class="spb-sel">
+  <div class="cab-sel"><div class="ordem">
+   <button type="button" data-spb-sobe="${i}"${i===0?' disabled':''} aria-label="Subir">↑</button>
+   <button type="button" data-spb-desce="${i}"${i===spbOrdem.length-1?' disabled':''} aria-label="Descer">↓</button></div>
+  <div><div style="font-weight:700;color:var(--navy);line-height:1.35">${i+1}. ${escHtml(x.titulo)}</div>
+  <small class="dica">${escHtml(x.fonte)}${x.horario?' · '+escHtml(x.horario):''}</small></div></div>
+  <label style="margin-top:8px">Resumo curto</label>
+  <textarea data-spb-resumo="${escHtml(link)}" maxlength="200">${escHtml(x.resumo||'')}</textarea>
+ </div>`}).join('');
+ box.querySelectorAll('[data-spb-sobe]').forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.spbSobe);[spbOrdem[i-1],spbOrdem[i]]=[spbOrdem[i],spbOrdem[i-1]];
+  renderSpbEscolhidas()});
+ box.querySelectorAll('[data-spb-desce]').forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.spbDesce);[spbOrdem[i+1],spbOrdem[i]]=[spbOrdem[i],spbOrdem[i+1]];
+  renderSpbEscolhidas()});
+ box.querySelectorAll('[data-spb-resumo]').forEach(t=>t.oninput=()=>{
+  const x=spbItem(t.dataset.spbResumo);if(x)x.resumo=t.value;previaSpBrasil()});
+ previaSpBrasil()}
+function previaSpBrasil(){
+ const box=$('#spb-previa');const alerta=spbAlertaAtual();
+ const itens=[...(alerta?[alerta]:[]),...spbOrdem.map(spbItem).filter(Boolean)];
+ if(!itens.length){box.innerHTML='';return}
+ box.innerHTML=`<label>Prévia da caixinha</label><div class="prev-spb">
+  <div class="cab">São Paulo e Brasil</div><ul>
+  ${itens.map(x=>`<li${x.alerta?' class="alerta"':''}><a href="${escHtml(x.link)}" target="_blank" rel="noopener">${escHtml(x.titulo)}</a>
+   ${x.resumo?`<p>${escHtml(x.resumo)}</p>`:''}
+   <small>${escHtml(x.fonte)}${x.horario?' · '+escHtml(x.horario):''}</small></li>`).join('')}
+  </ul><p class="rodape">Manchetes de outros veículos, com link para a matéria original.</p></div>`}
+['spb-alerta-titulo','spb-alerta-resumo','spb-alerta-link','spb-alerta-fonte'].forEach(id=>
+ document.getElementById(id).addEventListener('input',previaSpBrasil));
+$('#spb-alerta-remover').onclick=()=>{
+ $('#spb-alerta-titulo').value='';$('#spb-alerta-resumo').value='';
+ $('#spb-alerta-link').value='';$('#spb-alerta-validade').value='';previaSpBrasil();
+ msg($('#painel-msg'),'Alerta removido da prévia. Salve a caixinha para valer no site.','aviso')};
+$('#spb-salvar').onclick=async()=>{
+ if(spbOrdem.length<5||spbOrdem.length>8){
+  msg($('#painel-msg'),'Escolha de 5 a 8 manchetes (marcadas agora: '+spbOrdem.length+').','erro');return}
+ if(!confirm('Salvar esta caixinha na home agora?'))return;
+ const b=$('#spb-salvar');b.disabled=true;b.textContent='Salvando…';
+ try{const alerta=spbAlertaAtual();
+  const validade=$('#spb-alerta-validade').value
+   ?new Date($('#spb-alerta-validade').value).getTime():null;
+  const out=await api('/sp-brasil/salvar',{
+   itens:spbOrdem.map(l=>{const x=spbItem(l);
+    return{titulo:x.titulo,resumo:x.resumo||'',link:x.link,fonte:x.fonte,horario:x.horario||''}}),
+   alerta:alerta?{...alerta,validade}:null,
+   travar:$('#spb-travar').checked});
+  msg($('#painel-msg'),`Caixinha salva${out.travada?' e travada contra o automático':''}! <a href="${out.url}" target="_blank"><b>Abrir a home</b></a> (pode levar 1-2 min).`,'ok');
+  carregarSpBrasil()}
+ catch(e){msg($('#painel-msg'),e.message,'erro')}
+ b.disabled=false;b.textContent='Salvar caixinha'};
+$('#spb-auto').onclick=async()=>{
+ const b=$('#spb-auto');b.disabled=true;b.textContent='Buscando os feeds…';
+ try{const out=await api('/sp-brasil/atualizar');
+  msg($('#painel-msg'),out.atualizada
+   ?'Caixinha atualizada pelos feeds: '+out.manchetes.map(x=>escHtml(x.fonte)+' — '+escHtml(x.titulo)).join(' · ')
+   :'Caixinha mantida como está: '+escHtml(out.motivo||''),'ok');
+  carregarSpBrasil()}
+ catch(e){msg($('#painel-msg'),e.message,'erro')}
+ b.disabled=false;b.textContent='Atualizar agora pelos feeds'};
+$('#spb-atualizar').onclick=carregarSpBrasil;
 
 // ===== Publicados: corrigir e tirar do ar =====
 let pubMaterias=[],pubVagas=[],corrSlug=null,corrArtigo=null;
