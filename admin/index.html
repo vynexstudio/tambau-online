@@ -263,9 +263,11 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <label>Vale até (opcional, some sozinho depois)</label><input id="spb-alerta-validade" type="datetime-local">
       <button type="button" class="btn secundario" id="spb-alerta-remover">Remover alerta</button>
       <h1 style="font-size:1.1rem;margin-top:26px">Manchetes candidatas</h1>
-      <p class="sub">As atuais da caixinha já vêm marcadas. Marque e desmarque à vontade; a ordem e o resumo se ajustam logo abaixo.</p>
+      <p class="sub">As atuais da caixinha já vêm marcadas, na ordem sugerida por proximidade de Tambaú: quanto mais perto a cidade da notícia, mais pra cima. Marque e desmarque à vontade; a ordem e o resumo se ajustam logo abaixo.</p>
       <div id="spb-candidatas"><p class="sub">Carregando…</p></div>
       <h1 style="font-size:1.1rem;margin-top:26px">Escolhidas, na ordem da caixinha</h1>
+      <p class="sub">A ordem sugerida é por proximidade de Tambaú (alerta sempre no topo). Você pode subir e descer cada uma, ou voltar à ordem por proximidade:</p>
+      <button type="button" class="btn secundario" id="spb-ordenar-proximidade">Ordenar por proximidade de Tambaú</button>
       <div id="spb-escolhidas"></div>
       <div id="spb-previa"></div>
       <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="spb-travar" style="width:auto"> Travar lista manual (o automático 2x/dia não sobrescreve)</label>
@@ -912,6 +914,21 @@ $('#ml-atualizar').onclick=carregarMaisLidas;
 // ===== São Paulo e Brasil (caixinha RSS manual + automático 2x/dia) =====
 let spbItens=[],spbOrdem=[]; // spbItens: candidatas+atuais; spbOrdem: links escolhidos, na ordem
 function spbItem(link){return spbItens.find(x=>x.link===link)}
+// Cidade/distância detectadas pelo Worker: quanto mais perto de Tambaú,
+// mais pra cima. Sem cidade, regional no fim do grupo regional e
+// nacional por último (mesma regra do automático).
+function spbLocal(x){return x.cidade
+ ?x.cidade+' · a ≈'+x.distancia+' km de Tambaú':'cidade não identificada'}
+function spbChaveProximidade(x){
+ const dist=x.distancia!=null?x.distancia
+  :(x.fonte==='Agência Brasil'?5000:260);
+ const m=String(x.horario||'').match(/^(\d{2})\/(\d{2})(?: · (\d{2})h(\d{2}))?/);
+ const quando=x.ts||(m?(+m[2])*1e8+(+m[1])*1e6+(+(m[3]||0))*100+(+(m[4]||0)):0);
+ return[dist,-quando]}
+function spbOrdenarProximidade(){
+ spbOrdem=spbOrdem.slice().sort((a,b)=>{
+  const ka=spbChaveProximidade(spbItem(a)),kb=spbChaveProximidade(spbItem(b));
+  return ka[0]-kb[0]||ka[1]-kb[1]})}
 async function carregarSpBrasil(){
  const box=$('#spb-candidatas');if(!token)return;
  box.innerHTML='<p class="sub">Buscando manchetes dos feeds…</p>';
@@ -925,6 +942,7 @@ async function carregarSpBrasil(){
    if(ex){ex.resumo=a.resumo;ex.horario=a.horario;ex.atual=true}
    else spbItens.push({...a,atual:true})});
   spbOrdem=manchetesAtuais.map(x=>x.link).filter(l=>spbItem(l));
+  spbOrdenarProximidade(); // ordem sugerida: mais perto de Tambaú primeiro
   $('#spb-travar').checked=!!out.travada;
   $('#spb-alerta-fonte').value=alerta?alerta.fonte:'INMET';
   $('#spb-alerta-titulo').value=alerta?alerta.titulo:'';
@@ -952,7 +970,7 @@ function renderSpbCandidatas(){
   spbItens.filter(x=>x.fonte===fonte).map(x=>`<div class="spb-item">
    <label><input type="checkbox" data-spb-check="${escHtml(x.link)}"${spbOrdem.includes(x.link)?' checked':''}>
    <span><span class="tit">${escHtml(x.titulo)}</span>
-   <span class="meta-fonte" style="display:block">${escHtml(x.fonte)}${x.horario?' · '+escHtml(x.horario):''}${x.atual?' · já está na caixinha':''}</span>
+   <span class="meta-fonte" style="display:block">${escHtml(x.fonte)}${x.horario?' · '+escHtml(x.horario):''} · ${escHtml(spbLocal(x))}${x.atual?' · já está na caixinha':''}</span>
    </span></label></div>`).join('')).join('');
  box.querySelectorAll('[data-spb-check]').forEach(c=>c.onchange=()=>{
   if(c.checked){if(spbOrdem.length>=8){c.checked=false;
@@ -975,7 +993,7 @@ function renderSpbEscolhidas(){
    <button type="button" data-spb-sobe="${i}"${i===0?' disabled':''} aria-label="Subir">↑</button>
    <button type="button" data-spb-desce="${i}"${i===spbOrdem.length-1?' disabled':''} aria-label="Descer">↓</button></div>
   <div><div style="font-weight:700;color:var(--navy);line-height:1.35">${i+1}. ${escHtml(x.titulo)}</div>
-  <small class="dica">${escHtml(x.fonte)}${x.horario?' · '+escHtml(x.horario):''}</small></div></div>
+  <small class="dica">${escHtml(x.fonte)}${x.horario?' · '+escHtml(x.horario):''} · ${escHtml(spbLocal(x))}</small></div></div>
   <label style="margin-top:8px">Resumo curto</label>
   <textarea data-spb-resumo="${escHtml(link)}" maxlength="200">${escHtml(x.resumo||'')}</textarea>
  </div>`}).join('');
@@ -1004,6 +1022,9 @@ $('#spb-alerta-remover').onclick=()=>{
  $('#spb-alerta-titulo').value='';$('#spb-alerta-resumo').value='';
  $('#spb-alerta-link').value='';$('#spb-alerta-validade').value='';previaSpBrasil();
  msg($('#painel-msg'),'Alerta removido da prévia. Salve a caixinha para valer no site.','aviso')};
+$('#spb-ordenar-proximidade').onclick=()=>{
+ spbOrdenarProximidade();renderSpbEscolhidas();
+ msg($('#painel-msg'),'Escolhidas reordenadas por proximidade de Tambaú. Confira a prévia e salve para valer.','aviso')};
 $('#spb-salvar').onclick=async()=>{
  if(spbOrdem.length<5||spbOrdem.length>8){
   msg($('#painel-msg'),'Escolha de 5 a 8 manchetes (marcadas agora: '+spbOrdem.length+').','erro');return}
