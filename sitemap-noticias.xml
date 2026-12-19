@@ -13,6 +13,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/operacao-fim-ano-pm-prende-adulto-apreende-adolescente-tambau.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T12:00:00-03:00</news:publication_date>
+      <news:title>Operação de fim de ano: PM prende adulto e apreende adolescente em Tambaú</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/saque-calamidade-fgts-tambau-trabalhadores.html</loc>
     <news:news>
       <news:publication>
@@ -109,83 +120,6 @@
       </news:publication>
       <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
       <news:title>Prefeito cobra reconstrução de Tambaú no Palácio dos Bandeirantes</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/doenca-da-mariposa-orientacoes-medico-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
-      <news:title>Doença da mariposa: médico explica coceira e quando procurar ajuda</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-natal-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
-      <news:title>Feira de Natal tem Papai Noel, desfile e show hoje na Praça Santo Antônio</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/formatura-noturno-padre-donizetti-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
-      <news:title>Alunos relatam que formatura do noturno não vai acontecer</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/ignis-scuderia-sesi-370-terceiro-lugar-stem-racing.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
-      <news:title>Equipe do SESI 370 de Tambaú fica em 3º no Estadual de STEM Racing e vai ao Nacional</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/limpeza-rio-arrependido-ponte-morandim.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
-      <news:title>Prefeitura faz limpeza e desobstrução no Rio Arrependido, na Ponte do Morandim</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-pedro-henrique-garcia-13-anos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
-      <news:title>Luto em Tambaú: morre Pedro Henrique Garcia, de 13 anos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/tambau-recebe-177-mil-familias-chuvas.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T12:00:00-03:00</news:publication_date>
-      <news:title>Tambaú vai receber R$ 177,6 mil para atender famílias atingidas pelas chuvas</news:title>
     </news:news>
   </url>
 </urlset>
