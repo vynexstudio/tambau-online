@@ -82,6 +82,16 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
 .prev-spb p{color:var(--muted);font-size:.86rem;margin-top:3px}
 .prev-spb small{display:block;color:#8fa1b5;font-size:.74rem;margin-top:4px;text-transform:uppercase;letter-spacing:.03em;font-weight:700}
 .prev-spb .rodape{color:#8fa1b5;font-size:.72rem;padding:0 16px 14px}
+.berta-box{border:1px solid #bfe3c8;background:#f2faf4;border-radius:12px;padding:14px 16px;margin-top:14px}
+.berta-box .berta-cab{font-family:'Archivo',sans-serif;font-weight:800;color:#14532d;font-size:.95rem}
+.berta-box ol{margin:10px 0 0 20px}
+.berta-box li{margin:7px 0;line-height:1.4}
+.berta-box .pos{font-weight:800;color:#14532d;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+.berta-box .motivo{color:var(--muted);font-size:.88rem;display:block}
+.berta-box details{margin-top:10px}
+.berta-box summary{cursor:pointer;font-weight:700;color:#14532d;min-height:40px;display:flex;align-items:center}
+.berta-box details p{color:var(--muted);font-size:.92rem;margin-top:4px}
+.btn.berta{background:#1e7a3c}
 </style>
 </head>
 <body>
@@ -216,6 +226,7 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <h1>Destaques da home</h1>
       <p class="sub">Escolha o destaque maior e os três menores entre as matérias recentes. A foto e o crédito são os da própria matéria. Nota de luto não entra, pelo padrão sóbrio.</p>
       <div class="aviso">Troca manual é exceção: a atualização automática da meia-noite pode sobrescrever esta escolha na virada do dia.</div>
+      <div id="destaques-berta"></div>
       <div id="destaques-posicoes"><p class="sub">Carregando…</p></div>
       <div id="destaques-previa"></div>
       <button type="button" class="btn vermelho" id="destaques-salvar">Salvar destaques</button>
@@ -703,21 +714,103 @@ $('#eventos-atualizar').onclick=carregarEventos;
 
 // ===== Destaques da home =====
 let destMaterias=[];
+let destRecomendacao=[];
 const DEST_ROTULOS=['Destaque maior','Menor 1','Menor 2','Menor 3'];
+const DEST_SUGESTAO=['principal','menor 1','menor 2','menor 3'];
+// Recomendação da Berta: calculada aqui no painel, a partir das candidatas
+// reais. Critério transparente (resumo no "Por que essas?"): recência,
+// editoria que mexe com a cidade, alerta/urgência no título, evento
+// próximo, posição nas Mais lidas quando disponível e foto real.
+// Luto nunca entra; mesma foto não se repete entre as 4.
+function recomendarDestaques(materias,maisLidas){
+ const hoje=new Date();hoje.setHours(0,0,0,0);
+ const pesoEditoria={cidade:15,policia:15,saude:15,servico:12,educacao:12,
+  economia:10,agro:10,cultura:9,esporte:9,regiao:7,especialistas:6};
+ const urgencia=/alerta|tempestade|temporal|chuva forte|interdi|acidente|desabamento|enchente|alagamento|falta de [aá]gua|sem energia|dengue|vacina|surto|emerg[êe]ncia/i;
+ const servico=/prazo|inscri|matr[íi]cula|vaga|emprego|mutir[ãa]o|atendimento|coleta|hor[áa]rio|funcionamento/i;
+ const evento=/hoje|amanh[ãa]|neste s[áa]bado|neste domingo|fim de semana|festa|show|feira|natal|inaugura/i;
+ const posMaisLidas={};(maisLidas||[]).forEach((slug,i)=>posMaisLidas[slug]=i);
+ const candidatas=materias.filter(m=>m.editoria!=='luto').map(m=>{
+  let pontos=0;const motivos=[];
+  const d=m.data?new Date(m.data+'T12:00:00'):null;
+  const idade=d?Math.round((hoje-d)/86400000):99;
+  if(idade<=0){pontos+=40;motivos.push('notícia de hoje')}
+  else if(idade===1){pontos+=32;motivos.push('notícia de ontem, ainda quente')}
+  else if(idade===2){pontos+=24;motivos.push('recente, de 2 dias atrás')}
+  else if(idade===3){pontos+=16;motivos.push('recente, de 3 dias atrás')}
+  else if(idade<=5){pontos+=10}
+  else if(idade<=7){pontos+=5}
+  else pontos-=Math.min(15,idade-7);
+  pontos+=pesoEditoria[m.editoria]||8;
+  if(['cidade','policia','saude'].includes(m.editoria))motivos.push('assunto que mexe direto com a cidade');
+  const texto=(m.titulo+' '+(m.resumo||''));
+  if(urgencia.test(texto)){pontos+=22;motivos.push('tem alerta ou urgência para o leitor')}
+  if(servico.test(texto)){pontos+=10;motivos.push('informação de serviço, útil no dia a dia')}
+  if(evento.test(texto)&&idade<=3){pontos+=12;motivos.push('fala de evento próximo ou do dia')}
+  // Alerta/evento "de hoje" de ontem já venceu: não recomendar como atual.
+  if(/\bhoje\b/i.test(m.titulo)&&idade>=1)pontos-=30;
+  if(/amanh[ãa]/i.test(m.titulo)&&idade>=2)pontos-=20;
+  if(posMaisLidas[m.slug]!=null){pontos+=18-posMaisLidas[m.slug]*3;
+   motivos.push('está entre as mais lidas da semana ('+(posMaisLidas[m.slug]+1)+'ª)')}
+  if(m.foto)pontos+=5;
+  if(/tambau online|prefeitura/i.test(m.credito||'')){pontos+=4;motivos.push('foto real da cidade')}
+  if(/pexels|wikimedia|ilustrativ/i.test(m.credito||''))pontos-=4;
+  return {m,pontos,motivos}});
+ // Escolha gulosa com variedade: penaliza repetir editoria e foto.
+ const escolhidas=[];
+ while(escolhidas.length<4&&candidatas.length){
+  let melhor=null,melhorNota=-Infinity;
+  for(const c of candidatas){
+   let nota=c.pontos;
+   nota-=8*escolhidas.filter(e=>e.m.editoria===c.m.editoria).length;
+   // Mesmo tema duas vezes (ex.: duas de dengue) cansa a home.
+   const temas=/dengue|natal|carnaval|enchente|rio|tempestade|temporal|chuva|vacina|emprego|vaga|futebol/i;
+   const temaC=(c.m.titulo.match(temas)||[])[0];
+   if(temaC&&escolhidas.some(e=>new RegExp(temaC,'i').test(e.m.titulo)))nota-=14;
+   if(c.m.foto&&escolhidas.some(e=>e.m.foto===c.m.foto))nota-=100;
+   if(nota>melhorNota){melhorNota=nota;melhor=c}}
+  escolhidas.push(melhor);
+  candidatas.splice(candidatas.indexOf(melhor),1)}
+ escolhidas.sort((a,b)=>b.pontos-a.pontos);
+ return escolhidas}
+function renderRecomendacaoBerta(){
+ const box=$('#destaques-berta');
+ if(destRecomendacao.length<4){box.innerHTML='';return}
+ box.innerHTML=`<div class="berta-box">
+  <div class="berta-cab">🌿 Recomendação da Berta</div>
+  <ol>${destRecomendacao.map((c,i)=>`<li><span class="pos">Sugestão: ${DEST_SUGESTAO[i]}</span> — <b>${escHtml(c.m.titulo)}</b>
+   <span class="motivo">${escHtml(c.m.editoriaNome)}${c.m.data?' · '+c.m.data.split('-').reverse().join('/'):''}${c.motivos.length?' · '+escHtml(c.motivos.slice(0,3).join('; ')):''}</span></li>`).join('')}
+  </ol>
+  <details><summary>Por que essas?</summary>
+  <p>Eu ordeno as matérias recentes pelo que mais importa para quem abre a home: notícia de hoje pesa mais, depois assunto que mexe com a cidade (cidade, polícia e saúde na frente), alerta ou urgência no título, informação de serviço, evento próximo e posição entre as mais lidas, quando o painel tem esse dado. Foto real da cidade ajuda; foto ilustrativa perde um pouco. Nota de luto nunca entra, a mesma foto não se repete e tento variar as editorias. É só uma sugestão: aplicar preenche as posições, mas nada salva sozinho e você pode trocar qualquer uma antes de salvar.</p></details>
+  <button type="button" class="btn berta" id="destaques-aplicar-berta">Aplicar recomendação da Berta</button>
+ </div>`;
+ $('#destaques-aplicar-berta').onclick=()=>{
+  destRecomendacao.forEach((c,i)=>{
+   const sel=document.querySelector('[data-dest-pos="'+i+'"]');
+   if(sel)sel.value=c.m.slug});
+  previaDestaques();
+  msg($('#painel-msg'),'Recomendação aplicada nas 4 posições. Confira a prévia e toque em "Salvar destaques" quando estiver do seu jeito — nada foi salvo ainda.','ok')}}
 async function carregarDestaques(){
  const box=$('#destaques-posicoes');if(!token)return;
  box.innerHTML='<p class="sub">Carregando…</p>';
  try{const out=await api('/destaques');
   destMaterias=out.materias;
+  let maisLidas=[];
+  try{const ml=await api('/mais-lidas');
+   maisLidas=(ml.atuais||[]).map(x=>x.slug)}catch(e){/* sem Mais lidas, recomenda sem esse sinal */}
+  destRecomendacao=recomendarDestaques(destMaterias,maisLidas);
+  const sugestao={};destRecomendacao.forEach((c,i)=>sugestao[c.m.slug]=i);
+  renderRecomendacaoBerta();
   box.innerHTML=DEST_ROTULOS.map((rot,i)=>`<div class="dest-pos">
    <label style="margin-top:0">${rot}</label>
    <select data-dest-pos="${i}">
     <option value="">— escolher —</option>
-    ${destMaterias.map(m=>`<option value="${m.slug}"${out.atuais[i]===m.slug?' selected':''}${m.editoria==='luto'?' disabled':''}>${m.editoriaNome} · ${m.titulo}${m.editoria==='luto'?' (luto não entra)':''}</option>`).join('')}
+    ${destMaterias.map(m=>`<option value="${m.slug}"${out.atuais[i]===m.slug?' selected':''}${m.editoria==='luto'?' disabled':''}>${sugestao[m.slug]!=null?'🌿 ':''}${escHtml(m.editoriaNome)} · ${escHtml(m.titulo)}${sugestao[m.slug]!=null?' (sugestão da Berta: '+DEST_SUGESTAO[sugestao[m.slug]]+')':''}${m.editoria==='luto'?' (luto não entra)':''}</option>`).join('')}
    </select></div>`).join('');
   box.querySelectorAll('select').forEach(sel=>sel.onchange=previaDestaques);
   previaDestaques();
- }catch(e){box.innerHTML='<p class="sub">Não consegui carregar os destaques ('+e.message+').</p>'}}
+ }catch(e){$('#destaques-berta').innerHTML='';box.innerHTML='<p class="sub">Não consegui carregar os destaques ('+e.message+').</p>'}}
 function destEscolhidas(){
  return [...document.querySelectorAll('[data-dest-pos]')].map(sel=>
   destMaterias.find(m=>m.slug===sel.value)||null)}
