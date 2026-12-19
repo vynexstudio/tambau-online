@@ -39,6 +39,16 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
 .foto-corpo .linha{display:flex;gap:8px}.foto-corpo .linha>*{flex:1}
 .btn.secundario{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .btn.remover{background:#fff;color:var(--red);border:1px solid #f3b3b3;padding:10px;margin-top:10px}
+.agendar-box{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:18px;background:#fbfcfe}
+.agendar-box .opcoes{display:flex;gap:10px}.agendar-box .opcoes label{flex:1;display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;cursor:pointer}
+.agendar-box .opcoes input{width:auto}
+.atalhos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.atalhos button{flex:1;min-width:70px;padding:10px 6px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:700;color:var(--navy);cursor:pointer}
+.agendado-item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;background:#fff}
+.agendado-item .quando{font-family:'Archivo',sans-serif;font-weight:800;color:var(--navy)}
+.agendado-item .acoes{display:flex;gap:8px;margin-top:10px}.agendado-item .acoes button{flex:1;padding:11px;border-radius:10px;font-weight:800;cursor:pointer}
+.agendado-item .pub{background:var(--red);color:#fff;border:none}
+.agendado-item .can{background:#fff;color:var(--red);border:1px solid #f3b3b3}
 </style>
 </head>
 <body>
@@ -138,6 +148,13 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <button type="submit" class="btn vermelho">Publicar nota</button>
     </form>
 
+    <section id="fila-box" class="card" style="margin-top:16px">
+      <h1>Agendados</h1>
+      <p class="sub">Matérias, vagas e notas esperando o horário. Os dois usuários veem a mesma fila.</p>
+      <div id="fila-lista"><p class="sub">Carregando…</p></div>
+      <button type="button" class="btn secundario" id="fila-atualizar">Atualizar lista</button>
+    </section>
+
     <div id="previa-box" hidden><iframe id="previa" title="Prévia"></iframe></div>
     <div id="painel-msg"></div>
   </section>
@@ -149,7 +166,7 @@ let token = sessionStorage.getItem('tambau_token') || '';
 const $=s=>document.querySelector(s);
 function msg(el,html,cls){el.innerHTML=html?`<div class="${cls||'aviso'}">${html}</div>`:''}
 function mostrarPainel(){$('#tela-login').hidden=true;$('#tela-painel').hidden=false;$('#sair').hidden=false;
- document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10))}
+ document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10));carregarFila()}
 if(token)mostrarPainel();
 atualizarLuto();
 $('#sair').onclick=()=>{sessionStorage.removeItem('tambau_token');location.reload()};
@@ -337,6 +354,86 @@ async function prepararArtesLuto(){
   </div><small class="dica">A arte do feed entra como imagem principal da nota e a de compartilhamento (WhatsApp/Facebook) é gerada junto. Baixe a de story para Instagram e status do Canal.</small></div>`;
  return artesLuto}
 
+
+// ===== Agendamento =====
+function fmtQuando(ts){return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',
+ weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(ts))}
+function valorLocal(ts){const d=new Date(ts);const p=n=>String(n).padStart(2,'0');
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function proximaGrade(hora){const d=new Date();d.setHours(hora,0,0,0);
+ if(d.getTime()<=Date.now()+5*60*1000)d.setDate(d.getDate()+1);return d.getTime()}
+['materia','vaga','luto'].forEach(tipo=>{
+ const form=$('#form-'+tipo);const btn=form.querySelector('button[type=submit]');
+ const box=document.createElement('div');box.className='agendar-box';
+ box.innerHTML=`<label style="margin-top:0">Quando publicar?</label>
+  <div class="opcoes">
+   <label><input type="radio" name="quando-${tipo}" value="agora" checked> Publicar agora</label>
+   <label><input type="radio" name="quando-${tipo}" value="agendar"> Agendar</label>
+  </div>
+  <div class="quando-detalhe" hidden>
+   <label>Data e hora (horário de Tambaú)</label>
+   <input type="datetime-local" class="quando-input">
+   <div class="atalhos">
+    <button type="button" data-atalho="1h">+1 hora</button>
+    <button type="button" data-atalho="13">Hoje/amanhã 13h</button>
+    <button type="button" data-atalho="18">18h</button>
+    <button type="button" data-atalho="20">20h</button>
+   </div>
+   <small class="dica quando-resumo"></small>
+  </div>`;
+ form.insertBefore(box,btn);
+ const detalhe=box.querySelector('.quando-detalhe'),input=box.querySelector('.quando-input'),
+  resumo=box.querySelector('.quando-resumo');
+ const atualizar=()=>{const ag=box.querySelector('input[value=agendar]').checked;
+  detalhe.hidden=!ag;btn.textContent=ag?'Agendar publicação':btn.dataset.rotulo;
+  const ts=input.value?new Date(input.value).getTime():0;
+  resumo.textContent=ts?'Vai ao ar '+fmtQuando(ts)+' (pode levar até 5 min a mais).':''};
+ btn.dataset.rotulo=btn.textContent;
+ box.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{
+  if(r.value==='agendar'&&r.checked&&!input.value)input.value=valorLocal(proximaGrade(13));atualizar()});
+ input.onchange=atualizar;
+ box.querySelectorAll('[data-atalho]').forEach(b=>b.onclick=()=>{
+  const a=b.dataset.atalho;
+  input.value=valorLocal(a==='1h'?Date.now()+3600*1000:proximaGrade(Number(a)));atualizar()})});
+function agendamentoEscolhido(tipo){
+ const form=$('#form-'+tipo);
+ if(!form.querySelector('input[name=quando-'+tipo+'][value=agendar]').checked)return null;
+ const v=form.querySelector('.quando-input').value;
+ const ts=v?new Date(v).getTime():0;
+ if(!ts||ts<Date.now()+60*1000)throw new Error('Escolha uma data e hora futuras para agendar.');
+ return ts}
+async function api(caminho,corpo){
+ const r=await fetch(WORKER_URL+caminho,{method:'POST',
+  headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+  body:JSON.stringify(corpo||{})});
+ const out=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(out.erro||'Falha na comunicação com o painel');
+ return out}
+async function carregarFila(){
+ const lista=$('#fila-lista');if(!token)return;
+ try{const out=await api('/agendados');
+  if(!out.itens.length){lista.innerHTML='<p class="sub">Nada agendado no momento.</p>';return}
+  lista.innerHTML=out.itens.map(i=>`<div class="agendado-item">
+   <div class="quando">${fmtQuando(i.quando)}</div>
+   <div><b>${i.titulo}</b></div>
+   <small class="dica">Agendado por ${i.autor}${i.status==='erro'?' · última tentativa falhou: '+i.ultimoErro+' (vai tentar de novo sozinho)':''}</small>
+   <div class="acoes">
+    <button type="button" class="pub" data-fila-pub="${i.id}">Publicar agora</button>
+    <button type="button" class="can" data-fila-can="${i.id}">Cancelar</button>
+   </div></div>`).join('');
+  lista.querySelectorAll('[data-fila-pub]').forEach(b=>b.onclick=async()=>{
+   if(!confirm('Publicar este item agora, antes do horário?'))return;b.disabled=true;
+   try{const o=await api('/agendados/publicar',{id:b.dataset.filaPub});
+    msg($('#painel-msg'),`Publicado! <a href="${o.url}" target="_blank"><b>Abrir no site</b></a>`,'ok')}
+   catch(e){msg($('#painel-msg'),e.message,'erro')}carregarFila()});
+  lista.querySelectorAll('[data-fila-can]').forEach(b=>b.onclick=async()=>{
+   if(!confirm('Cancelar este agendamento? O conteúdo é descartado.'))return;b.disabled=true;
+   try{await api('/agendados/cancelar',{id:b.dataset.filaCan});
+    msg($('#painel-msg'),'Agendamento cancelado.','ok')}
+   catch(e){msg($('#painel-msg'),e.message,'erro')}carregarFila()});
+ }catch(e){lista.innerHTML='<p class="sub">Não consegui carregar a fila ('+e.message+').</p>'}}
+$('#fila-atualizar').onclick=carregarFila;
+
 async function coletar(tipo){
  const f=$('#form-'+tipo);const d={tipo:tipo==='vaga'?'vaga':'materia'};
  new FormData(f).forEach((v,k)=>d[k]=v);
@@ -365,23 +462,30 @@ document.querySelectorAll('[data-previa]').forEach(b=>b.onclick=async()=>{
   const i=Math.max(0,Math.min(blocos.length,f.posicao));
   blocos.splice(i,0,`<figure style="margin:18px 0"><img src="data:image/jpeg;base64,${f.b64}" style="width:100%;height:auto;border-radius:12px"><figcaption style="color:#5b6b7d;font-size:.85rem">${f.legenda||''} Foto: ${f.credito||'Tambaú Online'}.</figcaption></figure>`)});
  const paras=blocos.join('');
+ const agPrevia=(()=>{try{return agendamentoEscolhido(b.dataset.previa)}catch(e){return null}})();
  $('#previa').srcdoc=`<body style="font-family:system-ui;max-width:680px;margin:0 auto;padding:20px;color:#16202e">
   <span style="background:#1d5fc4;color:#fff;padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:800;text-transform:uppercase">${d.editoria||''}</span>
   <h1 style="color:#031b3c">${d.titulo||''}</h1><p style="color:#5b6b7d;font-size:1.05rem">${d.resumo||''}</p>
-  <p style="color:#5b6b7d;font-size:.85rem">Por Tambaú Online</p>${foto}${paras}</body>`;
+  <p style="color:#5b6b7d;font-size:.85rem">Por Tambaú Online</p>${agPrevia?`<p style="background:#fff7e6;border:1px solid #f0d48a;border-radius:10px;padding:10px 12px"><b>Agendado:</b> vai ao ar ${fmtQuando(agPrevia)}.</p>`:''}${foto}${paras}</body>`;
  $('#previa-box').hidden=false;$('#previa-box').scrollIntoView({behavior:'smooth'})});
 ['materia','vaga','luto'].forEach(tipo=>{
  $('#form-'+tipo).onsubmit=async e=>{e.preventDefault();
-  if(!confirm('Publicar agora no site?'))return;
-  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Publicando…';
+  let quando;try{quando=agendamentoEscolhido(tipo)}catch(err){msg($('#painel-msg'),err.message,'erro');return}
+  if(!confirm(quando?'Agendar para '+fmtQuando(quando)+'?':'Publicar agora no site?'))return;
+  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+  btn.textContent=quando?'Agendando…':'Publicando…';
   try{const d=await coletar(tipo);
-   const r=await fetch(WORKER_URL+'/publicar',{method:'POST',
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(d)});
-   const out=await r.json();if(!r.ok)throw new Error(out.erro||'Falha ao publicar');
-   msg($('#painel-msg'),`Publicado! <a href="${out.url}" target="_blank"><b>Abrir no site</b></a> (pode levar 1-2 min para aparecer).`,'ok');
+   if(quando){d.agendarPara=quando;
+    const out=await api('/agendar',d);
+    msg($('#painel-msg'),`Agendado! Vai ao ar <b>${fmtQuando(out.quando)}</b>. Está na lista de Agendados aqui embaixo, dá para cancelar ou publicar antes.`,'ok');
+    carregarFila()}
+   else{const out=await api('/publicar',d);
+    msg($('#painel-msg'),`Publicado! <a href="${out.url}" target="_blank"><b>Abrir no site</b></a> (pode levar 1-2 min para aparecer).`,'ok')}
    e.target.reset();document.querySelectorAll('[id^=fotos-corpo-]').forEach(x=>x.innerHTML='');document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10));
+   e.target.querySelector('input[value=agora]').checked=true;
+   e.target.querySelector('.quando-detalhe').hidden=true;
   }catch(err){msg($('#painel-msg'),err.message,'erro')}
-  btn.disabled=false;btn.textContent='Publicar'}});
+  btn.disabled=false;btn.textContent=btn.dataset.rotulo||'Publicar'}});
 </script>
 </body>
 </html>
