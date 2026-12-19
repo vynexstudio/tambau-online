@@ -83,6 +83,7 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <button data-aba="luto">Luto</button>
       <button data-aba="evento">Eventos</button>
       <button data-aba="destaques">Destaques</button>
+      <button data-aba="mais-lidas">Mais lidas</button>
       <button data-aba="publicados">Publicados</button>
     </div>
 
@@ -201,6 +202,19 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
     </section>
 
 
+    <section id="tela-mais-lidas" class="card" hidden>
+      <h1>Mais lidas da semana</h1>
+      <p class="sub">Escolha as 5 matérias e a ordem do ranking da home. Aqui a nota de luto pode entrar: se foi muito lida, ela aparece.</p>
+      <div class="aviso" id="ml-aviso">A atualização automática da meia-noite, pela leitura do Google Analytics, pode sobrescrever esta lista na virada do dia. Para manter a sua escolha, marque "travar lista manual" ao salvar.</div>
+      <div id="ml-status"><p class="sub">Carregando…</p></div>
+      <div id="ml-posicoes"></div>
+      <div id="ml-previa"></div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="ml-travar" style="width:auto"> Travar lista manual (a meia-noite não sobrescreve)</label>
+      <button type="button" class="btn vermelho" id="ml-salvar">Salvar Mais lidas</button>
+      <button type="button" class="btn secundario" id="ml-ga4">Atualizar agora pelo Google Analytics</button>
+      <button type="button" class="btn secundario" id="ml-atualizar">Recarregar do site</button>
+    </section>
+
     <section id="tela-publicados" class="card" hidden>
       <h1>Publicados</h1>
       <p class="sub">Matérias e notas recentes do site. <b>Corrigir</b> mantém o mesmo endereço (o link já compartilhado continua valendo). <b>Tirar do ar</b> remove a página, o card da home e os sitemaps.</p>
@@ -275,9 +289,11 @@ document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.abas button').forEach(x=>x.classList.toggle('ativa',x===b));
  ['materia','vaga','luto','evento'].forEach(a=>$('#form-'+a).hidden=a!==b.dataset.aba);
  $('#tela-destaques').hidden=b.dataset.aba!=='destaques';
+ $('#tela-mais-lidas').hidden=b.dataset.aba!=='mais-lidas';
  $('#tela-publicados').hidden=b.dataset.aba!=='publicados';
  if(b.dataset.aba==='evento')carregarEventos();
  if(b.dataset.aba==='destaques')carregarDestaques();
+ if(b.dataset.aba==='mais-lidas')carregarMaisLidas();
  if(b.dataset.aba==='publicados')carregarPublicados();
  $('#previa-box').hidden=true;msg($('#painel-msg'),'');});
 function redimensionar(file,largura,altura){
@@ -684,6 +700,69 @@ $('#destaques-salvar').onclick=async()=>{
  catch(e){msg($('#painel-msg'),e.message,'erro')}
  b.disabled=false;b.textContent='Salvar destaques'};
 $('#destaques-atualizar').onclick=carregarDestaques;
+// ===== Mais lidas da semana =====
+let mlMaterias=[];
+async function carregarMaisLidas(){
+ const box=$('#ml-posicoes');if(!token)return;
+ box.innerHTML='<p class="sub">Carregando…</p>';
+ try{const out=await api('/mais-lidas');
+  mlMaterias=out.materias;
+  const atuais=out.atuais.map(x=>x.slug);
+  $('#ml-travar').checked=!!out.travada;
+  const st=out.status;
+  $('#ml-status').innerHTML='<div class="aviso">'+
+   (out.ga4Configurado?'Google Analytics conectado: a lista se atualiza sozinha à meia-noite.'
+    :'Google Analytics ainda não conectado (passo de ativação com a Berta): por enquanto a lista é a escolhida aqui.')+
+   (out.travada?' <b>Lista manual travada:</b> a meia-noite não sobrescreve.':'')+
+   (st?'<br>Última leitura automática: '+escHtml(st.em||'')+' — '+
+     (st.resultado==='atualizada'?'lista atualizada pelo ranking.':'lista mantida ('+escHtml(st.motivo||'')+').'):'')+
+   '</div>';
+  box.innerHTML=[1,2,3,4,5].map(n=>`<div class="dest-pos">
+   <label style="margin-top:0">${n}ª mais lida</label>
+   <select data-ml-pos="${n-1}">
+    <option value="">— escolher —</option>
+    ${mlMaterias.map(m=>`<option value="${m.slug}"${atuais[n-1]===m.slug?' selected':''}>${escHtml(m.editoriaNome)} · ${escHtml(m.titulo)}</option>`).join('')}
+   </select></div>`).join('');
+  box.querySelectorAll('select').forEach(sel=>sel.onchange=previaMaisLidas);
+  previaMaisLidas();
+ }catch(e){box.innerHTML='<p class="sub">Não consegui carregar as Mais lidas ('+e.message+').</p>'}}
+function mlEscolhidas(){
+ return [...document.querySelectorAll('[data-ml-pos]')].map(sel=>
+  mlMaterias.find(m=>m.slug===sel.value)||null)}
+function previaMaisLidas(){
+ const esc5=mlEscolhidas();const box=$('#ml-previa');
+ if(esc5.some(x=>!x)){box.innerHTML='<div class="aviso">Escolha as 5 posições para ver a prévia.</div>';return}
+ if(new Set(esc5.map(x=>x.slug)).size!==5){
+  box.innerHTML='<div class="erro">A mesma matéria está em duas posições. Troque uma delas.</div>';return}
+ box.innerHTML=`<label>Prévia do ranking</label><div class="prev-home">
+  ${esc5.map((x,i)=>`<div class="menor"><div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:1.5rem;color:var(--red);line-height:1;min-width:28px">${i+1}</div>
+   <div><h3>${escHtml(x.titulo)}</h3>
+   <small class="dica">${x.data?x.data.split('-').reverse().join('/')+' · ':''}${escHtml(x.editoriaNome)}</small></div></div>`).join('')}
+ </div>`}
+$('#ml-salvar').onclick=async()=>{
+ const esc5=mlEscolhidas();
+ if(esc5.some(x=>!x)){msg($('#painel-msg'),'Escolha as 5 posições antes de salvar.','erro');return}
+ if(new Set(esc5.map(x=>x.slug)).size!==5){
+  msg($('#painel-msg'),'A mesma matéria não pode ocupar duas posições.','erro');return}
+ if(!confirm('Salvar estas Mais lidas na home agora?'))return;
+ const b=$('#ml-salvar');b.disabled=true;b.textContent='Salvando…';
+ try{const out=await api('/mais-lidas/salvar',
+   {slugs:esc5.map(x=>x.slug),travar:$('#ml-travar').checked});
+  msg($('#painel-msg'),`Mais lidas salvas${out.travada?' e travadas contra a meia-noite':''}! <a href="${out.url}" target="_blank"><b>Abrir a home</b></a> (pode levar 1-2 min).`,'ok');
+  carregarMaisLidas()}
+ catch(e){msg($('#painel-msg'),e.message,'erro')}
+ b.disabled=false;b.textContent='Salvar Mais lidas'};
+$('#ml-ga4').onclick=async()=>{
+ const b=$('#ml-ga4');b.disabled=true;b.textContent='Lendo o Analytics…';
+ try{const out=await api('/mais-lidas/ga4');
+  msg($('#painel-msg'),out.atualizada
+   ?'Lista atualizada pelo Google Analytics: '+out.ranking.map((x,i)=>(i+1)+'ª '+escHtml(x.titulo)+' ('+x.vistas+' leituras)').join(' · ')
+   :'Lista mantida como está: '+escHtml(out.motivo||''),'ok');
+  carregarMaisLidas()}
+ catch(e){msg($('#painel-msg'),e.message,'erro')}
+ b.disabled=false;b.textContent='Atualizar agora pelo Google Analytics'};
+$('#ml-atualizar').onclick=carregarMaisLidas;
+
 
 
 // ===== Publicados: corrigir e tirar do ar =====
