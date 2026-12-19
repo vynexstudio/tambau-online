@@ -25,7 +25,8 @@ textarea{min-height:180px}
 .btn{display:block;width:100%;margin-top:18px;padding:15px;border:none;border-radius:12px;background:var(--navy);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:1rem;cursor:pointer}
 .btn.vermelho{background:var(--red)}
 .btn:disabled{opacity:.55}
-.abas{display:flex;gap:8px;margin-bottom:16px}
+.abas{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.abas button{min-width:30%}
 .abas button{flex:1;padding:12px 6px;border:1px solid var(--line);background:#fff;border-radius:10px;font-family:'Archivo',sans-serif;font-weight:800;color:var(--navy);cursor:pointer}
 .abas button.ativa{background:var(--navy);color:#fff}
 .aviso{background:#fff7e6;border:1px solid #f0d48a;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.92rem}
@@ -49,6 +50,18 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
 .agendado-item .acoes{display:flex;gap:8px;margin-top:10px}.agendado-item .acoes button{flex:1;padding:11px;border-radius:10px;font-weight:800;cursor:pointer}
 .agendado-item .pub{background:var(--red);color:#fff;border:none}
 .agendado-item .can{background:#fff;color:var(--red);border:1px solid #f3b3b3}
+.evento-item,.dest-pos{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;background:#fff}
+.evento-item .quando{font-family:'Archivo',sans-serif;font-weight:800;color:var(--red);font-size:.9rem}
+.evento-item.passado{opacity:.65}
+.prev-home{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+.prev-home .maior{background:var(--navy);color:#fff;padding:16px}
+.prev-home .maior img,.prev-home .menor img{width:100%;height:auto;border-radius:8px;margin-bottom:10px}
+.prev-home .maior h2{font-family:'Archivo',sans-serif;font-size:1.25rem;line-height:1.25}
+.prev-home .menor{display:flex;gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-start}
+.prev-home .menor img{width:96px;flex:none;margin:0}
+.prev-home .menor h3{font-family:'Archivo',sans-serif;color:var(--navy);font-size:1rem;line-height:1.3}
+.prev-home .etq{display:inline-block;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-bottom:6px}
+.prev-home .menor .etq{background:#1d5fc4}
 </style>
 </head>
 <body>
@@ -56,7 +69,7 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
 <main>
   <section id="tela-login" class="card">
     <h1>Entrar</h1>
-    <p class="sub">Área restrita da redação. Publique matéria, vaga e nota de luto com prévia antes de ir ao ar.</p>
+    <p class="sub">Área restrita da redação. Publique matéria, vaga, nota de luto e evento, e escolha os destaques da home, com prévia antes de ir ao ar.</p>
     <label>Usuário</label><input id="usuario" autocomplete="username">
     <label>Senha</label><input id="senha" type="password" autocomplete="current-password">
     <button class="btn" id="entrar">Entrar</button>
@@ -68,6 +81,8 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <button data-aba="materia" class="ativa">Matéria</button>
       <button data-aba="vaga">Vaga</button>
       <button data-aba="luto">Luto</button>
+      <button data-aba="evento">Eventos</button>
+      <button data-aba="destaques">Destaques</button>
     </div>
 
     <form id="form-materia" class="card">
@@ -148,6 +163,42 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <button type="submit" class="btn vermelho">Publicar nota</button>
     </form>
 
+    <form id="form-evento" class="card" hidden>
+      <h1>Novo evento</h1>
+      <p class="sub">Entra na agenda de eventos.html. Atuais e futuros ficam no topo por data; quando passar, desce sozinho para "Já aconteceu".</p>
+      <label>Nome do evento</label><input name="titulo" required placeholder="Ex.: Festa de São Sebastião">
+      <div class="foto-corpo"><div class="linha">
+        <div><label>Data de início</label><input type="date" name="inicio" id="evento-inicio" required></div>
+        <div><label>Data final (se durar mais de um dia)</label><input type="date" name="fim" id="evento-fim"></div>
+      </div></div>
+      <label>Horário</label><input name="horario" id="evento-horario" placeholder="Ex.: das 17h às 22h">
+      <label>Quando (texto do card, montado sozinho, pode editar)</label><input name="quando" id="evento-quando">
+      <label>Local</label><input name="onde" placeholder="Ex.: Praça Santo Antônio, Tambaú/SP">
+      <label>Descrição curta</label><textarea name="resumo" style="min-height:80px" required></textarea>
+      <label>Foto real do evento</label><input type="file" id="foto-evento" accept="image/*">
+      <img id="evento-foto-thumb" hidden alt="Foto escolhida" style="width:180px;height:auto;border-radius:10px;margin-top:8px">
+      <label>Crédito da foto</label><input name="fotoCredito" placeholder="Ex.: Tambaú Online">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" name="arte" style="width:auto"> É arte/cartaz oficial com texto (mostrar inteira, sem cortar)</label>
+      <label>Link (opcional: matéria, inscrição ou rede social)</label><input name="link" placeholder="https://...">
+      <label>Texto do botão (opcional)</label><input name="rotulo" placeholder="Ex.: Leia a matéria">
+      <button type="button" class="btn" data-previa="evento">Ver prévia</button>
+      <button type="submit" class="btn vermelho">Publicar evento</button>
+      <h1 style="margin-top:26px">Eventos na agenda</h1>
+      <p class="sub">Futuros primeiro. Editar um evento fica para a fase 2: por enquanto, remova e publique de novo.</p>
+      <div id="eventos-lista"><p class="sub">Carregando…</p></div>
+      <button type="button" class="btn secundario" id="eventos-atualizar">Atualizar lista</button>
+    </form>
+
+    <section id="tela-destaques" class="card" hidden>
+      <h1>Destaques da home</h1>
+      <p class="sub">Escolha o destaque maior e os três menores entre as matérias recentes. A foto e o crédito são os da própria matéria. Nota de luto não entra, pelo padrão sóbrio.</p>
+      <div class="aviso">Troca manual é exceção: a atualização automática da meia-noite pode sobrescrever esta escolha na virada do dia.</div>
+      <div id="destaques-posicoes"><p class="sub">Carregando…</p></div>
+      <div id="destaques-previa"></div>
+      <button type="button" class="btn vermelho" id="destaques-salvar">Salvar destaques</button>
+      <button type="button" class="btn secundario" id="destaques-atualizar">Recarregar do site</button>
+    </section>
+
     <section id="fila-box" class="card" style="margin-top:16px">
       <h1>Agendados</h1>
       <p class="sub">Matérias, vagas e notas esperando o horário. Os dois usuários veem a mesma fila.</p>
@@ -166,7 +217,7 @@ let token = sessionStorage.getItem('tambau_token') || '';
 const $=s=>document.querySelector(s);
 function msg(el,html,cls){el.innerHTML=html?`<div class="${cls||'aviso'}">${html}</div>`:''}
 function mostrarPainel(){$('#tela-login').hidden=true;$('#tela-painel').hidden=false;$('#sair').hidden=false;
- document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10));carregarFila()}
+ document.querySelectorAll('input[type=date]').forEach(i=>{if(i.id!=='evento-fim')i.value=new Date().toISOString().slice(0,10)});carregarFila()}
 if(token)mostrarPainel();
 atualizarLuto();
 $('#sair').onclick=()=>{sessionStorage.removeItem('tambau_token');location.reload()};
@@ -181,7 +232,10 @@ $('#entrar').onclick=async()=>{
  b.disabled=false;b.textContent='Entrar'};
 document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.abas button').forEach(x=>x.classList.toggle('ativa',x===b));
- ['materia','vaga','luto'].forEach(a=>$('#form-'+a).hidden=a!==b.dataset.aba);
+ ['materia','vaga','luto','evento'].forEach(a=>$('#form-'+a).hidden=a!==b.dataset.aba);
+ $('#tela-destaques').hidden=b.dataset.aba!=='destaques';
+ if(b.dataset.aba==='evento')carregarEventos();
+ if(b.dataset.aba==='destaques')carregarDestaques();
  $('#previa-box').hidden=true;msg($('#painel-msg'),'');});
 function redimensionar(file,largura,altura){
  return new Promise((res,rej)=>{const img=new Image();
@@ -362,7 +416,7 @@ function valorLocal(ts){const d=new Date(ts);const p=n=>String(n).padStart(2,'0'
  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
 function proximaGrade(hora){const d=new Date();d.setHours(hora,0,0,0);
  if(d.getTime()<=Date.now()+5*60*1000)d.setDate(d.getDate()+1);return d.getTime()}
-['materia','vaga','luto'].forEach(tipo=>{
+['materia','vaga','luto','evento'].forEach(tipo=>{
  const form=$('#form-'+tipo);const btn=form.querySelector('button[type=submit]');
  const box=document.createElement('div');box.className='agendar-box';
  box.innerHTML=`<label style="margin-top:0">Quando publicar?</label>
@@ -445,7 +499,9 @@ async function coletar(tipo){
   d.fotoAlt='Arte de luto do Tambaú Online em memória de '+c.nome+(c.idade?', '+c.idade+' anos':'');
   d.fotoLegenda='';d.fotoCredito=d.fotoCredito||(c.funeraria+' / família');
   d.fonte=c.funeraria}
- const fileInput=tipo==='materia'?$('#foto-materia'):null;
+ if(tipo==='evento'){d.tipo='evento';d.arte=$('#form-evento [name=arte]').checked;
+  d.fotoAlt=d.titulo;atualizarQuandoEvento();d.quando=$('#evento-quando').value.trim()}
+ const fileInput=tipo==='materia'?$('#foto-materia'):tipo==='evento'?$('#foto-evento'):null;
  if(fileInput&&fileInput.files[0]){
   const hero=await redimensionar(fileInput.files[0],1280);
   const og=await redimensionar(fileInput.files[0],1200,630);
@@ -455,6 +511,19 @@ async function coletar(tipo){
  return d}
 document.querySelectorAll('[data-previa]').forEach(b=>b.onclick=async()=>{
  const d=await coletar(b.dataset.previa);
+ if(b.dataset.previa==='evento'){
+  const agE=(()=>{try{return agendamentoEscolhido('evento')}catch(e){return null}})();
+  $('#previa').srcdoc=`<body style="font-family:system-ui;max-width:480px;margin:0 auto;padding:20px;color:#16202e;background:#f4f6fa">
+   <h1 style="color:#031b3c;font-size:1.3rem">Eventos em Tambaú</h1>
+   ${agE?`<p style="background:#fff7e6;border:1px solid #f0d48a;border-radius:10px;padding:10px 12px"><b>Agendado:</b> entra na agenda ${fmtQuando(agE)}.</p>`:''}
+   <article style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(3,27,60,.08)">
+   ${d.fotoHero?`<img src="data:image/jpeg;base64,${d.fotoHero}" style="width:100%;height:auto;${d.arte?'object-fit:contain;background:#031b3c':''}">`:''}
+   <div style="padding:16px 18px"><div style="font-weight:800;color:#d81f26">${d.quando||''}</div>
+   <h2 style="color:#031b3c;margin:6px 0">${d.titulo||''}</h2>
+   <div style="color:#5b6b7d">${d.onde||''}</div><p>${d.resumo||''}</p>
+   ${d.fotoCredito?`<p style="color:#8fa1b5;font-size:.8rem">Foto: ${d.fotoCredito}</p>`:''}
+   </div></article></body>`;
+  $('#previa-box').hidden=false;$('#previa-box').scrollIntoView({behavior:'smooth'});return}
  const foto=d.fotoHero?`<img src="data:image/jpeg;base64,${d.fotoHero}" style="width:100%;height:auto;border-radius:12px"><p style="color:#5b6b7d;font-size:.85rem">${d.fotoLegenda||''} Foto: ${d.fotoCredito||'Tambaú Online'}.</p>`:'';
  const blocos=(d.texto||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean)
   .map(p=>p.startsWith('## ')?`<h2>${p.slice(3)}</h2>`:`<p>${p}</p>`);
@@ -468,7 +537,7 @@ document.querySelectorAll('[data-previa]').forEach(b=>b.onclick=async()=>{
   <h1 style="color:#031b3c">${d.titulo||''}</h1><p style="color:#5b6b7d;font-size:1.05rem">${d.resumo||''}</p>
   <p style="color:#5b6b7d;font-size:.85rem">Por Tambaú Online</p>${agPrevia?`<p style="background:#fff7e6;border:1px solid #f0d48a;border-radius:10px;padding:10px 12px"><b>Agendado:</b> vai ao ar ${fmtQuando(agPrevia)}.</p>`:''}${foto}${paras}</body>`;
  $('#previa-box').hidden=false;$('#previa-box').scrollIntoView({behavior:'smooth'})});
-['materia','vaga','luto'].forEach(tipo=>{
+['materia','vaga','luto','evento'].forEach(tipo=>{
  $('#form-'+tipo).onsubmit=async e=>{e.preventDefault();
   let quando;try{quando=agendamentoEscolhido(tipo)}catch(err){msg($('#painel-msg'),err.message,'erro');return}
   if(!confirm(quando?'Agendar para '+fmtQuando(quando)+'?':'Publicar agora no site?'))return;
@@ -481,11 +550,98 @@ document.querySelectorAll('[data-previa]').forEach(b=>b.onclick=async()=>{
     carregarFila()}
    else{const out=await api('/publicar',d);
     msg($('#painel-msg'),`Publicado! <a href="${out.url}" target="_blank"><b>Abrir no site</b></a> (pode levar 1-2 min para aparecer).`,'ok')}
-   e.target.reset();document.querySelectorAll('[id^=fotos-corpo-]').forEach(x=>x.innerHTML='');document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10));
+   e.target.reset();document.querySelectorAll('[id^=fotos-corpo-]').forEach(x=>x.innerHTML='');document.querySelectorAll('input[type=date]').forEach(i=>{if(i.id!=='evento-fim')i.value=new Date().toISOString().slice(0,10)});quandoEditado=false;
    e.target.querySelector('input[value=agora]').checked=true;
    e.target.querySelector('.quando-detalhe').hidden=true;
   }catch(err){msg($('#painel-msg'),err.message,'erro')}
   btn.disabled=false;btn.textContent=btn.dataset.rotulo||'Publicar'}});
+
+// ===== Eventos =====
+let quandoEditado=false;
+$('#evento-quando').addEventListener('input',()=>{quandoEditado=$('#evento-quando').value.trim()!==''});
+function atualizarQuandoEvento(){
+ if(quandoEditado)return;
+ const ini=$('#evento-inicio').value,fim=$('#evento-fim').value,hor=$('#evento-horario').value.trim();
+ if(!ini)return;
+ const fmt=iso=>{const d=dataObj(iso);return DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]};
+ let q=(fim&&fim!==ini)?('De '+fmt(ini)+' a '+fmt(fim)):fmt(ini);
+ q=q.charAt(0).toUpperCase()+q.slice(1);
+ if(hor)q+=', '+hor;
+ $('#evento-quando').value=q}
+['evento-inicio','evento-fim','evento-horario'].forEach(id=>{
+ $('#'+id).addEventListener('input',atualizarQuandoEvento);
+ $('#'+id).addEventListener('change',atualizarQuandoEvento)});
+$('#foto-evento').addEventListener('change',e=>{const f=e.target.files[0];const img=$('#evento-foto-thumb');
+ if(f){img.src=URL.createObjectURL(f);img.hidden=false}else img.hidden=true});
+async function carregarEventos(){
+ const lista=$('#eventos-lista');if(!token)return;
+ try{const out=await api('/eventos');
+  if(!out.eventos.length){lista.innerHTML='<p class="sub">Nenhum evento na agenda.</p>';return}
+  lista.innerHTML=out.eventos.map((e,i)=>`<div class="evento-item${e.passado?' passado':''}">
+   <div class="quando">${e.quando}${e.passado?' · já aconteceu':''}</div>
+   <div><b>${e.titulo}</b></div>
+   <small class="dica">${e.onde||''}</small>
+   <button type="button" class="btn remover" data-evento-remover="${i}">Remover da agenda</button>
+  </div>`).join('');
+  lista.querySelectorAll('[data-evento-remover]').forEach(b=>b.onclick=async()=>{
+   const e=out.eventos[Number(b.dataset.eventoRemover)];
+   if(!confirm('Remover "'+e.titulo+'" da agenda de eventos?'))return;b.disabled=true;
+   try{await api('/eventos/remover',{titulo:e.titulo,inicio:e.inicio});
+    msg($('#painel-msg'),'Evento removido da agenda.','ok')}
+   catch(err){msg($('#painel-msg'),err.message,'erro')}carregarEventos()});
+ }catch(e){lista.innerHTML='<p class="sub">Não consegui carregar os eventos ('+e.message+').</p>'}}
+$('#eventos-atualizar').onclick=carregarEventos;
+
+// ===== Destaques da home =====
+let destMaterias=[];
+const DEST_ROTULOS=['Destaque maior','Menor 1','Menor 2','Menor 3'];
+async function carregarDestaques(){
+ const box=$('#destaques-posicoes');if(!token)return;
+ box.innerHTML='<p class="sub">Carregando…</p>';
+ try{const out=await api('/destaques');
+  destMaterias=out.materias;
+  box.innerHTML=DEST_ROTULOS.map((rot,i)=>`<div class="dest-pos">
+   <label style="margin-top:0">${rot}</label>
+   <select data-dest-pos="${i}">
+    <option value="">— escolher —</option>
+    ${destMaterias.map(m=>`<option value="${m.slug}"${out.atuais[i]===m.slug?' selected':''}${m.editoria==='luto'?' disabled':''}>${m.editoriaNome} · ${m.titulo}${m.editoria==='luto'?' (luto não entra)':''}</option>`).join('')}
+   </select></div>`).join('');
+  box.querySelectorAll('select').forEach(sel=>sel.onchange=previaDestaques);
+  previaDestaques();
+ }catch(e){box.innerHTML='<p class="sub">Não consegui carregar os destaques ('+e.message+').</p>'}}
+function destEscolhidas(){
+ return [...document.querySelectorAll('[data-dest-pos]')].map(sel=>
+  destMaterias.find(m=>m.slug===sel.value)||null)}
+function previaDestaques(){
+ const esc4=destEscolhidas();const box=$('#destaques-previa');
+ if(esc4.some(x=>!x)){box.innerHTML='<div class="aviso">Escolha as 4 posições para ver a prévia.</div>';return}
+ const slugs=esc4.map(x=>x.slug);
+ if(new Set(slugs).size!==4){box.innerHTML='<div class="erro">A mesma matéria está em duas posições. Troque uma delas.</div>';return}
+ const foto=x=>x.foto?`<img src="../${x.foto}" alt="">`:'';
+ box.innerHTML=`<label>Prévia da home</label><div class="prev-home">
+  <div class="maior">${foto(esc4[0])}<span class="etq">${esc4[0].editoriaNome}</span>
+   <h2>${esc4[0].titulo}</h2><p>${esc4[0].resumo}</p>
+   ${esc4[0].credito?`<small>${esc4[0].credito}</small>`:''}</div>
+  ${esc4.slice(1).map(x=>`<div class="menor">${foto(x)}<div>
+   <span class="etq">${x.editoriaNome}</span><h3>${x.titulo}</h3>
+   <p style="color:var(--muted);font-size:.9rem">${x.resumo}</p>
+   ${x.credito?`<small class="dica">${x.credito}</small>`:''}</div></div>`).join('')}
+ </div>`}
+$('#destaques-salvar').onclick=async()=>{
+ const esc4=destEscolhidas();
+ if(esc4.some(x=>!x)){msg($('#painel-msg'),'Escolha as 4 posições antes de salvar.','erro');return}
+ if(new Set(esc4.map(x=>x.slug)).size!==4){
+  msg($('#painel-msg'),'A mesma matéria não pode ocupar duas posições.','erro');return}
+ if(esc4.some(x=>x.editoria==='luto')){
+  msg($('#painel-msg'),'Nota de luto não entra nos destaques, pelo padrão sóbrio.','erro');return}
+ if(!confirm('Salvar estes destaques na home agora?'))return;
+ const b=$('#destaques-salvar');b.disabled=true;b.textContent='Salvando…';
+ try{const out=await api('/destaques/salvar',{slugs:esc4.map(x=>x.slug)});
+  msg($('#painel-msg'),`Destaques salvos! <a href="${out.url}" target="_blank"><b>Abrir a home</b></a> (pode levar 1-2 min).`,'ok')}
+ catch(e){msg($('#painel-msg'),e.message,'erro')}
+ b.disabled=false;b.textContent='Salvar destaques'};
+$('#destaques-atualizar').onclick=carregarDestaques;
+
 </script>
 </body>
 </html>
