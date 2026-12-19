@@ -34,6 +34,11 @@ textarea{min-height:180px}
 iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:14px}
 [hidden]{display:none!important}
 small.dica{color:var(--muted);display:block;margin-top:4px}
+.foto-corpo{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:#fbfcfe}
+.foto-corpo img{width:100%;height:auto;border-radius:8px}
+.foto-corpo .linha{display:flex;gap:8px}.foto-corpo .linha>*{flex:1}
+.btn.secundario{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.remover{background:#fff;color:var(--red);border:1px solid #f3b3b3;padding:10px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -66,6 +71,11 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <label>Foto</label><input type="file" id="foto-materia" accept="image/*">
       <label>Legenda da foto</label><input name="fotoLegenda">
       <label>Crédito da foto</label><input name="fotoCredito" placeholder="Ex.: Tambaú Online">
+
+      <label>Fotos no corpo da matéria (opcional)</label>
+      <small class="dica">Adicione quantas quiser. Em cada foto, escolha após qual parágrafo ela entra (0 = antes do primeiro). Legenda e crédito são opcionais.</small>
+      <div id="fotos-corpo-materia"></div>
+      <button type="button" class="btn secundario" data-add-foto="materia">+ Adicionar foto no corpo</button>
       <label>Fonte</label><input name="fonte" placeholder="Ex.: Prefeitura de Tambaú">
       <label>Data</label><input type="date" name="data" required>
       <button type="button" class="btn" data-previa="materia">Ver prévia</button>
@@ -94,6 +104,11 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
       <label>Texto da nota</label><textarea name="texto" required></textarea>
       <label>Foto (opcional, com autorização)</label><input type="file" id="foto-luto" accept="image/*">
       <label>Crédito da foto</label><input name="fotoCredito" placeholder="Ex.: Funerária Tambaú / família">
+
+      <label>Fotos no corpo da nota (opcional)</label>
+      <small class="dica">Adicione quantas quiser. Em cada foto, escolha após qual parágrafo ela entra (0 = antes do primeiro). Legenda e crédito são opcionais.</small>
+      <div id="fotos-corpo-luto"></div>
+      <button type="button" class="btn secundario" data-add-foto="luto">+ Adicionar foto no corpo</button>
       <label>Fonte</label><input name="fonte" placeholder="Ex.: Organização Caliman">
       <label>Data</label><input type="date" name="data" required>
       <button type="button" class="btn" data-previa="luto">Ver prévia</button>
@@ -136,6 +151,31 @@ function redimensionar(file,largura,altura){
     c.getContext('2d').drawImage(img,0,0,c.width,c.height)}
    res({b64:c.toDataURL('image/jpeg',0.85).split(',')[1],w:c.width,h:c.height})};
   img.onerror=rej;img.src=URL.createObjectURL(file)})}
+function contarParagrafos(tipo){const t=$('#form-'+tipo+' textarea[name=texto]').value;
+ return Math.max(1,t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).length)}
+document.querySelectorAll('[data-add-foto]').forEach(b=>b.onclick=()=>{
+ const tipo=b.dataset.addFoto;const box=document.createElement('div');box.className='foto-corpo';
+ const n=contarParagrafos(tipo);
+ box.innerHTML=`<label>Foto</label><input type="file" accept="image/*" class="fc-arquivo">
+  <img class="fc-thumb" hidden alt="Foto escolhida">
+  <label>Legenda (opcional)</label><input class="fc-legenda">
+  <label>Crédito (opcional)</label><input class="fc-credito" placeholder="Ex.: Tambaú Online">
+  <label>Entrar após o parágrafo</label>
+  <select class="fc-posicao">${Array.from({length:n+1},(_,i)=>`<option value="${i}"${i===n?' selected':''}>${i===0?'Antes do primeiro':i}</option>`).join('')}</select>
+  <button type="button" class="btn remover">Remover esta foto</button>`;
+ box.querySelector('.fc-arquivo').onchange=e=>{const f=e.target.files[0];if(!f)return;
+  const img=box.querySelector('.fc-thumb');img.src=URL.createObjectURL(f);img.hidden=false};
+ box.querySelector('.remover').onclick=()=>box.remove();
+ $('#fotos-corpo-'+tipo).appendChild(box)});
+async function coletarFotosCorpo(tipo){
+ const fotos=[];
+ for(const box of document.querySelectorAll('#fotos-corpo-'+tipo+' .foto-corpo')){
+  const file=box.querySelector('.fc-arquivo').files[0];if(!file)continue;
+  const r=await redimensionar(file,1280);
+  fotos.push({b64:r.b64,w:r.w,h:r.h,legenda:box.querySelector('.fc-legenda').value.trim(),
+   credito:box.querySelector('.fc-credito').value.trim(),
+   posicao:Number(box.querySelector('.fc-posicao').value)})}
+ return fotos}
 async function coletar(tipo){
  const f=$('#form-'+tipo);const d={tipo:tipo==='vaga'?'vaga':'materia'};
  new FormData(f).forEach((v,k)=>d[k]=v);
@@ -146,11 +186,17 @@ async function coletar(tipo){
   const og=await redimensionar(fileInput.files[0],1200,630);
   d.fotoHero=hero.b64;d.fotoW=hero.w;d.fotoH=hero.h;d.fotoOg=og.b64;
   d.fotoAlt=d.titulo}
+ if(tipo==='materia'||tipo==='luto')d.fotosCorpo=await coletarFotosCorpo(tipo);
  return d}
 document.querySelectorAll('[data-previa]').forEach(b=>b.onclick=async()=>{
  const d=await coletar(b.dataset.previa);
  const foto=d.fotoHero?`<img src="data:image/jpeg;base64,${d.fotoHero}" style="width:100%;height:auto;border-radius:12px"><p style="color:#5b6b7d;font-size:.85rem">${d.fotoLegenda||''} Foto: ${d.fotoCredito||'Tambaú Online'}.</p>`:'';
- const paras=(d.texto||'').split(/\n\s*\n/).map(p=>p.startsWith('## ')?`<h2>${p.slice(3)}</h2>`:`<p>${p}</p>`).join('');
+ const blocos=(d.texto||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean)
+  .map(p=>p.startsWith('## ')?`<h2>${p.slice(3)}</h2>`:`<p>${p}</p>`);
+ (d.fotosCorpo||[]).slice().sort((a,b)=>a.posicao-b.posicao).forEach(f=>{
+  const i=Math.max(0,Math.min(blocos.length,f.posicao));
+  blocos.splice(i,0,`<figure style="margin:18px 0"><img src="data:image/jpeg;base64,${f.b64}" style="width:100%;height:auto;border-radius:12px"><figcaption style="color:#5b6b7d;font-size:.85rem">${f.legenda||''} Foto: ${f.credito||'Tambaú Online'}.</figcaption></figure>`)});
+ const paras=blocos.join('');
  $('#previa').srcdoc=`<body style="font-family:system-ui;max-width:680px;margin:0 auto;padding:20px;color:#16202e">
   <span style="background:#1d5fc4;color:#fff;padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:800;text-transform:uppercase">${d.editoria||''}</span>
   <h1 style="color:#031b3c">${d.titulo||''}</h1><p style="color:#5b6b7d;font-size:1.05rem">${d.resumo||''}</p>
@@ -165,7 +211,7 @@ document.querySelectorAll('[data-previa]').forEach(b=>b.onclick=async()=>{
     headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(d)});
    const out=await r.json();if(!r.ok)throw new Error(out.erro||'Falha ao publicar');
    msg($('#painel-msg'),`Publicado! <a href="${out.url}" target="_blank"><b>Abrir no site</b></a> (pode levar 1-2 min para aparecer).`,'ok');
-   e.target.reset();document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10));
+   e.target.reset();document.querySelectorAll('[id^=fotos-corpo-]').forEach(x=>x.innerHTML='');document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10));
   }catch(err){msg($('#painel-msg'),err.message,'erro')}
   btn.disabled=false;btn.textContent='Publicar'}});
 </script>
