@@ -98,20 +98,43 @@ small.dica{color:var(--muted);display:block;margin-top:4px}
 
     <form id="form-luto" class="card" hidden>
       <h1>Nota de luto</h1>
-      <div class="aviso">Padrão do portal: arte própria e sóbria, fonte atribuída (funerária/família) e foto só com autorização.</div>
-      <label>Título</label><input name="titulo" required placeholder="Luto em Tambaú: morre Nome, aos XX anos">
-      <label>Resumo</label><textarea name="resumo" style="min-height:70px" required></textarea>
-      <label>Texto da nota</label><textarea name="texto" required></textarea>
-      <label>Foto (opcional, com autorização)</label><input type="file" id="foto-luto" accept="image/*">
-      <label>Crédito da foto</label><input name="fotoCredito" placeholder="Ex.: Funerária Tambaú / família">
-
+      <div class="aviso">Preencha os campos: o título, o texto padrão e a arte sóbria do portal são montados sozinhos. Você pode editar o texto antes de publicar. Arte própria do Tambaú Online, nunca a da funerária.</div>
+      <label>Nome completo</label><input name="lutoNome" required placeholder="Ex.: Maria Joana Ribeiro dos Reis">
+      <div class="foto-corpo"><div class="linha">
+        <div><label>Idade (anos)</label><input name="lutoIdade" type="number" min="0" max="130" placeholder="Ex.: 91"></div>
+        <div><label>Ele / Ela</label><select name="lutoSexo"><option value="ela">Ela</option><option value="ele">Ele</option></select></div>
+      </div><div class="linha">
+        <div><label>Data de nascimento (opcional)</label><input name="lutoNascimento" type="date"></div>
+        <div><label>Data do falecimento</label><input name="lutoFalecimento" type="date"></div>
+      </div></div>
+      <label>Funerária / fonte da nota</label>
+      <select name="lutoFuneraria"><option>Organização de Luto Caliman</option><option>Funerária Tambaú</option><option value="outra">Outra (escrever abaixo)</option></select>
+      <input name="lutoFunerariaOutra" placeholder="Nome da funerária/fonte" hidden style="margin-top:8px">
+      <label>Local da cerimônia de despedida / velório</label><input name="lutoVelorioLocal" placeholder="Ex.: Memorial Caliman de Tambaú">
+      <div class="foto-corpo"><div class="linha">
+        <div><label>Data do velório (opcional)</label><input name="lutoVelorioData" type="date"></div>
+        <div><label>Horário do velório (opcional)</label><input name="lutoVelorioHora" type="time"></div>
+      </div></div>
+      <label>Local do sepultamento</label><input name="lutoSepLocal" value="Cemitério Municipal de Tambaú">
+      <div class="foto-corpo"><div class="linha">
+        <div><label>Data do sepultamento</label><input name="lutoSepData" type="date"></div>
+        <div><label>Horário do sepultamento</label><input name="lutoSepHora" type="time"></div>
+      </div></div>
+      <label>Familiares que deixam (opcional)</label><input name="lutoFamiliares" placeholder="Ex.: deixa esposo, três filhos e netos">
+      <label>Foto do falecido (opcional, da nota/família)</label><input type="file" id="foto-luto" accept="image/*">
+      <img id="luto-foto-thumb" hidden alt="Foto escolhida" style="width:140px;height:auto;border-radius:10px;margin-top:8px">
+      <label>Crédito da foto</label><input name="fotoCredito" id="luto-foto-credito" placeholder="Ex.: Organização Caliman / família">
+      <label>Observações livres (opcional, entra no texto)</label><textarea name="lutoObs" style="min-height:70px"></textarea>
+      <label>Título (montado sozinho, pode editar)</label><input name="titulo" id="luto-titulo" required>
+      <label>Resumo (montado sozinho, pode editar)</label><textarea name="resumo" id="luto-resumo" style="min-height:70px" required></textarea>
+      <label>Texto padrão (montado sozinho, pode editar)</label><textarea name="texto" id="luto-texto" required></textarea>
+      <small class="dica">Se editar título, resumo ou texto na mão, eles param de se atualizar sozinhos. Apague o campo para voltar ao automático.</small>
       <label>Fotos no corpo da nota (opcional)</label>
-      <small class="dica">Adicione quantas quiser. Em cada foto, escolha após qual parágrafo ela entra (0 = antes do primeiro). Legenda e crédito são opcionais.</small>
       <div id="fotos-corpo-luto"></div>
       <button type="button" class="btn secundario" data-add-foto="luto">+ Adicionar foto no corpo</button>
-      <label>Fonte</label><input name="fonte" placeholder="Ex.: Organização Caliman">
-      <label>Data</label><input type="date" name="data" required>
-      <button type="button" class="btn" data-previa="luto">Ver prévia</button>
+      <label>Data da publicação</label><input type="date" name="data" required>
+      <button type="button" class="btn" data-previa="luto">Ver prévia e arte</button>
+      <div id="luto-arte-box"></div>
       <button type="submit" class="btn vermelho">Publicar nota</button>
     </form>
 
@@ -128,6 +151,7 @@ function msg(el,html,cls){el.innerHTML=html?`<div class="${cls||'aviso'}">${html
 function mostrarPainel(){$('#tela-login').hidden=true;$('#tela-painel').hidden=false;$('#sair').hidden=false;
  document.querySelectorAll('input[type=date]').forEach(i=>i.value=new Date().toISOString().slice(0,10))}
 if(token)mostrarPainel();
+atualizarLuto();
 $('#sair').onclick=()=>{sessionStorage.removeItem('tambau_token');location.reload()};
 $('#entrar').onclick=async()=>{
  const b=$('#entrar');b.disabled=true;b.textContent='Entrando…';
@@ -176,11 +200,155 @@ async function coletarFotosCorpo(tipo){
    credito:box.querySelector('.fc-credito').value.trim(),
    posicao:Number(box.querySelector('.fc-posicao').value)})}
  return fotos}
+
+// ===== Luto: texto padrão + arte automática =====
+const DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function dataObj(s){if(!s)return null;const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)}
+function diaSemanaData(s){const d=dataObj(s);return d?DIAS[d.getDay()]+' ('+d.getDate()+')':''}
+function dataExtenso(s){const d=dataObj(s);return d?d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear():''}
+function dataCurta(s){const d=dataObj(s);return d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear():''}
+function horaBR(s){if(!s)return'';const[a,m]=s.split(':');return Number(a)+'h'+(m==='00'?'':m)}
+function hojeISO(){return new Date().toISOString().slice(0,10)}
+function lutoCampos(){const f=$('#form-luto');const g=n=>f.querySelector('[name='+n+']').value.trim();
+ const fun=g('lutoFuneraria')==='outra'?(g('lutoFunerariaOutra')||'funerária responsável'):g('lutoFuneraria');
+ return{nome:g('lutoNome'),idade:g('lutoIdade'),sexo:g('lutoSexo'),nasc:g('lutoNascimento'),falec:g('lutoFalecimento'),
+  funeraria:fun,velLocal:g('lutoVelorioLocal'),velData:g('lutoVelorioData'),velHora:g('lutoVelorioHora'),
+  sepLocal:g('lutoSepLocal'),sepData:g('lutoSepData'),sepHora:g('lutoSepHora'),familiares:g('lutoFamiliares'),obs:g('lutoObs')}}
+function lutoTexto(c){
+ const pron=c.sexo==='ele'?'Ele':'Ela';
+ const titulo='Luto em Tambaú: morre '+(c.nome||'[nome]')+(c.idade?', aos '+c.idade+' anos':'');
+ const quando=c.falec?(c.falec===hojeISO()?'nesta '+diaSemanaData(c.falec):'na '+diaSemanaData(c.falec)):'';
+ let p1='TAMBAÚ — Morreu '+(quando?quando+' ':'')+(c.nome||'[nome]')+(c.idade?', aos '+c.idade+' anos':'')+'.';
+ if(c.nasc)p1+=' '+pron+' nasceu em '+dataExtenso(c.nasc)+'.';
+ if(c.familiares)p1+=' '+pron+' '+c.familiares.replace(/\.$/,'')+'.';
+ let p2='Segundo a nota divulgada pela '+c.funeraria;
+ const sepFuturo=c.sepData&&c.sepData>=hojeISO();
+ if(c.velLocal){const velFuturo=c.velData?c.velData>=hojeISO():sepFuturo;
+  p2+=', a cerimônia de despedida '+(velFuturo?'está sendo realizada':'foi realizada')+' no '+c.velLocal;
+  if(c.velHora)p2+=', a partir das '+horaBR(c.velHora);
+  p2+=sepFuturo?', e o sepultamento ocorrerá':', e o sepultamento ocorreu'}
+ else p2+=sepFuturo?', o sepultamento ocorrerá':', o sepultamento ocorreu';
+ if(c.sepData)p2+=(sepFuturo?' nesta ':' na ')+diaSemanaData(c.sepData);
+ if(c.sepHora)p2+=', às '+horaBR(c.sepHora);
+ if(c.sepLocal)p2+=', no '+c.sepLocal;
+ p2+='.';
+ const paras=[p1,p2];
+ if(c.obs)paras.push(c.obs);
+ paras.push('A causa da morte não foi divulgada na nota.');
+ paras.push('O Tambaú Online se solidariza com familiares e amigos neste momento de dor.');
+ paras.push('Fonte: nota de falecimento da '+c.funeraria+', publicada em '+dataCurta(hojeISO())+'.');
+ let resumo=(c.nome||'[nome]')+' morreu '+(quando?quando:'')+(c.idade?', aos '+c.idade+' anos':'')+'.';
+ if(c.velLocal)resumo+=' A cerimônia de despedida é no '+c.velLocal;
+ if(c.sepData||c.sepHora){resumo+=(c.velLocal?' e o sepultamento':' O sepultamento')+(sepFuturo?' será':' foi');
+  if(c.sepData)resumo+=(sepFuturo?' nesta ':' na ')+diaSemanaData(c.sepData);
+  if(c.sepHora)resumo+=', às '+horaBR(c.sepHora);
+  if(c.sepLocal)resumo+=', no '+c.sepLocal}
+ resumo+=', segundo a '+c.funeraria+'.';
+ return{titulo,resumo,texto:paras.join('\n\n')}}
+const lutoEditado={};
+['titulo','resumo','texto'].forEach(k=>{const el=$('#luto-'+k);
+ el.addEventListener('input',()=>{lutoEditado[k]=el.value.trim()!==''})});
+function atualizarLuto(){const c=lutoCampos();const t=lutoTexto(c);
+ ['titulo','resumo','texto'].forEach(k=>{if(!lutoEditado[k])$('#luto-'+k).value=t[k]});
+ const cred=$('#luto-foto-credito');
+ if(!cred.value)cred.placeholder='Ex.: '+c.funeraria+' / família'}
+document.querySelectorAll('#form-luto input,#form-luto select,#form-luto textarea').forEach(el=>{
+ if(['luto-titulo','luto-resumo','luto-texto'].includes(el.id))return;
+ el.addEventListener('input',atualizarLuto);el.addEventListener('change',atualizarLuto)});
+$('#form-luto [name=lutoFuneraria]').addEventListener('change',e=>{
+ $('#form-luto [name=lutoFunerariaOutra]').hidden=e.target.value!=='outra';atualizarLuto()});
+$('#foto-luto').addEventListener('change',e=>{const f=e.target.files[0];const img=$('#luto-foto-thumb');
+ if(f){img.src=URL.createObjectURL(f);img.hidden=false}else img.hidden=true});
+function carregarImagem(file){return new Promise((res,rej)=>{const img=new Image();
+ img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(file)})}
+function quebrarTexto(ctx,texto,maxw){const linhas=[];let cur='';
+ for(const wd of texto.split(/\s+/)){const t=(cur+' '+wd).trim();
+  if(ctx.measureText(t).width<=maxw)cur=t;else{if(cur)linhas.push(cur);cur=wd}}
+ if(cur)linhas.push(cur);return linhas}
+function centro(ctx,y,texto,fonte,cor,W){ctx.font=fonte;ctx.fillStyle=cor;ctx.textAlign='center';
+ ctx.fillText(texto,W/2,y);return y}
+async function gerarArteLuto(W,H,story){
+ const c=lutoCampos();const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const ctx=cv.getContext('2d');const grad=ctx.createLinearGradient(0,0,0,H);
+ grad.addColorStop(0,'#02142e');grad.addColorStop(1,'#072a54');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(140,170,210,.35)';ctx.lineWidth=2;ctx.beginPath();
+ ctx.ellipse(W/2,H*1.02,W*0.95,H*0.42,0,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
+ const MUTED='#becde1';let y=story?150:86;
+ centro(ctx,y,'L U T O','700 56px Archivo, sans-serif',MUTED,W);y+=34;
+ ctx.strokeStyle=MUTED;ctx.beginPath();ctx.moveTo(W/2-130,y);ctx.lineTo(W/2+130,y);ctx.stroke();y+=52;
+ const file=$('#foto-luto').files[0];
+ if(file){const img=await carregarImagem(file);
+  let pw=story?470:330,ph=Math.round(pw*img.height/img.width);
+  const maxPh=story?560:430;if(ph>maxPh){ph=maxPh;pw=Math.round(ph*img.width/img.height)}
+  const x=(W-pw)/2,r=42;
+  ctx.save();ctx.beginPath();ctx.roundRect(x,y,pw,ph,r);ctx.clip();
+  ctx.drawImage(img,x,y,pw,ph);ctx.restore();
+  ctx.strokeStyle='#e1ebf8';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(x-3,y-3,pw+6,ph+6,r+4);ctx.stroke();
+  y+=ph+52;
+  const cred=$('#luto-foto-credito').value.trim()||(c.funeraria+' / família');
+  centro(ctx,y,'Foto: '+cred,'400 34px "Public Sans", sans-serif',MUTED,W);y+=64}
+ else y+=30;
+ ctx.font='700 '+(story?80:68)+'px Georgia, serif';
+ for(const ln of quebrarTexto(ctx,c.nome||'[nome]',940)){centro(ctx,y,ln,ctx.font,'#ffffff',W);y+=(story?92:80)}
+ if(c.idade){centro(ctx,y+8,c.idade+' anos','400 52px Georgia, serif',MUTED,W);y+=78}
+ const datas=[c.nasc?dataCurta(c.nasc):'',c.falec?dataCurta(c.falec):''].filter(Boolean).join('  –  ');
+ if(datas){centro(ctx,y+8,datas,'400 46px "Public Sans", sans-serif',MUTED,W);y+=84}
+ ctx.strokeStyle=MUTED;ctx.beginPath();ctx.moveTo(W/2-210,y);ctx.lineTo(W/2+210,y);ctx.stroke();y+=70;
+ const linhas=[];
+ if(c.velLocal)linhas.push('Cerimônia de despedida no '+c.velLocal+(c.velHora?', a partir das '+horaBR(c.velHora):''));
+ if(c.sepData||c.sepHora||c.sepLocal){let s='Sepultamento';
+  if(c.sepData)s+=(c.sepData>=hojeISO()?' nesta ':' na ')+diaSemanaData(c.sepData);
+  if(c.sepHora)s+=', às '+horaBR(c.sepHora);
+  if(c.sepLocal)s+=', no '+c.sepLocal;linhas.push(s)}
+ for(const ln of linhas){ctx.font='400 '+(story?44:39)+'px "Public Sans", sans-serif';
+  for(const parte of quebrarTexto(ctx,ln,900)){centro(ctx,y,parte,ctx.font,'#ffffff',W);y+=(story?58:52)}y+=26}
+ centro(ctx,H-(story?90:60),'T A M B A Ú   O N L I N E','700 42px Archivo, sans-serif',MUTED,W);
+ return cv}
+async function gerarOgLuto(){
+ const c=lutoCampos();const W=1200,H=630;const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const ctx=cv.getContext('2d');const grad=ctx.createLinearGradient(0,0,0,H);
+ grad.addColorStop(0,'#02142e');grad.addColorStop(1,'#072a54');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ const MUTED='#becde1';const file=$('#foto-luto').files[0];let tx=90;
+ if(file){const img=await carregarImagem(file);
+  let pw=320,ph=Math.round(pw*img.height/img.width);
+  if(ph>470){ph=470;pw=Math.round(ph*img.width/img.height)}
+  ctx.save();ctx.beginPath();ctx.roundRect(90,80,pw,ph,36);ctx.clip();ctx.drawImage(img,90,80,pw,ph);ctx.restore();
+  ctx.strokeStyle='#e1ebf8';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(87,77,pw+6,ph+6,40);ctx.stroke();tx=90+pw+70}
+ ctx.textAlign='left';ctx.fillStyle=MUTED;ctx.font='700 44px Archivo, sans-serif';
+ ctx.fillText('L U T O',tx,130);ctx.strokeStyle=MUTED;ctx.beginPath();ctx.moveTo(tx,156);ctx.lineTo(tx+180,156);ctx.stroke();
+ let y=238;ctx.font='700 64px Georgia, serif';
+ for(const ln of quebrarTexto(ctx,c.nome||'[nome]',W-tx-70)){ctx.fillStyle='#fff';ctx.fillText(ln,tx,y);y+=80}
+ if(c.idade){ctx.fillStyle=MUTED;ctx.font='400 48px Georgia, serif';ctx.fillText(c.idade+' anos',tx,y+16)}
+ ctx.fillStyle=MUTED;ctx.font='700 34px Archivo, sans-serif';ctx.fillText('TAMBAÚ ONLINE',tx,560);
+ return cv}
+let artesLuto={};
+async function prepararArtesLuto(){
+ const feed=await gerarArteLuto(1080,1350,false);
+ const story=await gerarArteLuto(1080,1920,true);
+ const og=await gerarOgLuto();
+ artesLuto={feed:feed.toDataURL('image/jpeg',0.9),story:story.toDataURL('image/jpeg',0.9),og:og.toDataURL('image/jpeg',0.9)};
+ const slug='arte-luto-'+(lutoCampos().nome||'nota').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+ $('#luto-arte-box').innerHTML=`<label>Arte no padrão do portal (gerada sozinha)</label>
+  <img src="${artesLuto.feed}" style="width:100%;max-width:340px;height:auto;border-radius:12px" alt="Arte de luto gerada">
+  <div class="foto-corpo"><div class="linha">
+   <a class="btn secundario" style="text-align:center;text-decoration:none" href="${artesLuto.feed}" download="${slug}-feed.jpg">Baixar arte feed</a>
+   <a class="btn secundario" style="text-align:center;text-decoration:none" href="${artesLuto.story}" download="${slug}-story.jpg">Baixar arte story</a>
+  </div><small class="dica">A arte do feed entra como imagem principal da nota e a de compartilhamento (WhatsApp/Facebook) é gerada junto. Baixe a de story para Instagram e status do Canal.</small></div>`;
+ return artesLuto}
+
 async function coletar(tipo){
  const f=$('#form-'+tipo);const d={tipo:tipo==='vaga'?'vaga':'materia'};
  new FormData(f).forEach((v,k)=>d[k]=v);
  if(tipo==='luto')d.editoria='Luto';
- const fileInput=tipo==='materia'?$('#foto-materia'):tipo==='luto'?$('#foto-luto'):null;
+ if(tipo==='luto'){atualizarLuto();const artes=await prepararArtesLuto();
+  d.titulo=$('#luto-titulo').value;d.resumo=$('#luto-resumo').value;d.texto=$('#luto-texto').value;
+  d.fotoHero=artes.feed.split(',')[1];d.fotoW=1080;d.fotoH=1350;d.fotoOg=artes.og.split(',')[1];
+  const c=lutoCampos();
+  d.fotoAlt='Arte de luto do Tambaú Online em memória de '+c.nome+(c.idade?', '+c.idade+' anos':'');
+  d.fotoLegenda='';d.fotoCredito=d.fotoCredito||(c.funeraria+' / família');
+  d.fonte=c.funeraria}
+ const fileInput=tipo==='materia'?$('#foto-materia'):null;
  if(fileInput&&fileInput.files[0]){
   const hero=await redimensionar(fileInput.files[0],1280);
   const og=await redimensionar(fileInput.files[0],1200,630);
