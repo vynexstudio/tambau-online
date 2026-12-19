@@ -192,14 +192,13 @@ aside{display:flex;flex-direction:column;gap:20px}
 .mais-lidas small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
 
 
-/* São Paulo e Brasil: manchetes externas (18/12/2026; 22:33 movida da
-   lateral para abaixo das Últimas notícias, largura da coluna principal,
-   grade 2 colunas no desktop e 1 no celular) */
+/* São Paulo e Brasil: manchetes externas (18/12/2026; abaixo das Últimas
+   notícias, largura da coluna principal, lista normal em 1 coluna só,
+   uma notícia sobre a outra, também no desktop — pedido 22:37) */
 #sao-paulo-e-brasil{margin-top:26px}
-.sp-brasil{list-style:none;display:grid;grid-template-columns:1fr;gap:0 28px}
+.sp-brasil{list-style:none}
 .sp-brasil li{padding:10px 0;border-bottom:1px solid var(--line)}
-.sp-brasil li.alerta{grid-column:1/-1}
-@media(min-width:760px){.sp-brasil{grid-template-columns:1fr 1fr}}
+.sp-brasil li:last-child{border-bottom:none}
 .sp-brasil a{font-weight:700;font-size:.94rem;color:var(--navy);text-decoration:none;line-height:1.35}
 .sp-brasil a:hover{color:var(--red)}
 .sp-brasil p{color:var(--muted);font-size:.86rem;margin-top:3px}
@@ -1518,6 +1517,7 @@ h1,h2,h3{text-wrap:balance}
   window.carregarCambio = function(){
     var el = $('cambio-conteudo');
     var cache = cacheBolsaLer();
+    var bolsaHorario = cache ? (cache.horario || 0) : 0;
     var bolsaHtml = cache ? linhaDeDados(cache)
       : '<div class="cambio-linha"><span class="moeda">' + ICO.bolsa + 'Ibovespa</span>' +
         '<span style="color:var(--muted)">carregando…</span></div>';
@@ -1541,12 +1541,27 @@ h1,h2,h3{text-wrap:balance}
       cambioHtml = '<p style="color:var(--muted)">Câmbio indisponível no momento.' + botaoTentar('carregarCambio') + '</p>';
       pintar();
     });
+    /* Cotação do próprio site (assets/ibovespa.json, atualizado por rotina
+       nossa): mesma origem, aparece na hora com o horário dela. A busca ao
+       vivo abaixo é só atualização oportunista por cima, sem travar. */
+    buscar('assets/ibovespa.json', 8000).then(function(d){
+      var dados = dadosIbovespa(d);
+      if((dados.horario || 0) >= bolsaHorario){
+        bolsaHorario = dados.horario || 0;
+        cacheBolsaSalvar(dados);
+        bolsaHtml = linhaDeDados(dados);
+        pintar();
+      }
+    }).catch(function(){});
     buscarIbovespa().then(function(dados){
-      cacheBolsaSalvar(dados);
-      bolsaHtml = linhaDeDados(dados);
-      pintar();
+      if((dados.horario || 0) > bolsaHorario){
+        bolsaHorario = dados.horario || 0;
+        cacheBolsaSalvar(dados);
+        bolsaHtml = linhaDeDados(dados);
+        pintar();
+      }
     }).catch(function(){
-      if(!cache){
+      if(!cache && !bolsaHorario){
         bolsaHtml = '<div class="cambio-linha"><span class="moeda">' + ICO.bolsa + 'Ibovespa</span>' +
           '<span><a href="https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-amplos/indice-ibovespa-ibovespa.htm" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Ver cotação na B3</a>' +
           botaoTentar('carregarCambio') + '</span></div>';
