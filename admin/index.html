@@ -193,7 +193,7 @@ document.querySelectorAll('[data-previa]').forEach(b=>b.onclick=async()=>{
  const foto=d.fotoHero?`<img src="data:image/jpeg;base64,${d.fotoHero}" style="width:100%;height:auto;border-radius:12px"><p style="color:#5b6b7d;font-size:.85rem">${d.fotoLegenda||''} Foto: ${d.fotoCredito||'Tambaú Online'}.</p>`:'';
  const blocos=(d.texto||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean)
   .map(p=>p.startsWith('## ')?`<h2>${p.slice(3)}</h2>`:`<p>${p}</p>`);
- (d.fotosCorpo||[]).slice().sort((a,b)=>a.posicao-b.posicao).forEach(f=>{
+ (d.fotosCorpo||[]).slice().sort((a,b)=>b.posicao-a.posicao).forEach(f=>{
   const i=Math.max(0,Math.min(blocos.length,f.posicao));
   blocos.splice(i,0,`<figure style="margin:18px 0"><img src="data:image/jpeg;base64,${f.b64}" style="width:100%;height:auto;border-radius:12px"><figcaption style="color:#5b6b7d;font-size:.85rem">${f.legenda||''} Foto: ${f.credito||'Tambaú Online'}.</figcaption></figure>`)});
  const paras=blocos.join('');
