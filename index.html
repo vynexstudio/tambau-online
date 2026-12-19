@@ -171,6 +171,21 @@ aside{display:flex;flex-direction:column;gap:20px}
 .alerta-box{border-left:5px solid #f5a623;background:#fff8ec;border-radius:8px;padding:12px 14px;font-size:.92rem}
 .alerta-box.sem-aviso{border-left-color:#37d67a;background:#effbf3}
 .alerta-box strong{color:var(--navy)}
+#alertas .conteudo{padding:12px 14px}
+#alertas .telefones{margin-top:10px}
+#alertas .fonte{margin-top:8px}
+.alerta-box{padding:10px 12px;font-size:.88rem;line-height:1.45}
+.alerta-box.nivel-3{border-left-color:#d81f26;background:#fdecec}
+.alerta-box.nivel-2{border-left-color:#f07800;background:#fff3e6}
+.alerta-box.nivel-1{border-left-color:#e6b800;background:#fffbe6}
+.alerta-selo{display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.alerta-selo.nivel-3{background:#d81f26}.alerta-selo.nivel-2{background:#f07800}.alerta-selo.nivel-1{background:#b58900}
+.alerta-validade{display:block;margin-top:4px;font-size:.8rem;color:#5b6b7f;font-weight:600}
+.alerta-outros{margin-top:8px;display:grid;gap:8px}
+.alerta-outros[hidden]{display:none}
+.alerta-toggle{margin-top:8px;width:100%;min-height:44px;border:1px solid var(--border,#d7e0ea);background:#f4f7fb;color:var(--navy);border-radius:8px;font-weight:700;font-size:.88rem;cursor:pointer;padding:10px 12px}
+.alerta-toggle:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.alerta-oficial{display:inline-block;margin-top:8px;color:var(--red);font-weight:700;font-size:.88rem}
 .telefones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .telefones a{background:var(--navy);color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:700;font-size:.88rem}
 .telefones a span{display:block;font-family:'Archivo',sans-serif;font-size:1.15rem;font-weight:900}
@@ -1379,7 +1394,91 @@ footer .base{margin-top:16px;padding-top:14px}
   };
   carregarTempo();
 
-  /* ===== Alertas INMET via RadarMeteorológico (IBGE 3553302 = Tambaú/SP) ===== */
+  /* ===== Alertas INMET via RadarMeteorológico (IBGE 3553302 = Tambaú/SP) =====
+     Caixa compacta: o alerta mais importante fica visível; os demais,
+     atrás de "Ver outros alertas (N)". Prioridade: vigente > futuro >
+     vencido; depois severidade (vermelho > laranja > amarelo); depois
+     o que vence mais tarde. */
+  function escAlerta(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function nivelAlerta(a){
+    var n = parseInt(a && a.nivel, 10);
+    if(n >= 1 && n <= 3) return n;
+    var s = String((a && a.severidade) || '').toLowerCase();
+    if(s.indexOf('grande perigo') !== -1 || s.indexOf('vermelh') !== -1) return 3;
+    if(s.indexOf('perigo potencial') !== -1 || s.indexOf('amarel') !== -1) return 1;
+    if(s.indexOf('perigo') !== -1 || s.indexOf('laranja') !== -1) return 2;
+    return 1;
+  }
+  function dataAlerta(v){
+    if(!v) return null;
+    var d = new Date(String(v).replace(' ', 'T'));
+    return isNaN(d) ? null : d;
+  }
+  function ordenarAlertas(lista, agora){
+    agora = agora || new Date();
+    function grupo(a){
+      var ini = dataAlerta(a.inicio), fim = dataAlerta(a.fim);
+      if(fim && fim < agora) return 2;              /* vencido */
+      if(ini && ini > agora) return 1;              /* futuro */
+      return 0;                                     /* vigente */
+    }
+    return lista.slice().sort(function(x, y){
+      var g = grupo(x) - grupo(y); if(g) return g;
+      var n = nivelAlerta(y) - nivelAlerta(x); if(n) return n;
+      var fx = dataAlerta(x.fim), fy = dataAlerta(y.fim);
+      if(fx && fy && fy - fx) return fy - fx;
+      var ix = dataAlerta(x.inicio), iy = dataAlerta(y.inicio);
+      if(ix && iy) return iy - ix;
+      return 0;
+    });
+  }
+  function textoRiscos(a){
+    var r = a && a.riscos;
+    if(Array.isArray(r)) return r.join(' ');
+    r = String(r || '').trim();
+    if(r.charAt(0) === '['){ /* API devolve lista como texto: "['...', '...']" */
+      try { var arr = JSON.parse(r.replace(/'/g, '"')); if(Array.isArray(arr)) return arr.join(' '); } catch(e){}
+      r = r.replace(/^\[\s*'?/, '').replace(/'?\s*\]$/, '').replace(/',\s*'/g, ' ');
+    }
+    return r;
+  }
+  function caixaAlerta(a, agora){
+    var nivel = nivelAlerta(a);
+    var selo = nivel === 3 ? 'Vermelho · grande perigo' : nivel === 2 ? 'Laranja · perigo' : 'Amarelo · perigo potencial';
+    var titulo = (a.evento || 'Aviso meteorológico');
+    var ini = dataAlerta(a.inicio), fim = dataAlerta(a.fim);
+    var fmt = function(d){ return d ? ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + ' às ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : ''; };
+    var validade = '';
+    if(fim && fim < agora) validade = 'Venceu em ' + fmt(fim) + '.';
+    else if(ini && ini > agora) validade = 'Começa em ' + fmt(ini) + (fim ? ' e vale até ' + fmt(fim) : '') + '.';
+    else if(fim) validade = 'Válido até ' + fmt(fim) + '.';
+    var riscos = textoRiscos(a);
+    return '<div class="alerta-box nivel-' + nivel + '"><strong>' + ICO.alerta + escAlerta(titulo) +
+      '<span class="alerta-selo nivel-' + nivel + '">' + selo + '</span></strong>' +
+      (riscos ? '<br>' + escAlerta(riscos) : '') +
+      (validade ? '<span class="alerta-validade">' + validade + '</span>' : '') + '</div>';
+  }
+  function htmlAlertas(meus, agora){
+    agora = agora || new Date();
+    var ordenados = ordenarAlertas(meus, agora);
+    var html = caixaAlerta(ordenados[0], agora);
+    if(ordenados.length > 1){
+      var outros = ordenados.slice(1);
+      html += '<button type="button" class="alerta-toggle" aria-expanded="false" aria-controls="alerta-outros" onclick="alternarOutrosAlertas(this)">Ver outros alertas (' + outros.length + ')</button>' +
+        '<div class="alerta-outros" id="alerta-outros" hidden>' +
+        outros.map(function(a){ return caixaAlerta(a, agora); }).join('') + '</div>';
+    }
+    html += '<a class="alerta-oficial" href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener">Ver avisos oficiais no INMET</a>';
+    return html;
+  }
+  window.alternarOutrosAlertas = function(btn){
+    var box = document.getElementById('alerta-outros');
+    if(!box) return;
+    var abrir = box.hidden;
+    box.hidden = !abrir;
+    btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    btn.textContent = (abrir ? 'Ocultar outros alertas (' : 'Ver outros alertas (') + box.children.length + ')';
+  };
   window.carregarAlertas = function(){
   $('alerta-conteudo').innerHTML = '<p style="color:var(--muted)">Consultando avisos meteorológicos…</p>';
   buscar('https://radarmeteorologico.com.br/api/v1/alertas?uf=SP')
@@ -1390,16 +1489,7 @@ footer .base{margin-top:16px;padding-top:14px}
         return s.indexOf('3553302') !== -1 || /Tamba[uú]/i.test(s);
       });
       if(meus.length){
-        var html = '';
-        meus.slice(0,3).forEach(function(a){
-          var titulo = (a.evento || 'Aviso meteorológico') + (a.severidade ? ' — ' + a.severidade : '');
-          var fim = a.fim ? ' Válido até ' + a.fim.slice(8,10) + '/' + a.fim.slice(5,7) + ' às ' + a.fim.slice(11,16) + '.' : '';
-          var riscos = Array.isArray(a.riscos) ? a.riscos.join(' ') : (a.riscos || '');
-          html += '<div class="alerta-box" style="margin-bottom:8px"><strong>' + ICO.alerta + titulo + '</strong>' +
-            (riscos ? '<br>' + String(riscos).slice(0,240) : '') + fim + '</div>';
-        });
-        html += '<a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener" style="color:var(--red);font-weight:700;font-size:.9rem">Ver avisos oficiais no INMET</a>';
-        $('alerta-conteudo').innerHTML = html;
+        $('alerta-conteudo').innerHTML = htmlAlertas(meus);
       } else {
         $('alerta-conteudo').innerHTML = '<div class="alerta-box sem-aviso"><strong>' + ICO.ok + 'Sem aviso do INMET para Tambaú no momento.</strong><br>Continue acompanhando a previsão e, em emergência, ligue 199 ou 193.</div>';
       }
