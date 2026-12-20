@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/capotamento-vitima-fatal-vargem-grande-sul-itobi.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T12:00:00-03:00</news:publication_date>
+      <news:title>Capotamento deixa uma vítima fatal entre Vargem Grande do Sul e Itobi</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/estrada-vicinal-tambau-santa-rita-manutencao-equipes-segunda.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T12:00:00-03:00</news:publication_date>
+      <news:title>Equipes voltam segunda à estrada Tambaú–Santa Rita</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/cras-beneficio-eventual-familias-chuvas-tambau.html</loc>
     <news:news>
       <news:publication>
