@@ -9,7 +9,7 @@
         <news:language>pt</news:language>
       </news:publication>
       <news:publication_date>2026-12-20T12:00:00-03:00</news:publication_date>
-      <news:title>Capotamento deixa uma vítima fatal entre Vargem Grande do Sul e Itobi</news:title>
+      <news:title>Vítima de capotamento entre Vargem Grande do Sul e Itobi é identificada</news:title>
     </news:news>
   </url>
   <url>
@@ -54,94 +54,6 @@
       </news:publication>
       <news:publication_date>2026-12-19T12:00:00-03:00</news:publication_date>
       <news:title>Saque Calamidade do FGTS é liberado para trabalhadores de Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/alerta-laranja-tempestade-tambau-18-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
-      <news:title>Alerta laranja: tempestade forte hoje em Tambaú, diz INMET</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/dengue-o-que-conferir-em-casa-10-minutos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
-      <news:title>Dengue no calor de dezembro: o que conferir em casa em 10 minutos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-arcenio-de-sena-94-anos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
-      <news:title>Luto em Tambaú: morre Arcenio de Sena, aos 94 anos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-edna-maria-boas-ribeiro-70-anos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
-      <news:title>Luto em Tambaú: morre Edna Maria V. Boas Ribeiro, aos 70 anos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-joao-fortunato-94-anos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
-      <news:title>Luto em Tambaú: morre João Fortunato, aos 94 anos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-maria-joana-ribeiro-reis-91-anos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
-      <news:title>Luto em Tambaú: morre Maria Joana Ribeiro dos Reis, aos 91 anos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/morador-cobra-limpeza-rio-entulho-enchente-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
-      <news:title>Morador cobra limpeza do rio e retirada do entulho da enchente</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/prefeito-palacio-bandeirantes-reconstrucao-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T12:00:00-03:00</news:publication_date>
-      <news:title>Prefeito cobra reconstrução de Tambaú no Palácio dos Bandeirantes</news:title>
     </news:news>
   </url>
 </urlset>
