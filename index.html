@@ -1768,6 +1768,17 @@ footer .base{margin-top:16px;padding-top:14px}
     });
     if(!ED[hash]){document.body.classList.remove('filtrando'); return;}
     var arts=Array.prototype.slice.call(document.querySelectorAll('article[data-editoria="'+hash+'"]'));
+    /* Destaque e Últimas repetem a mesma matéria na home: na editoria, uma só (vale a do destaque). */
+    var vistos={}, unicas=[];
+    arts.forEach(function(art){
+      var id=art.getAttribute('data-materia');
+      if(!id){var l=art.querySelector('a[href^="noticias/"]'); id=l?l.getAttribute('href'):null;}
+      if(!id){unicas.push(art); return;}
+      if(!(id in vistos)){vistos[id]=unicas.length; unicas.push(art); return;}
+      var atual=unicas[vistos[id]];
+      if(atual.getAttribute('data-posicao')==='ultimas' && art.getAttribute('data-posicao')!=='ultimas') unicas[vistos[id]]=art;
+    });
+    arts=unicas;
     arts.sort(function(x,y){return (y.getAttribute('data-data')||'').localeCompare(x.getAttribute('data-data')||'');});
     titulo.textContent=ED[hash];
     cont.textContent=arts.length===1?'1 matéria nesta editoria':arts.length+' matérias nesta editoria';
