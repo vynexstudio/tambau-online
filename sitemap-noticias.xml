@@ -2,25 +2,36 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://tambauonline.com.br/noticias/compras-natal-direitos-consumidor-troca-presente-tambau.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T13:00:00-03:00</news:publication_date>
-      <news:title>Compras de Natal: quando a loja é obrigada a trocar o presente</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://tambauonline.com.br/noticias/camara-tambau-educacao-adiada-cultura-rejeitada-21-dezembro.html</loc>
     <news:news>
       <news:publication>
         <news:name>Tambaú Online</news:name>
         <news:language>pt</news:language>
       </news:publication>
-      <news:publication_date>2026-12-22T08:00:00-03:00</news:publication_date>
+      <news:publication_date>2026-12-22T12:00:00-03:00</news:publication_date>
       <news:title>Educação é adiada no empate e Cultura é rejeitada na Câmara</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/compras-natal-direitos-consumidor-troca-presente-tambau.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T12:00:00-03:00</news:publication_date>
+      <news:title>Compras de Natal: quando a loja é obrigada a trocar o presente</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-praca-santo-antonio-22-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T12:00:00-03:00</news:publication_date>
+      <news:title>Feira do Empreendedorismo hoje na Praça Santo Antônio, com show de Rose Moreira</news:title>
     </news:news>
   </url>
   <url>
@@ -76,28 +87,6 @@
       </news:publication>
       <news:publication_date>2026-12-21T12:00:00-03:00</news:publication_date>
       <news:title>Natal Iluminado hoje tem transporte especial até as 22h</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/capotamento-vitima-fatal-vargem-grande-sul-itobi.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T12:00:00-03:00</news:publication_date>
-      <news:title>Vítima de capotamento entre Vargem Grande do Sul e Itobi é identificada</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/estrada-vicinal-tambau-santa-rita-manutencao-equipes-segunda.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-20T12:00:00-03:00</news:publication_date>
-      <news:title>Equipes voltam segunda à estrada Tambaú–Santa Rita</news:title>
     </news:news>
   </url>
 </urlset>
