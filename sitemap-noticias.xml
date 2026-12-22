@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/compras-natal-direitos-consumidor-troca-presente-tambau.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T13:00:00-03:00</news:publication_date>
+      <news:title>Compras de Natal: quando a loja é obrigada a trocar o presente</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/camara-tambau-educacao-adiada-cultura-rejeitada-21-dezembro.html</loc>
     <news:news>
       <news:publication>
