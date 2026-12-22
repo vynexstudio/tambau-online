@@ -24,6 +24,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/luto-jose-roberto-lazzarini-ze-roberto-buffet.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T12:00:00-03:00</news:publication_date>
+      <news:title>Luto: morre José Roberto Lazzarini, o Zé Roberto do Buffet e do Ipê</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/moto-furtada-alvorada-tambau-placa-qqz4f95.html</loc>
     <news:news>
       <news:publication>
@@ -67,5 +78,4 @@
       <news:title>Equipes voltam segunda à estrada Tambaú–Santa Rita</news:title>
     </news:news>
   </url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-jose-roberto-lazzarini-ze-roberto-buffet.html</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
