@@ -1664,7 +1664,7 @@ footer .base{margin-top:16px;padding-top:14px}
       '<span class="var ' + classe + '">' + seta + ' ' + Math.abs(v.pct).toFixed(2).replace('.',',') + '%</span></span></div>' +
       (quando ? '<p class="fonte" style="margin-top:2px">Bolsa: ' + quando + '.</p>' : '');
   }
-  var CACHE_BOLSA = 'tambau-ibovespa-v1';
+  var CACHE_BOLSA = 'tambau-ibovespa-v2';
   function cacheBolsaLer(){
     try{
       var c = JSON.parse(localStorage.getItem(CACHE_BOLSA) || 'null');
@@ -1675,32 +1675,12 @@ footer .base{margin-top:16px;padding-top:14px}
   function cacheBolsaSalvar(dados){
     try{ localStorage.setItem(CACHE_BOLSA, JSON.stringify({salvoEm: Date.now(), dados: dados})); }catch(e){}
   }
-  function tentarRotasBolsa(){
-    /* Yahoo não libera CORS e o proxy público é lento (15-20s): rotas em
-       paralelo com tempo limite de 25s; a primeira resposta válida vence. */
-    var y1 = 'https://query1.finance.yahoo.com/v8/finance/chart/%5EBVSP?interval=1d&range=1d';
-    var y2 = 'https://query2.finance.yahoo.com/v8/finance/chart/%5EBVSP?interval=1d&range=1d';
-    var rotas = [
-      'https://tambau-admin.wc-bastos.workers.dev/ibovespa',
-      'https://api.allorigins.win/get?url=' + encodeURIComponent(y1),
-      'https://api.allorigins.win/raw?url=' + encodeURIComponent(y1),
-      'https://api.allorigins.win/get?url=' + encodeURIComponent(y2)
-    ];
-    return new Promise(function(resolve, reject){
-      var falhas = 0, pronto = false;
-      rotas.forEach(function(url){
-        buscar(url, 25000).then(function(d){
-          if(pronto) return;
-          try{ var dados = dadosIbovespa(d); pronto = true; resolve(dados); }
-          catch(e){ if(++falhas === rotas.length && !pronto) reject(e); }
-        }).catch(function(e){ if(++falhas === rotas.length && !pronto) reject(e); });
-      });
-    });
-  }
   function buscarIbovespa(){
-    return tentarRotasBolsa().catch(function(){
-      return new Promise(function(r){ setTimeout(r, 1500); }).then(tentarRotasBolsa);
-    });
+    /* Fonte principal: rota /ibovespa do Worker do painel (proxy Yahoo com
+       CORS liberado para o domínio e cache curto). O JSON estático do site
+       só entra como reserva, se esta rota falhar. */
+    return buscar('https://tambau-admin.wc-bastos.workers.dev/ibovespa', 8000)
+      .then(function(d){ return dadosIbovespa(d); });
   }
   window.carregarCambio = function(){
     var el = $('cambio-conteudo');
@@ -1729,32 +1709,30 @@ footer .base{margin-top:16px;padding-top:14px}
       cambioHtml = '<p style="color:var(--muted)">Câmbio indisponível no momento.' + botaoTentar('carregarCambio') + '</p>';
       pintar();
     });
-    /* Cotação do próprio site (assets/ibovespa.json, atualizado por rotina
-       nossa): mesma origem, aparece na hora com o horário dela. A busca ao
-       vivo abaixo é só atualização oportunista por cima, sem travar. */
-    buscar('assets/ibovespa.json', 8000).then(function(d){
-      var dados = dadosIbovespa(d);
-      if((dados.horario || 0) >= bolsaHorario){
-        bolsaHorario = dados.horario || 0;
-        cacheBolsaSalvar(dados);
-        bolsaHtml = linhaDeDados(dados);
-        pintar();
-      }
-    }).catch(function(){});
+    /* Worker primeiro; se a rota falhar, cai para o JSON estático do site
+       (assets/ibovespa.json) como reserva, com o horário dele. */
     buscarIbovespa().then(function(dados){
-      if((dados.horario || 0) > bolsaHorario){
-        bolsaHorario = dados.horario || 0;
-        cacheBolsaSalvar(dados);
-        bolsaHtml = linhaDeDados(dados);
-        pintar();
-      }
+      bolsaHorario = dados.horario || 0;
+      cacheBolsaSalvar(dados);
+      bolsaHtml = linhaDeDados(dados);
+      pintar();
     }).catch(function(){
-      if(!cache && !bolsaHorario){
-        bolsaHtml = '<div class="cambio-linha"><span class="moeda">' + ICO.bolsa + 'Ibovespa</span>' +
-          '<span><a href="https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-amplos/indice-ibovespa-ibovespa.htm" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Ver cotação na B3</a>' +
-          botaoTentar('carregarCambio') + '</span></div>';
-        pintar();
-      }
+      buscar('assets/ibovespa.json', 8000).then(function(d){
+        var dados = dadosIbovespa(d);
+        if((dados.horario || 0) >= bolsaHorario){
+          bolsaHorario = dados.horario || 0;
+          cacheBolsaSalvar(dados);
+          bolsaHtml = linhaDeDados(dados);
+          pintar();
+        }
+      }).catch(function(){
+        if(!cache && !bolsaHorario){
+          bolsaHtml = '<div class="cambio-linha"><span class="moeda">' + ICO.bolsa + 'Ibovespa</span>' +
+            '<span><a href="https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-amplos/indice-ibovespa-ibovespa.htm" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Ver cotação na B3</a>' +
+            botaoTentar('carregarCambio') + '</span></div>';
+          pintar();
+        }
+      });
     });
   };
   carregarCambio();
