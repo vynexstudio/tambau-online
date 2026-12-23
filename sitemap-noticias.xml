@@ -24,6 +24,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/ultima-noite-feira-natal-praca-santo-antonio-23-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
+      <news:title>Última noite da Feira de Natal na Praça Santo Antônio</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/vicinal-tambau-santa-rita-acesso-alternativo-vereador-23-dezembro.html</loc>
     <news:news>
       <news:publication>
