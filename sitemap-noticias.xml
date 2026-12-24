@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/especial-natal-votos-feliz-natal-tambau-24-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T12:00:00-03:00</news:publication_date>
+      <news:title>Feliz Natal, Tambaú! Os votos do Tambaú Online</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/covid-tambau-boletim-148-confirmados-dengue-23-dezembro.html</loc>
     <news:news>
       <news:publication>
