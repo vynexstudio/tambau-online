@@ -2,17 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://tambauonline.com.br/noticias/supermercados-tambau-horarios-fim-ano-natal-ano-novo.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T18:00:00-03:00</news:publication_date>
-      <news:title>Supermercados de Tambaú no fim de ano: horários e como confirmar</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://tambauonline.com.br/noticias/covid-tambau-boletim-148-confirmados-dengue-23-dezembro.html</loc>
     <news:news>
       <news:publication>
@@ -24,6 +13,28 @@
     </news:news>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/luto-creuza-pereira-bezerra-soares-71-anos.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
+      <news:title>Luto: morre Creuza Pereira Bezerra Soares, aos 71 anos</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/luto-gesiel-odaves-rocha-porto-ferreira.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
+      <news:title>Luto: morre Gesiel Odaves Rocha; velório em Porto Ferreira</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/servidora-vence-acao-diarias-morrinhos-23-dezembro.html</loc>
     <news:news>
       <news:publication>
@@ -32,6 +43,17 @@
       </news:publication>
       <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
       <news:title>Servidora vence ação por diárias nos Morrinhos</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/supermercados-tambau-horarios-fim-ano-natal-ano-novo.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
+      <news:title>Supermercados de Tambaú no fim de ano: horários e como confirmar</news:title>
     </news:news>
   </url>
   <url>
@@ -100,6 +122,4 @@
       <news:title>Vítima da SP-215 é identificada: Vitório Augusto, 26 anos</news:title>
     </news:news>
   </url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-creuza-pereira-bezerra-soares-71-anos.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-gesiel-odaves-rocha-porto-ferreira.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tambauonline.com.br/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/sobre.html</loc>
@@ -173,8 +173,16 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/luto-creuza-pereira-bezerra-soares-71-anos.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/luto-edna-maria-boas-ribeiro-70-anos.html</loc>
     <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/luto-gesiel-odaves-rocha-porto-ferreira.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/luto-joao-fortunato-94-anos.html</loc>
@@ -273,6 +281,10 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/supermercados-tambau-horarios-fim-ano-natal-ano-novo.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/tambau-recebe-177-mil-familias-chuvas.html</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
@@ -296,7 +308,4 @@
     <loc>https://tambauonline.com.br/noticias/vicinal-tambau-santa-rita-acesso-alternativo-vereador-23-dezembro.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-creuza-pereira-bezerra-soares-71-anos.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/supermercados-tambau-horarios-fim-ano-natal-ano-novo.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-gesiel-odaves-rocha-porto-ferreira.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
