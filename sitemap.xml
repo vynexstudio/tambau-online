@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tambauonline.com.br/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/sobre.html</loc>
@@ -47,6 +47,10 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/acet-encontro-produtores-rurais.html</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/agua-operacao-emergencial-natal-tambau-24-dezembro.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/ajuda-familias-atingidas-temporal.html</loc>
@@ -129,6 +133,10 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/especial-natal-votos-feliz-natal-tambau-24-dezembro.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/estrada-vicinal-tambau-santa-rita-manutencao-equipes-segunda.html</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
@@ -199,6 +207,10 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/luto-maria-joana-ribeiro-reis-91-anos.html</loc>
     <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/luto-nair-rosa-costa-batista-70-anos.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/luto-pedro-henrique-garcia-13-anos.html</loc>
@@ -308,7 +320,4 @@
     <loc>https://tambauonline.com.br/noticias/vicinal-tambau-santa-rita-acesso-alternativo-vereador-23-dezembro.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
-  <url><loc>https://tambauonline.com.br/noticias/especial-natal-votos-feliz-natal-tambau-24-dezembro.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-nair-rosa-costa-batista-70-anos.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/agua-operacao-emergencial-natal-tambau-24-dezembro.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
