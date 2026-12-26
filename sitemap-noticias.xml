@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/natal-sem-coleta-pierim-gricki-fechados-tambau-25-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T12:00:00-03:00</news:publication_date>
+      <news:title>Natal em Tambaú: sem coleta de lixo; Pierim e Gricki fechados</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/agua-operacao-emergencial-natal-tambau-24-dezembro.html</loc>
     <news:news>
       <news:publication>
@@ -34,82 +45,4 @@
       <news:title>Luto: morre Nair Rosa da Costa Batista, aos 70 anos</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/covid-tambau-boletim-148-confirmados-dengue-23-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
-      <news:title>Covid em Tambaú: novo boletim da Prefeitura aponta 148 casos confirmados</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-creuza-pereira-bezerra-soares-71-anos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
-      <news:title>Luto: morre Creuza Pereira Bezerra Soares, aos 71 anos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-gesiel-odaves-rocha-porto-ferreira.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
-      <news:title>Luto: morre Gesiel Odaves Rocha; velório em Porto Ferreira</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/servidora-vence-acao-diarias-morrinhos-23-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
-      <news:title>Servidora vence ação por diárias nos Morrinhos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/supermercados-tambau-horarios-fim-ano-natal-ano-novo.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
-      <news:title>Supermercados de Tambaú no fim de ano: horários e como confirmar</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/ultima-noite-feira-natal-praca-santo-antonio-23-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
-      <news:title>Última noite da Feira de Natal na Praça Santo Antônio</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/vicinal-tambau-santa-rita-acesso-alternativo-vereador-23-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T12:00:00-03:00</news:publication_date>
-      <news:title>Máquina na vicinal Tambaú–Santa Rita, diz vereador</news:title>
-    </news:news>
-  </url>
-  <url><loc>https://tambauonline.com.br/noticias/natal-sem-coleta-pierim-gricki-fechados-tambau-25-dezembro.html</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>
