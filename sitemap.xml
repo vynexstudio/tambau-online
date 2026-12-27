@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tambauonline.com.br/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/sobre.html</loc>
@@ -63,6 +63,10 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/almoco-solidario-casa-da-crianca-domingo-20.html</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/caixa-pausa-financiamento-emergencia-tambau-26-dezembro.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/camara-tambau-educacao-adiada-cultura-rejeitada-21-dezembro.html</loc>
@@ -141,6 +145,10 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-extra-domingo-27-dezembro.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-natal-tambau.html</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
@@ -169,12 +177,20 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/inmet-tempestade-calor-tambau-26-dezembro.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/jornada-42-horas-duas-folgas-tambau.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/limpeza-rio-arrependido-ponte-morandim.html</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/luto-aparecida-silverio-da-silva-pereira-79-anos.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/luto-arcenio-de-sena-94-anos.html</loc>
@@ -217,6 +233,10 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/luto-vilson-donizetti-pimenta-62-anos.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/morador-cobra-limpeza-rio-entulho-enchente-tambau.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
@@ -251,6 +271,10 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/parque-do-noel-celtra-iluminado-tambau.html</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/parque-estadual-porto-ferreira-ferias-jogos-colagem-27-28-dezembro.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/prefeito-palacio-bandeirantes-reconstrucao-tambau.html</loc>
@@ -324,10 +348,4 @@
     <loc>https://tambauonline.com.br/noticias/vicinal-tambau-santa-rita-acesso-alternativo-vereador-23-dezembro.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
-  <url><loc>https://tambauonline.com.br/noticias/caixa-pausa-financiamento-emergencia-tambau-26-dezembro.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-aparecida-silverio-da-silva-pereira-79-anos.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-extra-domingo-27-dezembro.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/inmet-tempestade-calor-tambau-26-dezembro.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/parque-estadual-porto-ferreira-ferias-jogos-colagem-27-28-dezembro.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-vilson-donizetti-pimenta-62-anos.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

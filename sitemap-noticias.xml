@@ -2,6 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/caixa-pausa-financiamento-emergencia-tambau-26-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
+      <news:title>Emergência reconhecida: morador de Tambaú pode pedir pausa de até 6 meses no financiamento da Caixa</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-extra-domingo-27-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
+      <news:title>Feira do Empreendedorismo tem edição extra neste domingo em Tambaú</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/inmet-tempestade-calor-tambau-26-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
+      <news:title>Tambaú em aviso de tempestade hoje e alerta vermelho de calor até segunda</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/luto-aparecida-silverio-da-silva-pereira-79-anos.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
+      <news:title>Luto: morre Aparecida Silvério da Silva Pereira, aos 79 anos</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/luto-vilson-donizetti-pimenta-62-anos.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
+      <news:title>Luto: morre Vilson Donizetti Pimenta, aos 62 anos</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/parque-estadual-porto-ferreira-ferias-jogos-colagem-27-28-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
+      <news:title>Férias no Parque Estadual de Porto Ferreira: Jogos Ambientais no domingo e Colagem na segunda</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/natal-sem-coleta-pierim-gricki-fechados-tambau-25-dezembro.html</loc>
     <news:news>
       <news:publication>
@@ -12,43 +78,4 @@
       <news:title>Natal em Tambaú: sem coleta de lixo; Pierim e Gricki fechados</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/agua-operacao-emergencial-natal-tambau-24-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:00:00-03:00</news:publication_date>
-      <news:title>Água no Natal: operação emergencial em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/especial-natal-votos-feliz-natal-tambau-24-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:00:00-03:00</news:publication_date>
-      <news:title>Feliz Natal, Tambaú! Os votos do Tambaú Online</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-nair-rosa-costa-batista-70-anos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T12:00:00-03:00</news:publication_date>
-      <news:title>Luto: morre Nair Rosa da Costa Batista, aos 70 anos</news:title>
-    </news:news>
-  </url>
-  <url><loc>https://tambauonline.com.br/noticias/caixa-pausa-financiamento-emergencia-tambau-26-dezembro.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-aparecida-silverio-da-silva-pereira-79-anos.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-extra-domingo-27-dezembro.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/inmet-tempestade-calor-tambau-26-dezembro.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/parque-estadual-porto-ferreira-ferias-jogos-colagem-27-28-dezembro.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/luto-vilson-donizetti-pimenta-62-anos.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
