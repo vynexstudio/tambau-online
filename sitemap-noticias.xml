@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/domingo-feira-extra-calor-forte-tambau-27-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T12:00:00-03:00</news:publication_date>
+      <news:title>Domingo tem Feira extra e calor forte em Tambaú</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/homem-morre-afogado-cachoeira-emas-pirassununga-27-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T12:00:00-03:00</news:publication_date>
+      <news:title>Homem de 34 anos morre afogado em Cachoeira de Emas, em Pirassununga</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/homem-preso-violencia-domestica-tambau-27-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T12:00:00-03:00</news:publication_date>
+      <news:title>Homem é preso após ocorrência de violência doméstica em Tambaú</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/pesquisa-percepcao-turismo-tambau-27-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T12:00:00-03:00</news:publication_date>
+      <news:title>Como você vê o turismo em Tambaú? Pesquisa estadual quer ouvir moradores</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/caixa-pausa-financiamento-emergencia-tambau-26-dezembro.html</loc>
     <news:news>
       <news:publication>
@@ -67,19 +111,4 @@
       <news:title>Férias no Parque Estadual de Porto Ferreira: Jogos Ambientais no domingo e Colagem na segunda</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/natal-sem-coleta-pierim-gricki-fechados-tambau-25-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T12:00:00-03:00</news:publication_date>
-      <news:title>Natal em Tambaú: sem coleta de lixo; Pierim e Gricki fechados</news:title>
-    </news:news>
-  </url>
-  <url><loc>https://tambauonline.com.br/noticias/domingo-feira-extra-calor-forte-tambau-27-dezembro.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/pesquisa-percepcao-turismo-tambau-27-dezembro.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/homem-preso-violencia-domestica-tambau-27-dezembro.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/homem-morre-afogado-cachoeira-emas-pirassununga-27-dezembro.html</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

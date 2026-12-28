@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tambauonline.com.br/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/sobre.html</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://tambauonline.com.br/empregos.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/servicos.html</loc>
@@ -121,6 +121,10 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/domingo-feira-extra-calor-forte-tambau-27-dezembro.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/empresarios-parados-12-dias-temporal.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
@@ -167,6 +171,14 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/historia-presepio-mecanico-rocco-tambau.html</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/homem-morre-afogado-cachoeira-emas-pirassununga-27-dezembro.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/homem-preso-violencia-domestica-tambau-27-dezembro.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/ignis-scuderia-sesi-370-terceiro-lugar-stem-racing.html</loc>
@@ -277,6 +289,10 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/pesquisa-percepcao-turismo-tambau-27-dezembro.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/prefeito-palacio-bandeirantes-reconstrucao-tambau.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
@@ -348,8 +364,4 @@
     <loc>https://tambauonline.com.br/noticias/vicinal-tambau-santa-rita-acesso-alternativo-vereador-23-dezembro.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
-  <url><loc>https://tambauonline.com.br/noticias/domingo-feira-extra-calor-forte-tambau-27-dezembro.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/pesquisa-percepcao-turismo-tambau-27-dezembro.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/homem-preso-violencia-domestica-tambau-27-dezembro.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/homem-morre-afogado-cachoeira-emas-pirassununga-27-dezembro.html</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
