@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/calor-extremo-terca-37-graus-tambau-29-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
+      <news:title>Calor extremo continua: terça com 37°C em Tambaú e novo aviso vermelho na quarta</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/bancos-correios-poupatempo-virada-ano-28-dezembro.html</loc>
     <news:news>
       <news:publication>
@@ -89,5 +100,4 @@
       <news:title>Como você vê o turismo em Tambaú? Pesquisa estadual quer ouvir moradores</news:title>
     </news:news>
   </url>
-  <url><loc>https://tambauonline.com.br/noticias/calor-extremo-terca-37-graus-tambau-29-dezembro.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
