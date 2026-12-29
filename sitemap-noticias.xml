@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/bancos-correios-poupatempo-virada-ano-28-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T12:00:00-03:00</news:publication_date>
+      <news:title>Bancos atendem só até quarta (30); veja o que fecha na virada do ano</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-ano-novo-28-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T12:00:00-03:00</news:publication_date>
+      <news:title>Feira do Empreendedorismo tem Edição Ano Novo de hoje a quarta em Tambaú</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/motociclista-recusou-bafometro-centro-tambau-28-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T12:00:00-03:00</news:publication_date>
+      <news:title>Motociclista recusou bafômetro no Centro; moto foi ao pátio</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/volei-tambau-titulo-podios-liga-sanjoanense-2026.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T12:00:00-03:00</news:publication_date>
+      <news:title>Vôlei Tambaú fecha 2026 com título e pódios na Liga Sanjoanense</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/domingo-feira-extra-calor-forte-tambau-27-dezembro.html</loc>
     <news:news>
       <news:publication>
@@ -45,74 +89,5 @@
       <news:title>Como você vê o turismo em Tambaú? Pesquisa estadual quer ouvir moradores</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/caixa-pausa-financiamento-emergencia-tambau-26-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
-      <news:title>Emergência reconhecida: morador de Tambaú pode pedir pausa de até 6 meses no financiamento da Caixa</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-extra-domingo-27-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
-      <news:title>Feira do Empreendedorismo tem edição extra neste domingo em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/inmet-tempestade-calor-tambau-26-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
-      <news:title>Tambaú em aviso de tempestade hoje e alerta vermelho de calor até segunda</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-aparecida-silverio-da-silva-pereira-79-anos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
-      <news:title>Luto: morre Aparecida Silvério da Silva Pereira, aos 79 anos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/luto-vilson-donizetti-pimenta-62-anos.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
-      <news:title>Luto: morre Vilson Donizetti Pimenta, aos 62 anos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/parque-estadual-porto-ferreira-ferias-jogos-colagem-27-28-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00-03:00</news:publication_date>
-      <news:title>Férias no Parque Estadual de Porto Ferreira: Jogos Ambientais no domingo e Colagem na segunda</news:title>
-    </news:news>
-  </url>
-  <url><loc>https://tambauonline.com.br/noticias/bancos-correios-poupatempo-virada-ano-28-dezembro.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/motociclista-recusou-bafometro-centro-tambau-28-dezembro.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-ano-novo-28-dezembro.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/volei-tambau-titulo-podios-liga-sanjoanense-2026.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://tambauonline.com.br/noticias/calor-extremo-terca-37-graus-tambau-29-dezembro.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

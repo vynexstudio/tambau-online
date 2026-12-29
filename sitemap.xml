@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tambauonline.com.br/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/sobre.html</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://tambauonline.com.br/empregos.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/servicos.html</loc>
@@ -63,6 +63,10 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/almoco-solidario-casa-da-crianca-domingo-20.html</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/bancos-correios-poupatempo-virada-ano-28-dezembro.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/caixa-pausa-financiamento-emergencia-tambau-26-dezembro.html</loc>
@@ -147,6 +151,10 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/estrada-vicinal-tambau-santa-rita-manutencao-equipes-segunda.html</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-ano-novo-28-dezembro.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-extra-domingo-27-dezembro.html</loc>
@@ -261,6 +269,10 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/motociclista-recusou-bafometro-centro-tambau-28-dezembro.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/mpox-primeira-morte-sao-paulo-2026.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
@@ -364,8 +376,9 @@
     <loc>https://tambauonline.com.br/noticias/vicinal-tambau-santa-rita-acesso-alternativo-vereador-23-dezembro.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
-  <url><loc>https://tambauonline.com.br/noticias/bancos-correios-poupatempo-virada-ano-28-dezembro.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/motociclista-recusou-bafometro-centro-tambau-28-dezembro.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-ano-novo-28-dezembro.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://tambauonline.com.br/noticias/volei-tambau-titulo-podios-liga-sanjoanense-2026.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/volei-tambau-titulo-podios-liga-sanjoanense-2026.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url><loc>https://tambauonline.com.br/noticias/calor-extremo-terca-37-graus-tambau-29-dezembro.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
