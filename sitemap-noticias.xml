@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/virada-ano-triagem-viagens-coleta-lixo-30-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T08:00:00-03:00</news:publication_date>
+      <news:title>Virada do ano: triagem de viagens só até hoje e sem coleta de lixo na sexta</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/agua-pressao-reduzida-mais-cedo-tambau-29-dezembro.html</loc>
     <news:news>
       <news:publication>
