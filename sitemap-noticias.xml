@@ -2,36 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://tambauonline.com.br/noticias/vereador-denuncia-ubs-fechada-sao-pedro-dos-morrinhos-ate-3-janeiro-29-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T20:00:00-03:00</news:publication_date>
-      <news:title>Vereador denuncia UBS fechada em São Pedro dos Morrinhos até 3 de janeiro e cobra providências</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://tambauonline.com.br/noticias/agua-pressao-reduzida-mais-cedo-tambau-29-dezembro.html</loc>
     <news:news>
       <news:publication>
         <news:name>Tambaú Online</news:name>
         <news:language>pt</news:language>
       </news:publication>
-      <news:publication_date>2026-12-29T18:00:00-03:00</news:publication_date>
+      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
       <news:title>Água: pressão cai mais cedo a partir de hoje à noite em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/especialistas-reforma-tributaria-adiada-empresas-29-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T13:00:00-03:00</news:publication_date>
-      <news:title>Reforma tributária adiada: o que muda para as empresas</news:title>
     </news:news>
   </url>
   <url>
@@ -43,6 +21,28 @@
       </news:publication>
       <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
       <news:title>Calor extremo continua: terça com 37°C em Tambaú e novo aviso vermelho na quarta</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/especialistas-reforma-tributaria-adiada-empresas-29-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
+      <news:title>Reforma tributária adiada: o que muda para as empresas</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/vereador-denuncia-ubs-fechada-sao-pedro-dos-morrinhos-ate-3-janeiro-29-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
+      <news:title>Vereador denuncia UBS fechada em São Pedro dos Morrinhos até 3 de janeiro e cobra providências</news:title>
     </news:news>
   </url>
   <url>
@@ -87,50 +87,6 @@
       </news:publication>
       <news:publication_date>2026-12-28T12:00:00-03:00</news:publication_date>
       <news:title>Vôlei Tambaú fecha 2026 com título e pódios na Liga Sanjoanense</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/domingo-feira-extra-calor-forte-tambau-27-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T12:00:00-03:00</news:publication_date>
-      <news:title>Domingo tem Feira extra e calor forte em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/homem-morre-afogado-cachoeira-emas-pirassununga-27-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T12:00:00-03:00</news:publication_date>
-      <news:title>Homem de 34 anos morre afogado em Cachoeira de Emas, em Pirassununga</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/homem-preso-violencia-domestica-tambau-27-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T12:00:00-03:00</news:publication_date>
-      <news:title>Homem é preso após ocorrência de violência doméstica em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/pesquisa-percepcao-turismo-tambau-27-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27T12:00:00-03:00</news:publication_date>
-      <news:title>Como você vê o turismo em Tambaú? Pesquisa estadual quer ouvir moradores</news:title>
     </news:news>
   </url>
 </urlset>
