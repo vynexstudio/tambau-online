@@ -2,36 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://tambauonline.com.br/noticias/rotary-tambau-35-mochilas-familias-enchente-30-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T20:00:00-03:00</news:publication_date>
-      <news:title>Rotary compra 35 mochilas para famílias atingidas pela enchente</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://tambauonline.com.br/noticias/caminhao-papel-tombado-sp-332-island-motel-tambau-30-dezembro.html</loc>
     <news:news>
       <news:publication>
         <news:name>Tambaú Online</news:name>
         <news:language>pt</news:language>
       </news:publication>
-      <news:publication_date>2026-12-30T19:55:00-03:00</news:publication_date>
+      <news:publication_date>2026-12-30T12:00:00-03:00</news:publication_date>
       <news:title>Caminhão de papel tomba na SP-332, perto do Island Motel</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/santa-cruz-palmeiras-prisao-violencia-domestica-adolescentes-30-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T18:00:00-03:00</news:publication_date>
-      <news:title>Santa Cruz das Palmeiras tem prisão e adolescentes apreendidos</news:title>
     </news:news>
   </url>
   <url>
@@ -41,19 +19,30 @@
         <news:name>Tambaú Online</news:name>
         <news:language>pt</news:language>
       </news:publication>
-      <news:publication_date>2026-12-30T13:00:00-03:00</news:publication_date>
+      <news:publication_date>2026-12-30T12:00:00-03:00</news:publication_date>
       <news:title>Covid em Tambaú: novo boletim da Prefeitura aponta 184 casos confirmados</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://tambauonline.com.br/noticias/virada-ano-triagem-viagens-coleta-lixo-30-dezembro.html</loc>
+    <loc>https://tambauonline.com.br/noticias/rotary-tambau-35-mochilas-familias-enchente-30-dezembro.html</loc>
     <news:news>
       <news:publication>
         <news:name>Tambaú Online</news:name>
         <news:language>pt</news:language>
       </news:publication>
-      <news:publication_date>2026-12-30T08:00:00-03:00</news:publication_date>
-      <news:title>Virada do ano: triagem de viagens só até hoje e sem coleta de lixo na sexta</news:title>
+      <news:publication_date>2026-12-30T12:00:00-03:00</news:publication_date>
+      <news:title>Rotary compra 35 mochilas para famílias atingidas pela enchente</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/santa-cruz-palmeiras-prisao-violencia-domestica-adolescentes-30-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T12:00:00-03:00</news:publication_date>
+      <news:title>Santa Cruz das Palmeiras tem prisão e adolescentes apreendidos</news:title>
     </news:news>
   </url>
   <url>
@@ -101,47 +90,14 @@
     </news:news>
   </url>
   <url>
-    <loc>https://tambauonline.com.br/noticias/bancos-correios-poupatempo-virada-ano-28-dezembro.html</loc>
+    <loc>https://tambauonline.com.br/noticias/virada-ano-triagem-viagens-coleta-lixo-30-dezembro.html</loc>
     <news:news>
       <news:publication>
         <news:name>Tambaú Online</news:name>
         <news:language>pt</news:language>
       </news:publication>
-      <news:publication_date>2026-12-28T12:00:00-03:00</news:publication_date>
-      <news:title>Bancos atendem só até quarta (30); veja o que fecha na virada do ano</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/feira-empreendedorismo-edicao-ano-novo-28-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T12:00:00-03:00</news:publication_date>
-      <news:title>Feira do Empreendedorismo tem Edição Ano Novo de hoje a quarta em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/motociclista-recusou-bafometro-centro-tambau-28-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T12:00:00-03:00</news:publication_date>
-      <news:title>Motociclista recusou bafômetro no Centro; moto foi ao pátio</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/volei-tambau-titulo-podios-liga-sanjoanense-2026.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T12:00:00-03:00</news:publication_date>
-      <news:title>Vôlei Tambaú fecha 2026 com título e pódios na Liga Sanjoanense</news:title>
+      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
+      <news:title>Virada do ano: triagem de viagens só até hoje e sem coleta de lixo na sexta</news:title>
     </news:news>
   </url>
 </urlset>

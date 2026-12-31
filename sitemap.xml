@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tambauonline.com.br/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/sobre.html</loc>
@@ -89,6 +89,10 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/caminhao-papel-tombado-sp-332-island-motel-tambau-30-dezembro.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/caminhao-tomba-vicinal-mococa-tambau.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
@@ -115,6 +119,10 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/covid-tambau-boletim-148-confirmados-dengue-23-dezembro.html</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/covid-tambau-boletim-184-confirmados-dengue-30-dezembro.html</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/cras-beneficio-eventual-familias-chuvas-tambau.html</loc>
@@ -337,8 +345,16 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/rotary-tambau-35-mochilas-familias-enchente-30-dezembro.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/santa-casa-tambau-contribuicao-solidariedade-12-mil.html</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/santa-cruz-palmeiras-prisao-violencia-domestica-adolescentes-30-dezembro.html</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/saque-calamidade-fgts-tambau-trabalhadores.html</loc>
@@ -393,27 +409,11 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://tambauonline.com.br/noticias/volei-tambau-titulo-podios-liga-sanjoanense-2026.html</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
     <loc>https://tambauonline.com.br/noticias/virada-ano-triagem-viagens-coleta-lixo-30-dezembro.html</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://tambauonline.com.br/noticias/covid-tambau-boletim-184-confirmados-dengue-30-dezembro.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/santa-cruz-palmeiras-prisao-violencia-domestica-adolescentes-30-dezembro.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/caminhao-papel-tombado-sp-332-island-motel-tambau-30-dezembro.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/rotary-tambau-35-mochilas-familias-enchente-30-dezembro.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <loc>https://tambauonline.com.br/noticias/volei-tambau-titulo-podios-liga-sanjoanense-2026.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
