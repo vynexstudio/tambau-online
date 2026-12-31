@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://tambauonline.com.br/noticias/ipva-2027-sp-calendario-desconto-3-parcelas-30-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T08:00:00-03:00</news:publication_date>
+      <news:title>IPVA 2027 em SP: desconto de 3% à vista em janeiro</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/caminhao-papel-tombado-sp-332-island-motel-tambau-30-dezembro.html</loc>
     <news:news>
       <news:publication>
