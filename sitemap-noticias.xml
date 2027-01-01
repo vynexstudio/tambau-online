@@ -2,35 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://tambauonline.com.br/noticias/prefeito-leonardo-mensagem-ano-novo-2027-31-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T20:00:00-03:00</news:publication_date>
-      <news:title>Prefeito Leonardo deseja reconstrução e esperança em 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/vicinal-tambau-santa-rita-novo-desvio-veiculos-leves-31-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T18:00:00-03:00</news:publication_date>
-      <news:title>Novo desvio na vicinal Tambaú–Santa Rita, só para veículos leves</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://tambauonline.com.br/noticias/feliz-2027-tambau-mensagem-ano-novo-31-dezembro.html</loc>
     <news:news>
       <news:publication>
         <news:name>Tambaú Online</news:name>
         <news:language>pt</news:language>
       </news:publication>
-      <news:publication_date>2026-12-31T13:00:00-03:00</news:publication_date>
+      <news:publication_date>2026-12-31T12:00:00-03:00</news:publication_date>
       <news:title>Feliz 2027, Tambaú: obrigado por acompanhar o Tambaú Online</news:title>
     </news:news>
   </url>
@@ -41,8 +19,30 @@
         <news:name>Tambaú Online</news:name>
         <news:language>pt</news:language>
       </news:publication>
-      <news:publication_date>2026-12-31T08:00:00-03:00</news:publication_date>
+      <news:publication_date>2026-12-31T12:00:00-03:00</news:publication_date>
       <news:title>IPVA 2027 em SP: desconto de 3% à vista em janeiro</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/prefeito-leonardo-mensagem-ano-novo-2027-31-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T12:00:00-03:00</news:publication_date>
+      <news:title>Prefeito Leonardo deseja reconstrução e esperança em 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/vicinal-tambau-santa-rita-novo-desvio-veiculos-leves-31-dezembro.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tambaú Online</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T12:00:00-03:00</news:publication_date>
+      <news:title>Novo desvio na vicinal Tambaú–Santa Rita, só para veículos leves</news:title>
     </news:news>
   </url>
   <url>
@@ -53,7 +53,7 @@
         <news:language>pt</news:language>
       </news:publication>
       <news:publication_date>2026-12-30T12:00:00-03:00</news:publication_date>
-      <news:title>Caminhão de papel tomba na SP-332, perto do Island Motel</news:title>
+      <news:title>Motorista não se feriu em tombamento na SP-332, diz Defesa Civil</news:title>
     </news:news>
   </url>
   <url>
@@ -87,61 +87,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T12:00:00-03:00</news:publication_date>
       <news:title>Santa Cruz das Palmeiras tem prisão e adolescentes apreendidos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/agua-pressao-reduzida-mais-cedo-tambau-29-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
-      <news:title>Água: pressão cai mais cedo a partir de hoje à noite em Tambaú</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/calor-extremo-terca-37-graus-tambau-29-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
-      <news:title>Calor extremo continua: terça com 37°C em Tambaú e novo aviso vermelho na quarta</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/especialistas-reforma-tributaria-adiada-empresas-29-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
-      <news:title>Reforma tributária adiada: o que muda para as empresas</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/vereador-denuncia-ubs-fechada-sao-pedro-dos-morrinhos-ate-3-janeiro-29-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
-      <news:title>Vereador denuncia UBS fechada em São Pedro dos Morrinhos até 3 de janeiro e cobra providências</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/virada-ano-triagem-viagens-coleta-lixo-30-dezembro.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tambaú Online</news:name>
-        <news:language>pt</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T12:00:00-03:00</news:publication_date>
-      <news:title>Virada do ano: triagem de viagens só até hoje e sem coleta de lixo na sexta</news:title>
     </news:news>
   </url>
 </urlset>
