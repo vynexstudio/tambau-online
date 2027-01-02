@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tambauonline.com.br/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/sobre.html</loc>
@@ -63,6 +63,10 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/alerta-laranja-tempestade-tambau-18-dezembro.html</loc>
     <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/alistamento-militar-2027-tambau-lista-feminina-1-janeiro.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/almoco-solidario-casa-da-crianca-domingo-20.html</loc>
@@ -193,6 +197,10 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
+    <loc>https://tambauonline.com.br/noticias/feriados-2027-folga-prolongada-1-janeiro.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
     <loc>https://tambauonline.com.br/noticias/ferias-escolares-acidentes-criancas.html</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
@@ -227,6 +235,10 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/ipva-2027-sp-calendario-desconto-3-parcelas-30-dezembro.html</loc>
     <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://tambauonline.com.br/noticias/janeiro-roxo-tambau-referencia-hanseniase-1-janeiro.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://tambauonline.com.br/noticias/jornada-42-horas-duas-folgas-tambau.html</loc>
@@ -431,17 +443,5 @@
   <url>
     <loc>https://tambauonline.com.br/noticias/volei-tambau-titulo-podios-liga-sanjoanense-2026.html</loc>
     <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/alistamento-militar-2027-tambau-lista-feminina-1-janeiro.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/janeiro-roxo-tambau-referencia-hanseniase-1-janeiro.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://tambauonline.com.br/noticias/feriados-2027-folga-prolongada-1-janeiro.html</loc>
-    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>
